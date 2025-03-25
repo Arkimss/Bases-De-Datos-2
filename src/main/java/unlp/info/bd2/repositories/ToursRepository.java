@@ -1,4 +1,4 @@
 package unlp.info.bd2.repositories;
 
-public class Queries {
+public class ToursRepository {
 }
