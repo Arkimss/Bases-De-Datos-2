@@ -12,13 +12,13 @@ public class AppConfig {
     @Bean
     @Primary
     public ToursService createService() {
-        ToursRepository repository = this.createRepository();
+        ToursRepositoryImpl repository = this.createRepository();
         return new ToursServiceImpl(repository);
     }
 
     @Bean
     @Primary
-    public ToursRepository createRepository() {
+    public ToursRepositoryImpl createRepository() {
         return new ToursRepositoryImpl();
     }
 }
