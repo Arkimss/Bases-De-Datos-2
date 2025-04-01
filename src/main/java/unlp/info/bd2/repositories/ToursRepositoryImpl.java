@@ -27,21 +27,26 @@ public class ToursRepositoryImpl {
 
     };
 
-    public List<User> getUserSpendingMoreThan(float mount){
+    public List<User> userSpendingMoreThan(float mount){
         Session sessionFetch = factory.openSession();
         manager.getTransaction().begin();
-        float total_spent = sessionFetch.createQuery("from Purchase")
-        List<User> users = sessionFetch.createQuery("from User").getResultList();
+        List<User> users = sessionFetch.createQuery("select p.user from Purchase p group by p.user having sum(p.totalPrice) > :mount", User.class).setParameter("mount", mount).getResultList();
         manager.getTransaction().commit();
         return users;
     };
-    public List<User> getTop5UsersMorePurchases();
-    public List<TourGuideUser> getTourGuidesWithRating1();
-
-    public List<Purchase> getAllPurchasesOfUsername(String username){
+    public List<User> top5UsersMorePurchases(){
         Session sessionFetch = factory.openSession();
         manager.getTransaction().begin();
-        List<Purchase> purchases = sessionFetch.createQuery("from Purchase where username = :username").setParameter("username", username).getResultList();
+        List<User> users = sessionFetch.createQuery("select u from User u join u.purchaseList p group by u order by count(p.id) desc", User.class).setMaxResults(5).getResultList()
+        manager.getTransaction().commit();
+
+    };
+//    public List<TourGuideUser> getTourGuidesWithRating1();
+
+    public List<Purchase> AllPurchasesOfUsername(String username){
+        Session sessionFetch = factory.openSession();
+        manager.getTransaction().begin();
+        List<Purchase> purchases = sessionFetch.createQuery("from Purchase p where p.username = :username", Purchase.class).setParameter("username", username).getResultList();
         manager.getTransaction().commit();
         return purchases;
     };

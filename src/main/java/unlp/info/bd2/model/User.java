@@ -34,7 +34,7 @@ public class User {
 
     private boolean active;
 
-    @OneToMany
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Purchase> purchaseList;
 
 
