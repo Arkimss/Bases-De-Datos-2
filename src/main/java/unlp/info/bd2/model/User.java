@@ -3,25 +3,38 @@ package unlp.info.bd2.model;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import jakarta.persistence.*;
 
+
+@Entity
+@Table(name = "users")
 public class User {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, length = 50)
     private String username;
 
+    @Column(nullable = false, length = 20)
     private String password;
 
+    @Column(name = "full_name",nullable = false, length = 50)
     private String name;
 
+    @Column(nullable = false, length = 30)
     private String email;
 
+    @Column(nullable = false)
     private Date birthdate;
 
+    @Column(name = "phone_number",nullable = false)
     private String phoneNumber;
 
     private boolean active;
 
+    @OneToMany
     private List<Purchase> purchaseList;
 
 
