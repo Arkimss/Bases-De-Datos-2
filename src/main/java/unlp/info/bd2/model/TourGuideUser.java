@@ -13,9 +13,15 @@ public class TourGuideUser extends User {
     @Column(nullable = false, length = 100)
     private String education;
 
-    @ManyToMany
+    @ManyToMany(mappedBy = "routes",cascade = CascadeType.ALL);
     private List<Route> routes;
 
+    public TourGuideUser(){};
+
+    public TourGuideUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String education){
+        super(username, password, fullName, email, birthdate, phoneNumber);
+        this.education = education;
+    }
 
     public String getEducation() {
         return education;

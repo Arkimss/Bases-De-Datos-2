@@ -32,10 +32,23 @@ public class User {
     @Column(name = "phone_number",nullable = false)
     private String phoneNumber;
 
+    @Column(nullable = false)
     private boolean active;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Purchase> purchaseList;
+    //@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true) // revisar
+    //private List<Purchase> purchaseList; //
+
+    public User(){};
+
+    public User (String username, String password, String fullName, String email, Date birthdate, String phoneNumber){
+        this.username = username;
+        this.password = password;
+        this.name = fullName;
+        this.email = email;
+        this.birthdate = birthdate;
+        this.phoneNumber = phoneNumber;
+        this.active = true;
+    }
 
 
     public Long getId() {

@@ -1,5 +1,56 @@
 package unlp.info.bd2.services;
 
+import unlp.info.bd2.model.DriverUser;
+import unlp.info.bd2.model.TourGuideUser;
+import unlp.info.bd2.model.User;
+import unlp.info.bd2.repositories.ToursRepositoryImpl;
+import unlp.info.bd2.utils.ToursException;
+
+import java.util.Date;
+import java.util.Optional;
+
 public class ToursServiceImpl implements ToursService{
 
+    private static ToursRepositoryImpl repository;
+
+    public ToursServiceImpl(ToursRepositoryImpl repository) {
+        this.repository = repository;
+    }
+
+    @Override
+    public User createUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber) throws ToursException {
+        User user = new User(username, password, fullName, email, birthdate, phoneNumber);
+        this.repository.saveUser(user);
+        return user;
+    }
+
+    @Override
+    public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String expedient) throws ToursException {
+        DriverUser driverUser = new DriverUser(username,password,fullName,email,birthdate,phoneNumber,expedient);
+        this.repository.saveDriverUser(driverUser);
+        return driverUser;
+    }
+
+    public TourGuideUser createTourGuideUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String education) throws ToursException {
+        TourGuideUser tourGuideUser = new TourGuideUser(username,password,fullName,email,birthdate,phoneNumber,education);
+        this.repository.saveTourGuideUser(tourGuideUser);
+        return tourGuideUser;
+    }
+
+    public Optional<User> getUserById(Long id) throws ToursException{
+        User user = this.repository.userById(id);
+        return Optional.ofNullable(user);
+    }
+    public Optional<User> getUserByUsername(String username) throws ToursException {
+        User user = this.repository.userByUsername(username);
+        return Optional.ofNullable(user);
+    }
+
+    public User updateUser(User user) throws ToursException{
+        this.repository.updateUser(user);
+        return user;
+    }
+    public void deleteUser(User user) throws ToursException{
+        this.repository.delateUser(user);
+    }
 }

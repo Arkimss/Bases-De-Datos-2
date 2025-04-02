@@ -1,5 +1,6 @@
 package unlp.info.bd2.repositories;
 
+import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.User;
 import unlp.info.bd2.model.TourGuideUser;
@@ -27,6 +28,27 @@ public class ToursRepositoryImpl {
 
     };
 
+    public void saveUser(User user){
+        Session sessionFetch = factory.openSession();
+        manager.getTransaction().begin();
+        sessionFetch.persist(user);
+        manager.getTransaction().commit();
+    }
+
+    public void saveDriverUser(DriverUser driverUser){
+        Session sessionFetch = factory.openSession();
+        manager.getTransaction().begin();
+        sessionFetch.persist(driverUser);
+        manager.getTransaction().commit();
+    }
+
+    public void saveTourGuideUser(TourGuideUser tourGuideUser){
+        Session sessionFetch = factory.openSession();
+        manager.getTransaction().begin();
+        sessionFetch.persist(tourGuideUser);
+        manager.getTransaction().commit();
+    }
+
     public List<User> userSpendingMoreThan(float mount){
         Session sessionFetch = factory.openSession();
         manager.getTransaction().begin();
@@ -50,4 +72,41 @@ public class ToursRepositoryImpl {
         manager.getTransaction().commit();
         return purchases;
     };
+
+    public User userById(long id) {
+        User user = null;
+        try {
+            Session sessionFetch = factory.openSession();
+            user = sessionFetch.find(User.class, id);
+        } catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        return user;
+    }
+
+    public User userByUsername(String username){
+        User user = null;
+        try {
+            Session sessionFetch = factory.openSession();
+            user = sessionFetch.find(User.class, username);
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        return user;
+    }
+
+    public User updateUser(User user){
+        Session sessionFetch = factory.openSession();
+        manager.getTransaction().begin();
+        sessionFetch.merge(user);
+        manager.getTransaction().commit();
+        return user;
+    }
+
+    public void delateUser(User user){
+        Session sessionFetch = factory.openSession();
+        manager.getTransaction().begin();
+        sessionFetch.remove(user);
+        manager.getTransaction().commit();
+    }
 }

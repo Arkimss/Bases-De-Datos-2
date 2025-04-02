@@ -1,6 +1,7 @@
 package unlp.info.bd2.model;
 
 
+import java.util.Date;
 import java.util.List;
 import jakarta.persistence.*;
 
@@ -11,8 +12,17 @@ public class DriverUser extends User {
     @Column(nullable = false, length = 200)
     private String expedient;
 
-    @ManyToMany
+    @ManyToMany(mappedBy = "routes", cascade = CascadeType.ALL)
     private List<Route> routes;
+
+
+
+    public DriverUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String expedient) {
+        super(username, password, fullName, email, birthdate, phoneNumber);
+        this.expedient = expedient;
+    }
+
+    public DriverUser(){};
 
     public String getExpedient() {
         return expedient;
