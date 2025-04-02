@@ -3,9 +3,6 @@ package unlp.info.bd2.model;
 import java.util.Date;
 import java.util.List;
 
-import org.hibernate.annotations.IdGeneratorType;
-
-import jakarta.annotation.Generated;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -49,6 +46,7 @@ public class Purchase {
     @JoinColumn(name = "review_id", referencedColumnName = "id", nullable = true)
     private Review review;
 
+    @OneToMany(mappedBy = "purchase", cascade = CascadeType.ALL)
     private List<ItemService> itemServiceList;
 
     public Purchase() {
