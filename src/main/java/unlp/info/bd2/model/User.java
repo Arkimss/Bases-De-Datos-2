@@ -35,8 +35,8 @@ public class User {
     @Column(nullable = false)
     private boolean active;
 
-    //@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true) // revisar
-    //private List<Purchase> purchaseList; //
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true) // revisar
+    private List<Purchase> purchaseList; //
 
     public User(){};
 

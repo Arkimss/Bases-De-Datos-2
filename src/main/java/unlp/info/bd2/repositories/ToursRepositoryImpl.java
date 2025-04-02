@@ -61,17 +61,23 @@ public class ToursRepositoryImpl {
         manager.getTransaction().begin();
         List<User> users = sessionFetch.createQuery("select u from User u join u.purchaseList p group by u order by count(p.id) desc", User.class).setMaxResults(5).getResultList()
         manager.getTransaction().commit();
-
+        return users;
     };
-//    public List<TourGuideUser> getTourGuidesWithRating1();
 
-    public List<Purchase> AllPurchasesOfUsername(String username){
+    public List<Purchase> allPurchasesOfUsername(String username){
         Session sessionFetch = factory.openSession();
         manager.getTransaction().begin();
         List<Purchase> purchases = sessionFetch.createQuery("from Purchase p where p.username = :username", Purchase.class).setParameter("username", username).getResultList();
         manager.getTransaction().commit();
         return purchases;
     };
+
+    // REVISAR
+    public List<TourGuideUser> tourGuidesWithRating1(){
+        Session sessionFetch = factory.openSession();
+        List<TourGuideUser> tourGuideUsers = sessionFetch.createQuery("select t from TourGuideUser join t.routes r join r.purchases p join p.review re where re.rating = 1",TourGuideUser.class)
+        return tourGuideUsers;
+    }
 
     public User userById(long id) {
         User user = null;

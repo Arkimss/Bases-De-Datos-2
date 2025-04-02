@@ -1,12 +1,14 @@
 package unlp.info.bd2.services;
 
 import unlp.info.bd2.model.DriverUser;
+import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.TourGuideUser;
 import unlp.info.bd2.model.User;
 import unlp.info.bd2.repositories.ToursRepositoryImpl;
 import unlp.info.bd2.utils.ToursException;
 
 import java.util.Date;
+import java.util.List;
 import java.util.Optional;
 
 public class ToursServiceImpl implements ToursService{
@@ -52,5 +54,25 @@ public class ToursServiceImpl implements ToursService{
     }
     public void deleteUser(User user) throws ToursException{
         this.repository.delateUser(user);
+    }
+
+    @Override
+    public List<Purchase> getAllPurchasesOfUsername(String username) {
+        return this.repository.allPurchasesOfUsername(username);
+    }
+
+    @Override
+    public List<User> getUserSpendingMoreThan(float mount) {
+        return this.repository.userSpendingMoreThan(mount);
+    }
+
+    @Override
+    public List<User> getTop5UsersMorePurchases() {
+        return this.repository.top5UsersMorePurchases();
+    }
+
+    @Override
+    public List<TourGuideUser> getTourGuidesWithRating1() {
+        return this.repository.tourGuidesWithRating1();
     }
 }
