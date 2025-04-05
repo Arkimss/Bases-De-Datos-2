@@ -2,7 +2,6 @@ package unlp.info.bd2.services;
 
 import java.util.List;
 import java.util.Optional;
-
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.MetadataSources;
@@ -19,7 +18,6 @@ public class ToursServiceImpl implements ToursService {
 
     private EntityManager manager;
     private ToursRepositoryImpl repository;
-
 
     public ToursServiceImpl(EntityManager manager) {
         this.manager = manager;
@@ -47,21 +45,11 @@ public class ToursServiceImpl implements ToursService {
     }
 
     public Optional<Route> getRouteById(Long id) {
-        EntityTransaction transaction = manager.getTransaction();
-
-        transaction.begin();
-        Optional<Route> route = repository.getObjectById(Route.class, id);
-        transaction.commit();
-        return route;
+        return repository.getObjectById(Route.class, id);
     }
     
     public List<Stop> getStopsByNameStart(String name) {
-        EntityTransaction transaction = manager.getTransaction();
-        
-        transaction.begin();
-        List<Stop> stops = repository.getStopsByNameStart(name);
-        transaction.commit();
-        return stops;
+        return repository.getStopsByNameStart(name);
     }
 
 }

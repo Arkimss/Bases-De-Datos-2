@@ -27,8 +27,5 @@ public class ToursRepositoryImpl {
 
         return manager.createQuery("FROM stops s WHERE s.name LIKE :name", Stop.class).
         setParameter("name", name + "%").getResultList();
-    }
-
-    
-    
+    } 
 }
