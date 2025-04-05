@@ -3,23 +3,73 @@ package unlp.info.bd2.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "routes") 
 public class Route {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "name")
     private String name;
 
+    @Column(name = "price")
     private float price;
 
+    @Column(name = "total_km")
     private float totalKm;
 
+    @Column(name = "max_number_users")
     private int maxNumberUsers;
 
+    @ManyToMany
+    @JoinTable(
+        name = "routes_stops",
+        joinColumns = @JoinColumn(name = "route_id"),
+        inverseJoinColumns = @JoinColumn(name = "stop_id")
+    )
     private List<Stop> stops;
 
+    @ManyToMany
+    @JoinTable(
+        name = "routes_drivers",
+        joinColumns = @JoinColumn(name = "route_id"),
+        inverseJoinColumns = @JoinColumn(name = "driver_id")
+    )
     private List<DriverUser> driverList;
 
+    @ManyToMany
+    @JoinTable(
+        name = "routes_guides",
+        joinColumns = @JoinColumn(name = "route_id"),
+        inverseJoinColumns = @JoinColumn(name = "guide_id")
+    )
     private List<TourGuideUser> tourGuideList;
+
+    public Route() {
+
+    }
+
+    public Route(String name, float price, float totalKm, int maxNumberUsers) {
+        this.name = name;
+        this.price = price;
+        this.totalKm = totalKm;
+        this.maxNumberUsers = maxNumberUsers;
+        this.stops = new ArrayList<Stop>();
+        this.driverList = new ArrayList<DriverUser>();
+        this.tourGuideList = new ArrayList<TourGuideUser>();
+    }
 
     public Long getId() {
         return id;

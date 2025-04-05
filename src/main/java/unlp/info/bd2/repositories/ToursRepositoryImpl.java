@@ -20,6 +20,12 @@ import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 import unlp.info.bd2.model.Purchase;
+import java.util.List;
+import java.util.Optional;
+
+import jakarta.persistence.EntityManager;
+import unlp.info.bd2.model.Route;
+import unlp.info.bd2.model.Stop;
 
 public class ToursRepositoryImpl {
 
@@ -115,13 +121,13 @@ public class ToursRepositoryImpl {
         manager.getTransaction().commit();
         return user;
     }
-
-    public void delateUser(User user){
+    
+    public void deleteUser(User user){
         Session sessionFetch = factory.openSession();
         manager.getTransaction().begin();
         sessionFetch.remove(user);
         manager.getTransaction().commit();
-
+    }
 
     public void savePurchase(Purchase purchase) {
         // Implementación para guardar la compra en la base de datos
@@ -168,4 +174,18 @@ public class ToursRepositoryImpl {
         session.getTransaction().commit();
         session.close();
     }
+
+    public void saveObject(Object object) {
+        manager.persist(object);
+    }
+
+    public <T> Optional<T> getObjectById(Class<T> entityClass, Long id) {
+        return Optional.ofNullable(manager.find(entityClass, id));
+    }
+
+    public List<Stop> getStopsByNameStart(String name) {
+        return manager.createQuery("FROM stops s WHERE s.name LIKE :name", Stop.class).
+        setParameter("name", name + "%").getResultList();
+    } 
 }
+
