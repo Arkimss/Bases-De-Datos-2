@@ -22,7 +22,7 @@ public class HibernateConfiguration {
     public LocalSessionFactoryBean sessionFactory() {
         LocalSessionFactoryBean sessionFactory = new LocalSessionFactoryBean();
         sessionFactory.setDataSource(this.dataSource());
-        sessionFactory.setPackagesToScan(new String[]{"unlp.info.bd2.model"});
+        sessionFactory.setPackagesToScan(new String[] { "unlp.info.bd2.model" });
         sessionFactory.setHibernateProperties(this.hibernateProperties());
         return sessionFactory;
     }
@@ -40,8 +40,7 @@ public class HibernateConfiguration {
     @Bean
     @Primary
     public PlatformTransactionManager hibernateTransactionManager() {
-        HibernateTransactionManager transactionManager
-                = new HibernateTransactionManager();
+        HibernateTransactionManager transactionManager = new HibernateTransactionManager();
         transactionManager.setSessionFactory(this.sessionFactory().getObject());
         return transactionManager;
     }
@@ -56,7 +55,7 @@ public class HibernateConfiguration {
         return hibernateProperties;
     }
 
-    private int getGroupNumber(){
+    private int getGroupNumber() {
         return 9;
     }
 
