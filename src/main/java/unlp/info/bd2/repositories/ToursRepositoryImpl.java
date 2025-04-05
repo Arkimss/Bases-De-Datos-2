@@ -1,6 +1,7 @@
 package unlp.info.bd2.repositories;
 
 import unlp.info.bd2.model.DriverUser;
+import unlp.info.bd2.model.ItemService;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.User;
 import unlp.info.bd2.model.TourGuideUser;
@@ -155,6 +156,15 @@ public class ToursRepositoryImpl {
         session.beginTransaction();
         session.persist(review);
         session.merge(review.getPurchase()); // Actualiza la compra en la base de datos
+        session.getTransaction().commit();
+        session.close();
+    }
+
+    public void saveItemService(ItemService itemService) {
+        Session session = factory.openSession();
+        session.beginTransaction();
+        session.persist(itemService);
+        session.merge(itemService.getPurchase()); // Actualiza la compra en la base de datos
         session.getTransaction().commit();
         session.close();
     }
