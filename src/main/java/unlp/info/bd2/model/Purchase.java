@@ -1,5 +1,6 @@
 package unlp.info.bd2.model;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -14,6 +15,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import unlp.info.bd2.utils.ToursException;
 
 @Entity
 @Table(name = "purchases")
@@ -50,6 +52,20 @@ public class Purchase {
     private List<ItemService> itemServiceList;
 
     public Purchase() {
+    }
+
+    public Purchase(String code, Date date, User user, Route route) {
+        this(code, user, route); // Uso el segundo constructor para los atributos comunes
+        this.date = date;
+    }
+
+    public Purchase(String code, User user, Route route) {
+        this.code = code;
+        this.totalPrice = 0;
+        this.user = user;
+        this.route = route;
+        this.itemServiceList = new ArrayList<>();
+        this.review = null;
     }
 
     public Long getId() {
@@ -114,5 +130,9 @@ public class Purchase {
 
     public void setItemServiceList(List<ItemService> itemServiceList) {
         this.itemServiceList = itemServiceList;
+    }
+
+    public void addItemService(ItemService itemService) {
+        this.itemServiceList.add(itemService);
     }
 }

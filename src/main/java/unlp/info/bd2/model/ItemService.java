@@ -31,6 +31,12 @@ public class ItemService {
     public ItemService() {
     }
 
+    public ItemService(int quantity, Purchase purchase, Service service) {
+        this.quantity = quantity;
+        this.purchase = purchase;
+        this.service = service;
+    }
+
     public Long getId() {
         return id;
     }
