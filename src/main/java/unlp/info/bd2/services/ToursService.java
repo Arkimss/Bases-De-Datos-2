@@ -16,8 +16,8 @@ public interface ToursService {
     User updateUser(User user) throws ToursException;
     void deleteUser(User user) throws ToursException;
     Stop createStop(String name, String description) throws ToursException;
-    List<Stop> getStopByNameStart(String name);
-    Route createRoute(String name, float price, float totalKm, int maxNumberOfUsers, List<Stop> stops) throws ToursException;
+    List<Stop> getStopsByNameStart(String name);
+    Route createRoute(String name, float price, float totalKm, int maxNumberUsers, List<Stop> stops) throws ToursException;
     Optional<Route> getRouteById(Long id);
     List<Route> getRoutesBelowPrice(float price);
     void assignDriverByUsername(String username, Long idRoute) throws ToursException;

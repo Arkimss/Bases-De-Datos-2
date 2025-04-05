@@ -61,6 +61,16 @@ public class Route {
 
     }
 
+    public Route(String name, float price, float totalKm, int maxNumberUsers) {
+        this.name = name;
+        this.price = price;
+        this.totalKm = totalKm;
+        this.maxNumberUsers = maxNumberUsers;
+        this.stops = new ArrayList<Stop>();
+        this.driverList = new ArrayList<DriverUser>();
+        this.tourGuideList = new ArrayList<TourGuideUser>();
+    }
+
     public Long getId() {
         return id;
     }
