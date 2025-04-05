@@ -5,14 +5,16 @@ import java.util.Date;
 import java.util.List;
 import jakarta.persistence.*;
 
+
 @Entity
 @Table(name = "driver_users")
+@PrimaryKeyJoinColumn(name = "user_fk")
 public class DriverUser extends User {
 
     @Column(nullable = false, length = 200)
     private String expedient;
 
-    @ManyToMany(mappedBy = "routes", cascade = CascadeType.ALL)
+    @ManyToMany(fetch = FetchType.LAZY) // revisar
     private List<Route> routes;
 
 

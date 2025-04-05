@@ -72,7 +72,7 @@ public class ToursRepositoryImpl {
         return purchases;
     };
 
-    // REVISAR
+     //REVISAR
     public List<TourGuideUser> tourGuidesWithRating1(){
         Session sessionFetch = factory.openSession();
         List<TourGuideUser> tourGuideUsers = sessionFetch.createQuery("select t from TourGuideUser join t.routes r join r.purchases p join p.review re where re.rating = 1",TourGuideUser.class)

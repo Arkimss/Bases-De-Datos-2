@@ -8,12 +8,13 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "tour_guide_users")
+@PrimaryKeyJoinColumn(name = "user_fk")
 public class TourGuideUser extends User {
 
     @Column(nullable = false, length = 100)
     private String education;
 
-    @ManyToMany(mappedBy = "routes",cascade = CascadeType.ALL);
+    @ManyToMany(cascade = CascadeType.PERSIST);
     private List<Route> routes;
 
     public TourGuideUser(){};
