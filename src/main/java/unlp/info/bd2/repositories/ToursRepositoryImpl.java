@@ -3,29 +3,52 @@ package unlp.info.bd2.repositories;
 import java.util.List;
 import java.util.Optional;
 
-import jakarta.persistence.EntityManager;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import unlp.info.bd2.model.Route;
 import unlp.info.bd2.model.Stop;
+import unlp.info.bd2.utils.ToursException;
 
 public class ToursRepositoryImpl {
 
-    private EntityManager manager;
+    @Autowired
+    private static SessionFactory sessionFactory;
 
-    public ToursRepositoryImpl(EntityManager manager) {
-        this.manager = manager;
+    public ToursRepositoryImpl() {
+
     }
 
-    public void saveObject(Object object) {
-        manager.persist(object);
+    public void save(Object object) {
+        sessionFactory.getCurrentSession().persist(object);
     }
 
-    public <T> Optional<T> getObjectById(Class<T> entityClass, Long id) {
-        return Optional.ofNullable(manager.find(entityClass, id));
+    public Route findRouteById(Long id) {
+        return sessionFactory.getCurrentSession().createQuery
+        ("FROM Route r WHERE r.id = :id", Route.class).
+        setParameter("id", id).getSingleResultOrNull();
     }
 
-    public List<Stop> getStopsByNameStart(String name) {
-
-        return manager.createQuery("FROM stops s WHERE s.name LIKE :name", Stop.class).
+    public List<Stop> findStopsByNameStart(String name) {
+        return sessionFactory.getCurrentSession().createQuery
+        ("FROM Stop s WHERE s.name LIKE :name", Stop.class).
         setParameter("name", name + "%").getResultList();
-    } 
+    }
+
+    public List<Route> findRoutesBelowPrice(float price) {
+        return sessionFactory.getCurrentSession().createQuery
+        ("FROM Route r WHERE r.price < :price", Route.class).
+        setParameter("price", price).getResultList();
+    }
+
+    public Long findDriverByUsername(String username) {
+        return sessionFactory.getCurrentSession().createQuery
+        ("SELECT d.id FROM DriverUser d WHERE d.username = :username", Long.class).
+        setParameter("username", username).getSingleResultOrNull();
+    }
+
+    public Long findTourGuideByUsername(String username) {
+        return sessionFactory.getCurrentSession().createQuery
+        ("SELECT t.id FROM TourGuideUser t WHERE t.username = :username", Long.class).
+        setParameter("username", username).getSingleResultOrNull();
+    }
 }

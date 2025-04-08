@@ -7,49 +7,66 @@ import org.hibernate.SessionFactory;
 import org.hibernate.boot.MetadataSources;
 import org.hibernate.boot.registry.StandardServiceRegistry;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+import org.springframework.transaction.annotation.Transactional;
 import unlp.info.bd2.repositories.ToursRepositoryImpl;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityTransaction;
 import unlp.info.bd2.model.Route;
 import unlp.info.bd2.model.Stop;
 import unlp.info.bd2.utils.ToursException;
 
 public class ToursServiceImpl implements ToursService {
 
-    private EntityManager manager;
     private ToursRepositoryImpl repository;
 
-    public ToursServiceImpl(EntityManager manager) {
-        this.manager = manager;
-        this.repository = new ToursRepositoryImpl(manager);
+    public ToursServiceImpl() {
+        this.repository = new ToursRepositoryImpl();
     }
 
+    @Transactional
     public Stop createStop(String name, String description) throws ToursException {
         Stop stop = new Stop(name, description);
-        EntityTransaction transaction = manager.getTransaction();
-
-        transaction.begin();
-        repository.saveObject(stop);
-        transaction.commit();
+        repository.save(stop);
         return stop;
     }
 
-    public Route createRoute(String name, float price, float totalKm, int maxNumberUsers, List<Stop> stops) throws ToursException {
+    @Transactional
+    public Route createRoute(String name, float price, float totalKm, int maxNumberUsers,
+        List<Stop> stops) throws ToursException {
         Route route = new Route(name, price, totalKm, maxNumberUsers);
-        EntityTransaction transaction = manager.getTransaction();
-
-        transaction.begin();
-        repository.saveObject(route);
-        transaction.commit();
+        repository.save(route);
         return route;
     }
 
+    @Transactional(readOnly = true)
     public Optional<Route> getRouteById(Long id) {
-        return repository.getObjectById(Route.class, id);
+        return Optional.ofNullable(repository.findRouteById(id));
     }
     
+    @Transactional(readOnly = true)
     public List<Stop> getStopsByNameStart(String name) {
-        return repository.getStopsByNameStart(name);
+        return repository.findStopsByNameStart(name);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Route> getRoutesBelowPrice(float price) {
+        return repository.findRoutesBelowPrice(price);
+    }
+
+    @Transactional
+    public void assignDriverByUsername(String username, Long idRoute) throws ToursException {
+        Long driverId = repository.findDriverByUsername(username);
+
+        if (driverId != null) {
+            //Falta la lógica para insertar el conductor a la ruta
+        }
+    }
+
+    @Transactional
+    public void assignTourGuideByUsername(String username, Long idRoute) throws ToursException {
+        Long guideId = repository.findTourGuideByUsername(username);
+
+        if (guideId != null) {
+            //Falta la lógica para insertar el guía a la ruta
+        }
     }
 
 }
