@@ -1,5 +1,6 @@
 package unlp.info.bd2.services;
 
+import org.springframework.transaction.annotation.Transactional;
 import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.TourGuideUser;
@@ -19,12 +20,20 @@ public class ToursServiceImpl implements ToursService{
         this.repository = repository;
     }
 
-    @Override
+    @Transactional
     public User createUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber) throws ToursException {
         User user = new User(username, password, fullName, email, birthdate, phoneNumber);
-        this.repository.saveUser(user);
+        this.repository.save(user);
         return user;
     }
+
+    @Transactional(readOnly = true)
+    public Optional<User> getUserByUsername(String username) throws ToursException {
+        User user = this.repository.userByUsername(username);
+        return Optional.ofNullable(user);
+    }
+
+
 
     @Override
     public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String expedient) throws ToursException {
@@ -43,10 +52,7 @@ public class ToursServiceImpl implements ToursService{
         User user = this.repository.userById(id);
         return Optional.ofNullable(user);
     }
-    public Optional<User> getUserByUsername(String username) throws ToursException {
-        User user = this.repository.userByUsername(username);
-        return Optional.ofNullable(user);
-    }
+
 
     public User updateUser(User user) throws ToursException{
         this.repository.updateUser(user);

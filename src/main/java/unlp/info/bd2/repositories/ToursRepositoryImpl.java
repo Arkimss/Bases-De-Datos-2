@@ -1,5 +1,6 @@
 package unlp.info.bd2.repositories;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.User;
@@ -16,17 +17,29 @@ import java.util.List;
 
 public class ToursRepositoryImpl {
 
-    private static SessionFactory factory;
-    private static EntityManager manager;
+
+    @Autowired
+    private static SessionFactory sessionFactory;
+    //private static EntityManager manager;
+
+    public void save(Object o){
+        this.sessionFactory.getCurrentSession().persist(o);
+    }
+    public User userByUsername(String username){
+        return sessionFactory.getCurrentSession().createQuery("from User u where u.username = :username", User.class).setParameter("username", username).getSingleResultOrNull();
+    }
+
+    // borrado fisico en user  y purchase bajo ciertas condiciones
+    // para el find/calculos, en usuario, no importas i esta activo o  no
+
+//    public ToursRepositoryImpl() {
+//        final StandardServiceRegistry registry = new StandardServiceRegistryBuilder().configure().build();
+//        factory = new MetadataSources(registry).buildMetadata().buildSessionFactory();
+//        manager = factory.createEntityManager();
+//
+//    };
 
 
-
-    public ToursRepositoryImpl() {
-        final StandardServiceRegistry registry = new StandardServiceRegistryBuilder().configure().build();
-        factory = new MetadataSources(registry).buildMetadata().buildSessionFactory();
-        manager = factory.createEntityManager();
-
-    };
 
     public void saveUser(User user){
         Session sessionFetch = factory.openSession();
@@ -59,7 +72,7 @@ public class ToursRepositoryImpl {
     public List<User> top5UsersMorePurchases(){
         Session sessionFetch = factory.openSession();
         manager.getTransaction().begin();
-        List<User> users = sessionFetch.createQuery("select u from User u join u.purchaseList p group by u order by count(p.id) desc", User.class).setMaxResults(5).getResultList()
+        List<User> users = sessionFetch.createQuery("select u from User u join u.purchaseList p group by u order by count(p.id) desc", User.class).setMaxResults(5).getResultList();
         manager.getTransaction().commit();
         return users;
     };
@@ -90,16 +103,7 @@ public class ToursRepositoryImpl {
         return user;
     }
 
-    public User userByUsername(String username){
-        User user = null;
-        try {
-            Session sessionFetch = factory.openSession();
-            user = sessionFetch.find(User.class, username);
-        }catch (Exception e){
-            System.out.println(e.getMessage());
-        }
-        return user;
-    }
+
 
     public User updateUser(User user){
         Session sessionFetch = factory.openSession();
