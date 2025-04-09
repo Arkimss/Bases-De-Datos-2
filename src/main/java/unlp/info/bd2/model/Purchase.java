@@ -44,7 +44,7 @@ public class Purchase {
     private Route route;
 
     // No me deja poner nullable = true
-    @OneToOne(optional = true, cascade = CascadeType.ALL)
+    @OneToOne(optional = true, cascade = { CascadeType.PERSIST, CascadeType.MERGE })
     @JoinColumn(name = "review_id", referencedColumnName = "id", nullable = true)
     private Review review;
 

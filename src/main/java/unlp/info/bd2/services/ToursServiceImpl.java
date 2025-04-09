@@ -4,7 +4,7 @@ import java.util.Date;
 import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
-
+import org.springframework.transaction.annotation.Transactional;
 import unlp.info.bd2.model.Route;
 import unlp.info.bd2.model.Service;
 import unlp.info.bd2.model.ItemService;
@@ -18,38 +18,43 @@ public class ToursServiceImpl implements ToursService {
 
     private ToursRepositoryImpl repository;
 
+    @Transactional
     public Purchase createPurchase(String code, Route route, User user) throws ToursException {
         Purchase purchase = new Purchase(code, user, route);
-        repository.savePurchase(purchase);
+        repository.save(purchase);
         return purchase;
     }
 
+    @Transactional
     public Purchase createPurchase(String code, Date date, Route route, User user) throws ToursException {
         Purchase purchase = new Purchase(code, date, user, route);
-        repository.savePurchase(purchase);
+        repository.update(purchase);
         return purchase;
     }
 
+    @Transactional(readOnly = true)
     public Optional<Purchase> getPurchaseByCode(String code) {
         return repository.getPurchaseByCode(code);
     }
 
+    @Transactional
     public void deletePurchase(Purchase purchase) throws ToursException {
-        repository.deletePurchase(purchase);
+        repository.delete(purchase);
     }
 
+    @Transactional
     public Review addReviewToPurchase(int rating, String comment, Purchase purchase) throws ToursException {
         Review review = new Review(rating, comment, purchase);
         purchase.setReview(review);
-        repository.saveReview(review); // Guardar la reseña en la base de datos y actualiza el purchase recibido.
+        repository.update(purchase); // actualiza el purchase recibido asociando el review a él
         return review;
     }
 
+    @Transactional
     public ItemService addItemToPurchase(Service service, int quantity, Purchase purchase) throws ToursException {
         ItemService itemService = new ItemService(quantity, purchase, service);
         purchase.addItemService(itemService);
-        repository.saveItemService(itemService); // Guardar el ItemService en la base de datos y actualiza el purchase
-                                                 // recibido.
+        repository.update(purchase); // y actualiza el purchase recibido asociando el itemService a él
         return itemService;
 
     }
