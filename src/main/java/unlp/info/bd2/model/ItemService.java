@@ -68,4 +68,8 @@ public class ItemService {
     public void setService(Service service) {
         this.service = service;
     }
+
+    public float getPrice() {
+        return this.quantity * this.service.getPrice();
+    }
 }

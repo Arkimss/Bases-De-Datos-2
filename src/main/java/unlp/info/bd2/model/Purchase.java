@@ -134,5 +134,6 @@ public class Purchase {
 
     public void addItemService(ItemService itemService) {
         this.itemServiceList.add(itemService);
+        this.setTotalPrice(this.getTotalPrice() + itemService.getPrice());
     }
 }

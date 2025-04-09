@@ -1,12 +1,14 @@
 package unlp.info.bd2.services;
 
 import java.util.Date;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import unlp.info.bd2.model.Route;
 import unlp.info.bd2.model.Service;
+import unlp.info.bd2.model.Supplier;
 import unlp.info.bd2.model.ItemService;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.Review;
@@ -59,4 +61,28 @@ public class ToursServiceImpl implements ToursService {
 
     }
 
+    @Transactional(readOnly = true)
+    public List<Purchase> getTop10MoreExpensivePurchasesInServices() {
+        return repository.Top10MoreExpensivePurchasesInServices();
+    }
+
+    @Transactional(readOnly = true)
+    public long getCountOfPurchasesBetweenDates(Date start, Date end) {
+        return repository.countOfPurchasesBetweenDates(start, end);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Supplier> getTopNSuppliersInPurchases(int n) {
+        return repository.getTopNSuppliersInPurchases(n);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Service> getServiceNoAddedToPurchases() {
+        return repository.serviceNoAddedToPurchases();
+    }
+
+    @Transactional(readOnly = true)
+    public Service getMostDemandedService() {
+        return repository.mostDemandedService();
+    }
 }

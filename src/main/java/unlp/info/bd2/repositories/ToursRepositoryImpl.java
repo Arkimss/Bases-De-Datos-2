@@ -1,5 +1,6 @@
 package unlp.info.bd2.repositories;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import org.hibernate.SessionFactory;
@@ -8,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import unlp.info.bd2.model.ItemService;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.Review;
+import unlp.info.bd2.model.Service;
+import unlp.info.bd2.model.Supplier;
 import unlp.info.bd2.utils.ToursException;
 
 public class ToursRepositoryImpl {
@@ -37,4 +40,44 @@ public class ToursRepositoryImpl {
         sessionFactory.getCurrentSession().merge(object);
     }
 
+    // PREGUNTAR
+    public List<Purchase> Top10MoreExpensivePurchasesInServices() {
+        return sessionFactory.getCurrentSession()
+                .createQuery(
+                        "FROM Purchase p ORDER BY p.totalPrice DESC",
+                        Purchase.class)
+                .setMaxResults(10)
+                .getResultList();
+    }
+
+    public long countOfPurchasesBetweenDates(Date start, Date end) {
+        return sessionFactory.getCurrentSession()
+                .createQuery("SELECT COUNT(p) FROM Purchase p WHERE p.date > :start AND p.date < end", Long.class)
+                .setParameter("start", start)
+                .setParameter("end", end).getSingleResult();
+
+    }
+
+    public List<Supplier> getTopNSuppliersInPurchases(int n) {
+        return sessionFactory.getCurrentSession()
+                .createQuery(
+                        "SELECT s FROM Supplier s JOIN s.Service se JOIN se.itemServiceList its GROUP BY s.id ORDER BY COUNT(its) DESC ",
+                        Supplier.class)
+                .setMaxResults(n)
+                .getResultList();
+    }
+
+    public Service mostDemandedService() {
+        return sessionFactory.getCurrentSession()
+                .createQuery("FROM Service s JOIN s.itemServiceList its GROUP BY s.id ORDER BY COUNT(its) DESC",
+                        Service.class)
+                .uniqueResult();
+    }
+
+    public List<Service> serviceNoAddedToPurchases() {
+        return sessionFactory.getCurrentSession()
+                .createQuery("FROM Service s WHERE s.id NOT IN (SELECT its.service.id FROM ItemService its)",
+                        Service.class)
+                .getResultList();
+    }
 }
