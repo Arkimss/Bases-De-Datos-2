@@ -21,6 +21,10 @@ public class ToursServiceImpl implements ToursService {
 
     private ToursRepositoryImpl repository;
 
+    public ToursServiceImpl(ToursRepositoryImpl repository) {
+        this.repository = repository;
+    }
+
     @Transactional
     public Purchase createPurchase(String code, Route route, User user) throws ToursException {
         this.validatePurchaseByCode(code); // Verifico si existe una compra con el mismo código

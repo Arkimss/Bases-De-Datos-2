@@ -1,6 +1,5 @@
 package unlp.info.bd2.model;
 
-
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -14,12 +13,14 @@ public class TourGuideUser extends User {
     @Column
     private String education;
 
-    @ManyToMany(cascade = CascadeType.PERSIST);
+    @ManyToMany(cascade = CascadeType.PERSIST)
     private List<Route> routes;
 
-    public TourGuideUser(){};
+    public TourGuideUser() {
+    };
 
-    public TourGuideUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String education){
+    public TourGuideUser(String username, String password, String fullName, String email, Date birthdate,
+            String phoneNumber, String education) {
         super(username, password, fullName, email, birthdate, phoneNumber);
         this.education = education;
     }
@@ -40,8 +41,8 @@ public class TourGuideUser extends User {
         this.routes = routes;
     }
 
-    public boolean isNotAsociated(){
-        return ( super.isNotAsociated() && this.routes.isEmpty());
+    public boolean isNotAsociated() {
+        return (super.isNotAsociated() && this.routes.isEmpty());
     }
 
 }
