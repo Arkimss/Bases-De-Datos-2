@@ -41,4 +41,8 @@ public class DriverUser extends User {
     public void setRouts(List<Route> routs) {
         this.routes = routs;
     }
+
+    public boolean getCondition(){
+        return ( super.getCondition() & this.routes.isEmpty());
+    }
 }

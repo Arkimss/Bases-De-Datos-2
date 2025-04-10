@@ -34,50 +34,59 @@ public class ToursServiceImpl implements ToursService{
     }
 
 
-
-    @Override
+    @Transactional
     public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String expedient) throws ToursException {
         DriverUser driverUser = new DriverUser(username,password,fullName,email,birthdate,phoneNumber,expedient);
-        this.repository.saveDriverUser(driverUser);
+        this.repository.save(driverUser);
         return driverUser;
     }
 
+    @Transactional
     public TourGuideUser createTourGuideUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String education) throws ToursException {
         TourGuideUser tourGuideUser = new TourGuideUser(username,password,fullName,email,birthdate,phoneNumber,education);
-        this.repository.saveTourGuideUser(tourGuideUser);
+        this.repository.save(tourGuideUser);
         return tourGuideUser;
     }
 
+    @Transactional(readOnly = true)
     public Optional<User> getUserById(Long id) throws ToursException{
         User user = this.repository.userById(id);
         return Optional.ofNullable(user);
     }
 
-
+    @Transactional
     public User updateUser(User user) throws ToursException{
         this.repository.updateUser(user);
         return user;
     }
+    @Transactional
     public void deleteUser(User user) throws ToursException{
-        this.repository.delateUser(user);
+        try{
+            if (user.canBeDesactivated()){
+                this.repository.delateUser(user);
+            }
+        } catch (Exception e) {
+            throw new ToursException(e.getMessage());
+        }
+
     }
 
-    @Override
+    @Transactional(readOnly = true)
     public List<Purchase> getAllPurchasesOfUsername(String username) {
         return this.repository.allPurchasesOfUsername(username);
     }
 
-    @Override
+    @Transactional(readOnly = true)
     public List<User> getUserSpendingMoreThan(float mount) {
         return this.repository.userSpendingMoreThan(mount);
     }
 
-    @Override
+    @Transactional(readOnly = true)
     public List<User> getTop5UsersMorePurchases() {
         return this.repository.top5UsersMorePurchases();
     }
 
-    @Override
+    @Transactional(readOnly = true)
     public List<TourGuideUser> getTourGuidesWithRating1() {
         return this.repository.tourGuidesWithRating1();
     }

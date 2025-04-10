@@ -123,4 +123,20 @@ public class User {
     public void setActive(boolean active) {
         this.active = active;
     }
+
+    public boolean getCondition(){
+        return this.purchaseList.isEmpty();
+    }
+
+    public boolean canBeDesactivated(){
+        if (this.isActive()){
+            if (!this.getCondition()){
+                return true;
+            }else{
+                throw new RuntimeException("El usuario se encuentra desactivado");
+            }
+        }else{
+            throw new RuntimeException("l usuario se encuentra desactivado");
+        }
+    }
 }
