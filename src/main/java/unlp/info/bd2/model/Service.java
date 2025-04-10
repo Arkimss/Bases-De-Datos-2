@@ -36,7 +36,12 @@ public class Service {
     @JoinColumn(name = "supplier_id")
     private Supplier supplier;
 
-    public Service() {
+    public Service() {};
+
+    public Service(String name,float price,String description) {
+        this.name = name;
+        this.price = price;
+        this.description = description;
         this.itemServiceList = new ArrayList<>();
     }
 

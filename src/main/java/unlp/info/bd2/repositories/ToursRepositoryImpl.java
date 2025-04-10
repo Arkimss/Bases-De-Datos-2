@@ -46,37 +46,39 @@ public class ToursRepositoryImpl {
 
 
     public List<User> userSpendingMoreThan(float mount){
-        return this.sessionFactory.getCurrentSession().createQuery("select p.user from Purchase p group by p.user having sum(p.totalPrice) > :mount", User.class).setParameter("mount", mount).getResultList();
+        return sessionFactory.getCurrentSession().createQuery("select p.user from Purchase p group by p.user having sum(p.totalPrice) > :mount", User.class).setParameter("mount", mount).getResultList();
     };
     public List<User> top5UsersMorePurchases(){
-        return this.sessionFactory.getCurrentSession().createQuery("select u from User u join u.purchaseList p group by u order by count(p.id) desc", User.class).setMaxResults(5).getResultList();
+        return sessionFactory.getCurrentSession().createQuery("select u from User u join u.purchaseList p group by u order by count(p.id) desc", User.class).setMaxResults(5).getResultList();
     };
 
     public List<Purchase> allPurchasesOfUsername(String username){
-        return this.sessionFactory.getCurrentSession().createQuery("from Purchase p where p.user.username = :username", Purchase.class).setParameter("username", username).getResultList();
+        return sessionFactory.getCurrentSession().createQuery("from Purchase p where p.user.username = :username", Purchase.class).setParameter("username", username).getResultList();
     };
 
      //REVISAR
     public List<TourGuideUser> tourGuidesWithRating1(){
-        return this.sessionFactory.getCurrentSession().createQuery("select t from Review re join re.purchase p join p.route r join r.tourGuideList t where re.rating = 1",TourGuideUser.class).getResultList();
+        return sessionFactory.getCurrentSession().createQuery("select t from Review re join re.purchase p join p.route r join r.tourGuideList t where re.rating = 1",TourGuideUser.class).getResultList();
     }
 
     public User userById(long id) {
 
-        return this.sessionFactory.getCurrentSession().createQuery("from User u where u.id = id", User.class).setParameter("id",id).getSingleResultOrNull();
+        return sessionFactory.getCurrentSession().createQuery("from User u where u.id = id", User.class).setParameter("id",id).getSingleResultOrNull();
     }
 
 
     public User updateUser(User user){
-        this.sessionFactory.getCurrentSession().merge(user);
+        sessionFactory.getCurrentSession().merge(user);
         return user;
     }
 
     public void deleteUser(User user){
         user.setActive(false);
-        this.sessionFactory.getCurrentSession().merge(user);
+        sessionFactory.getCurrentSession().merge(user);
 
     }
+
+
 
 
     public Optional<Purchase> getPurchaseByCode(String code) {
@@ -112,6 +114,10 @@ public class ToursRepositoryImpl {
 
     }
 
+    public Supplier getSupplierById(Long id){
+        return sessionFactory.getCurrentSession().createQuery("from Supplier s where s.id = id", Supplier.class).setParameter("id",id).getSingleResultOrNull();
+    }
+;
     public Optional<Purchase> getPurchaseByDate(Date date, User user) {
         return sessionFactory.getCurrentSession()
                 .createQuery("FROM Purchase p WHERE p.date = :date AND p.user = :user", Purchase.class)

@@ -30,6 +30,11 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public User createUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber) throws ToursException {
         User user = new User(username, password, fullName, email, birthdate, phoneNumber);
+
+        if(this.repository.userById(user.getId()) == null ){
+            throw new ToursException("Constraint Violation");
+        }
+
         this.repository.save(user);
         return user;
     }
@@ -58,6 +63,9 @@ public class ToursServiceImpl implements ToursService {
     @Transactional(readOnly = true)
     public Optional<User> getUserById(Long id) throws ToursException {
         User user = this.repository.userById(id);
+        if( user == null ){
+            throw new ToursException("No existe el usuario");
+        }
         return Optional.ofNullable(user);
     }
 
@@ -202,5 +210,16 @@ public class ToursServiceImpl implements ToursService {
         if (existentSupplier) {
             throw new ToursException("Constraint Violation");
         }
+    }
+    //Revisar
+    public Service addServiceToSupplier(String name, float price, String description, Supplier supplier) throws ToursException{
+        Service service = new Service(name,price,description);
+        supplier.addService(service);
+
+        return service;
+    }
+
+    public Optional<Supplier> getSupplierById(Long id){
+        return Optional.ofNullable(this.repository.getSupplierById(id));
     }
 }

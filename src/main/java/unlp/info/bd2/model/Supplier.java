@@ -70,4 +70,8 @@ public class Supplier {
         this.services = services;
     }
 
+    public void addService(Service service){
+        this.services.add(service);
+    }
+
 }
