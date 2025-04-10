@@ -88,4 +88,10 @@ public class ToursRepositoryImpl {
                         Service.class)
                 .getResultList();
     }
+
+    public Optional<Supplier> getSupplierByAuthorizationNumber(String authorizationNumber) {
+        return sessionFactory.getCurrentSession()
+                .createQuery("FROM Supplier s WHERE s.authorizationNumber = :authorizationNumber", Supplier.class)
+                .setParameter("authorizationNumber", authorizationNumber).uniqueResultOptional();
+    }
 }

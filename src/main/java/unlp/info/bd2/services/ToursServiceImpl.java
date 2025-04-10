@@ -105,4 +105,20 @@ public class ToursServiceImpl implements ToursService {
             throw new ToursException("No puede realizarse la compra");
         }
     }
+
+    public Supplier createSupplier(String businessName, String authorizationNumber) throws ToursException {
+
+        validateSupplierByAuthorizationNumber(authorizationNumber);
+        Supplier supplier = new Supplier(businessName, authorizationNumber);
+        repository.save(supplier);
+        return supplier;
+    }
+
+    public void validateSupplierByAuthorizationNumber(String authorizationNumber) throws ToursException {
+        // Verifico si existe un proveedor con el mismo número de autorización
+        Boolean existentSupplier = repository.getSupplierByAuthorizationNumber(authorizationNumber).isPresent();
+        if (existentSupplier) {
+            throw new ToursException("Constraint Violation");
+        }
+    }
 }

@@ -1,5 +1,6 @@
 package unlp.info.bd2.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.Column;
@@ -21,7 +22,7 @@ public class Supplier {
     @Column(name = "business_name", nullable = false)
     private String businessName;
 
-    @Column(name = "authorization_number", nullable = false)
+    @Column(name = "authorization_number", nullable = false, unique = true)
     private String authorizationNumber;
 
     @OneToMany(mappedBy = "supplier") // No se si poner cascade porque los servicios parecen independientes de los
@@ -29,6 +30,12 @@ public class Supplier {
     private List<Service> services;
 
     public Supplier() {
+    }
+
+    public Supplier(String businessName, String authorizationNumber) {
+        this.businessName = businessName;
+        this.authorizationNumber = authorizationNumber;
+        this.services = new ArrayList<Service>();
     }
 
     public Long getId() {
