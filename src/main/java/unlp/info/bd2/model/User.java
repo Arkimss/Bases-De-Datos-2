@@ -124,19 +124,16 @@ public class User {
         this.active = active;
     }
 
-    public boolean getCondition(){
+    public boolean isNotAsociated(){
         return this.purchaseList.isEmpty();
     }
 
     public boolean canBeDesactivated(){
-        if (this.isActive()){
-            if (!this.getCondition()){
-                return true;
-            }else{
-                throw new RuntimeException("El usuario se encuentra desactivado");
-            }
+
+        if (this.isNotAsociated()){
+            return true;
         }else{
-            throw new RuntimeException("l usuario se encuentra desactivado");
+            return false;
         }
     }
 }

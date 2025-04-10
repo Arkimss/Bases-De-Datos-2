@@ -58,7 +58,7 @@ public class ToursRepositoryImpl {
         return user;
     }
 
-    public void delateUser(User user){
+    public void deleteUser(User user){
         user.setActive(false);
         this.sessionFactory.getCurrentSession().merge(user);
 

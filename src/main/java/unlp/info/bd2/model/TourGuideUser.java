@@ -40,8 +40,8 @@ public class TourGuideUser extends User {
         this.routes = routes;
     }
 
-    public boolean getCondition(){
-        return ( super.getCondition() & this.routes.isEmpty());
+    public boolean isNotAsociated(){
+        return ( super.isNotAsociated() && this.routes.isEmpty());
     }
 
 }

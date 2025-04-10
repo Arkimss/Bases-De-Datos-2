@@ -42,7 +42,7 @@ public class DriverUser extends User {
         this.routes = routs;
     }
 
-    public boolean getCondition(){
-        return ( super.getCondition() & this.routes.isEmpty());
+    public boolean isNotAsociated(){
+        return ( super.isNotAsociated() & this.routes.isEmpty());
     }
 }

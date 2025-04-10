@@ -61,13 +61,16 @@ public class ToursServiceImpl implements ToursService{
     }
     @Transactional
     public void deleteUser(User user) throws ToursException{
-        try{
-            if (user.canBeDesactivated()){
-                this.repository.delateUser(user);
-            }
-        } catch (Exception e) {
-            throw new ToursException(e.getMessage());
+
+        if (!user.isActive()){
+            throw new ToursException("El usuario ya se encuentra desactivado");
         }
+
+        if (!user.canBeDesactivated()){
+            throw new ToursException("El usuario no puede ser desactivado");
+        }
+
+        this.repository.deleteUser(user);
 
     }
 
