@@ -29,6 +29,19 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public Purchase createPurchase(String code, Date date, Route route, User user) throws ToursException {
+
+        // Verifico si existe una compra con el mismo código
+        Boolean existentPurchase = repository.getPurchaseByCode(code).isPresent();
+        if (existentPurchase) {
+            throw new ToursException("Constraint Violation");
+        }
+
+        // Verifico si existe una compra con la misma fecha
+        Boolean existentPurchaseByDate = repository.getPurchaseByDate(date, user).isPresent();
+        if (existentPurchaseByDate) {
+            throw new ToursException("No puede realizarse la compra");
+        }
+
         Purchase purchase = new Purchase(code, date, user, route);
         repository.update(purchase);
         return purchase;

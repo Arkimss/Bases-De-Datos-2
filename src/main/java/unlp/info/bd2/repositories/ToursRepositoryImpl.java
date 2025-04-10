@@ -11,6 +11,7 @@ import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.Review;
 import unlp.info.bd2.model.Service;
 import unlp.info.bd2.model.Supplier;
+import unlp.info.bd2.model.User;
 import unlp.info.bd2.utils.ToursException;
 
 public class ToursRepositoryImpl {
@@ -52,10 +53,17 @@ public class ToursRepositoryImpl {
 
     public long countOfPurchasesBetweenDates(Date start, Date end) {
         return sessionFactory.getCurrentSession()
-                .createQuery("SELECT COUNT(p) FROM Purchase p WHERE p.date > :start AND p.date < end", Long.class)
+                .createQuery("SELECT COUNT(p) FROM Purchase p WHERE p.date > :start AND p.date < :end", Long.class)
                 .setParameter("start", start)
                 .setParameter("end", end).getSingleResult();
 
+    }
+
+    public Optional<Purchase> getPurchaseByDate(Date date, User user) {
+        return sessionFactory.getCurrentSession()
+                .createQuery("FROM Purchase p WHERE p.date = :date AND p.user = :user", Purchase.class)
+                .setParameter("date", date)
+                .setParameter("user", user).uniqueResultOptional();
     }
 
     public List<Supplier> getTopNSuppliersInPurchases(int n) {
