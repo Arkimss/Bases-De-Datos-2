@@ -14,7 +14,7 @@ public class DriverUser extends User {
     @Column(length = 200)
     private String expedient;
 
-    @ManyToMany(fetch = FetchType.LAZY) // revisar
+    @ManyToMany(fetch = FetchType.EAGER,cascade = CascadeType.PERSIST) // revisar
     private List<Route> routes;
 
 

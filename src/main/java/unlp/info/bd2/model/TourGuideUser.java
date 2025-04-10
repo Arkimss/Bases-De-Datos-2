@@ -14,7 +14,7 @@ public class TourGuideUser extends User {
     @Column
     private String education;
 
-    @ManyToMany(cascade = CascadeType.PERSIST);
+    @ManyToMany(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER);
     private List<Route> routes;
 
     public TourGuideUser(){};
