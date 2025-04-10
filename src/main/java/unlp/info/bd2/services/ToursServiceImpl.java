@@ -22,6 +22,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public Purchase createPurchase(String code, Route route, User user) throws ToursException {
+        this.validatePurchaseByCode(code); // Verifico si existe una compra con el mismo código
         Purchase purchase = new Purchase(code, user, route);
         repository.save(purchase);
         return purchase;
@@ -30,18 +31,8 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public Purchase createPurchase(String code, Date date, Route route, User user) throws ToursException {
 
-        // Verifico si existe una compra con el mismo código
-        Boolean existentPurchase = repository.getPurchaseByCode(code).isPresent();
-        if (existentPurchase) {
-            throw new ToursException("Constraint Violation");
-        }
-
-        // Verifico si existe una compra con la misma fecha
-        Boolean existentPurchaseByDate = repository.getPurchaseByDate(date, user).isPresent();
-        if (existentPurchaseByDate) {
-            throw new ToursException("No puede realizarse la compra");
-        }
-
+        this.validatePurchaseByCode(code); // Verifico si existe una compra con el mismo código
+        this.validatePurchaseByDate(date, user); // Verifico si existe una compra con la misma fecha
         Purchase purchase = new Purchase(code, date, user, route);
         repository.update(purchase);
         return purchase;
@@ -97,5 +88,21 @@ public class ToursServiceImpl implements ToursService {
     @Transactional(readOnly = true)
     public Service getMostDemandedService() {
         return repository.mostDemandedService();
+    }
+
+    public void validatePurchaseByCode(String code) throws ToursException {
+        // Verifico si existe una compra con el mismo código
+        Boolean existentPurchase = repository.getPurchaseByCode(code).isPresent();
+        if (existentPurchase) {
+            throw new ToursException("Constraint Violation");
+        }
+    }
+
+    public void validatePurchaseByDate(Date date, User user) throws ToursException {
+        // Verifico si existe una compra con la misma fecha
+        Boolean existentPurchaseByDate = repository.getPurchaseByDate(date, user).isPresent();
+        if (existentPurchaseByDate) {
+            throw new ToursException("No puede realizarse la compra");
+        }
     }
 }
