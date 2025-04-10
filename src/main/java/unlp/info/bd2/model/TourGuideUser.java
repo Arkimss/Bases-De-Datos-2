@@ -8,7 +8,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "tour_guide_users")
-@PrimaryKeyJoinColumn(name = "user_fk")
+@DiscriminatorValue("tourist")
 public class TourGuideUser extends User {
 
     @Column

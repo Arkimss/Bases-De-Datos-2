@@ -8,10 +8,10 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "driver_users")
-@PrimaryKeyJoinColumn(name = "user_fk")
+@DiscriminatorValue("guide")
 public class DriverUser extends User {
 
-    @Column(nullable = false, length = 200)
+    @Column(length = 200)
     private String expedient;
 
     @ManyToMany(fetch = FetchType.LAZY) // revisar
