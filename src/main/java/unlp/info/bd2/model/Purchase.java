@@ -1,27 +1,72 @@
 package unlp.info.bd2.model;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import unlp.info.bd2.utils.ToursException;
+
+@Entity
+@Table(name = "purchases")
+
 public class Purchase {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
+    @Column(name = "code", nullable = false, unique = true)
     private String code;
 
+    @Column(name = "total_price", nullable = false)
     private float totalPrice;
 
+    @Column(name = "date", nullable = false)
     private Date date;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
     private User user;
 
+    @ManyToOne
+    @JoinColumn(name = "route_id")
     private Route route;
 
+    // No me deja poner nullable = true
+    @OneToOne(optional = true, cascade = { CascadeType.PERSIST, CascadeType.MERGE })
+    @JoinColumn(name = "review_id", referencedColumnName = "id", nullable = true)
     private Review review;
 
+    @OneToMany(mappedBy = "purchase", cascade = CascadeType.ALL)
     private List<ItemService> itemServiceList;
 
+    public Purchase() {
+    }
 
+    public Purchase(String code, Date date, User user, Route route) {
+        this(code, user, route); // Uso el segundo constructor para los atributos comunes
+        this.date = date;
+    }
+
+    public Purchase(String code, User user, Route route) {
+        this.code = code;
+        this.totalPrice = 0;
+        this.user = user;
+        this.route = route;
+        this.itemServiceList = new ArrayList<>();
+        this.review = null;
+    }
 
     public Long getId() {
         return id;
@@ -85,5 +130,10 @@ public class Purchase {
 
     public void setItemServiceList(List<ItemService> itemServiceList) {
         this.itemServiceList = itemServiceList;
+    }
+
+    public void addItemService(ItemService itemService) {
+        this.itemServiceList.add(itemService);
+        this.setTotalPrice(this.getTotalPrice() + itemService.getPrice());
     }
 }

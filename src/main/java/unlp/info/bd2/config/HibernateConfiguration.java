@@ -40,8 +40,7 @@ public class HibernateConfiguration {
     @Bean
     @Primary
     public PlatformTransactionManager hibernateTransactionManager() {
-        HibernateTransactionManager transactionManager
-                = new HibernateTransactionManager();
+        HibernateTransactionManager transactionManager = new HibernateTransactionManager();
         transactionManager.setSessionFactory(this.sessionFactory().getObject());
         return transactionManager;
     }
