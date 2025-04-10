@@ -28,9 +28,9 @@ public interface ToursService {
 
     Stop createStop(String name, String description) throws ToursException;
 
-    List<Stop> getStopByNameStart(String name);
+    List<Stop> getStopsByNameStart(String name);
 
-    Route createRoute(String name, float price, float totalKm, int maxNumberOfUsers, List<Stop> stops)
+    Route createRoute(String name, float price, float totalKm, int maxNumberUsers, List<Stop> stops)
             throws ToursException;
 
     Optional<Route> getRouteById(Long id);

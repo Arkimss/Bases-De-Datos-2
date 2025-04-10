@@ -9,7 +9,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import unlp.info.bd2.model.ItemService;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.Review;
+import unlp.info.bd2.model.Route;
 import unlp.info.bd2.model.Service;
+import unlp.info.bd2.model.Stop;
 import unlp.info.bd2.model.Supplier;
 import unlp.info.bd2.model.User;
 import unlp.info.bd2.utils.ToursException;
@@ -20,6 +22,7 @@ public class ToursRepositoryImpl {
     private static SessionFactory sessionFactory;
 
     public ToursRepositoryImpl() {
+
     }
 
     public void save(Object object) {
@@ -87,5 +90,32 @@ public class ToursRepositoryImpl {
                 .createQuery("FROM Service s WHERE s.id NOT IN (SELECT its.service.id FROM ItemService its)",
                         Service.class)
                 .getResultList();
+    }
+
+    public Route findRouteById(Long id) {
+        return sessionFactory.getCurrentSession().createQuery("FROM Route r WHERE r.id = :id", Route.class)
+                .setParameter("id", id).getSingleResultOrNull();
+    }
+
+    public List<Stop> findStopsByNameStart(String name) {
+        return sessionFactory.getCurrentSession().createQuery("FROM Stop s WHERE s.name LIKE :name", Stop.class)
+                .setParameter("name", name + "%").getResultList();
+    }
+
+    public List<Route> findRoutesBelowPrice(float price) {
+        return sessionFactory.getCurrentSession().createQuery("FROM Route r WHERE r.price < :price", Route.class)
+                .setParameter("price", price).getResultList();
+    }
+
+    public Long findDriverByUsername(String username) {
+        return sessionFactory.getCurrentSession()
+                .createQuery("SELECT d.id FROM DriverUser d WHERE d.username = :username", Long.class)
+                .setParameter("username", username).getSingleResultOrNull();
+    }
+
+    public Long findTourGuideByUsername(String username) {
+        return sessionFactory.getCurrentSession()
+                .createQuery("SELECT t.id FROM TourGuideUser t WHERE t.username = :username", Long.class)
+                .setParameter("username", username).getSingleResultOrNull();
     }
 }
