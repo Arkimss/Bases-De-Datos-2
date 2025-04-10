@@ -30,12 +30,12 @@ public class ToursRepositoryImpl {
     private static SessionFactory sessionFactory;
 
 
-    public ToursRepositoryImpl() {
+    public ToursRepositoryImpl() {};
 
-    };
     public void save(Object o){
         this.sessionFactory.getCurrentSession().persist(o);
     }
+
     public User userByUsername(String username){
         return sessionFactory.getCurrentSession().createQuery("from User u where u.username = :username", User.class).setParameter("username", username).getSingleResultOrNull();
     }
@@ -53,12 +53,12 @@ public class ToursRepositoryImpl {
     };
 
     public List<Purchase> allPurchasesOfUsername(String username){
-        return this.sessionFactory.getCurrentSession().createQuery("from Purchase p where p.username = :username", Purchase.class).setParameter("username", username).getResultList();
+        return this.sessionFactory.getCurrentSession().createQuery("from Purchase p where p.user.username = :username", Purchase.class).setParameter("username", username).getResultList();
     };
 
      //REVISAR
     public List<TourGuideUser> tourGuidesWithRating1(){
-        return this.sessionFactory.getCurrentSession().createQuery("select t from Review re join re.purchase p join p.routes r.tourGuideList t where re.rating = 1",TourGuideUser.class).getResultList();
+        return this.sessionFactory.getCurrentSession().createQuery("select t from Review re join re.purchase p join p.route r join r.tourGuideList t where re.rating = 1",TourGuideUser.class).getResultList();
     }
 
     public User userById(long id) {
@@ -78,15 +78,6 @@ public class ToursRepositoryImpl {
 
     }
 
-    @Autowired
-    private static SessionFactory sessionFactory;
-
-    public ToursRepositoryImpl() {
-    }
-
-    public void save(Object object) {
-        sessionFactory.getCurrentSession().persist(object);
-    }
 
     public Optional<Purchase> getPurchaseByCode(String code) {
         Purchase p = sessionFactory.getCurrentSession().createQuery("FROM Purchase WHERE code = :code", Purchase.class)
@@ -131,7 +122,7 @@ public class ToursRepositoryImpl {
     public List<Supplier> getTopNSuppliersInPurchases(int n) {
         return sessionFactory.getCurrentSession()
                 .createQuery(
-                        "SELECT s FROM Supplier s JOIN s.Service se JOIN se.itemServiceList its GROUP BY s.id ORDER BY COUNT(its) DESC ",
+                        "SELECT s FROM Supplier s JOIN s.services se JOIN se.itemServiceList its GROUP BY s.id ORDER BY COUNT(its) DESC ",
                         Supplier.class)
                 .setMaxResults(n)
                 .getResultList();
