@@ -11,7 +11,7 @@ import jakarta.persistence.*;
 @PrimaryKeyJoinColumn(name = "user_fk")
 public class TourGuideUser extends User {
 
-    @Column(nullable = false, length = 100)
+    @Column
     private String education;
 
     @ManyToMany(cascade = CascadeType.PERSIST);
