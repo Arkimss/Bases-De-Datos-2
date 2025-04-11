@@ -3,6 +3,7 @@ package unlp.info.bd2.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -21,19 +22,19 @@ public class Route {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "name")
+    @Column(name = "name", nullable = false)
     private String name;
 
-    @Column(name = "price")
+    @Column(name = "price", nullable = false)
     private float price;
 
-    @Column(name = "total_km")
+    @Column(name = "total_km", nullable = false)
     private float totalKm;
 
-    @Column(name = "max_number_users")
+    @Column(name = "max_number_users", nullable = false)
     private int maxNumberUsers;
 
-    @ManyToMany
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
         name = "routes_stops",
         joinColumns = @JoinColumn(name = "route_id"),
@@ -41,7 +42,7 @@ public class Route {
     )
     private List<Stop> stops;
 
-    @ManyToMany
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
         name = "routes_drivers",
         joinColumns = @JoinColumn(name = "route_id"),
@@ -49,7 +50,7 @@ public class Route {
     )
     private List<DriverUser> driverList;
 
-    @ManyToMany
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
         name = "routes_guides",
         joinColumns = @JoinColumn(name = "route_id"),
@@ -133,6 +134,14 @@ public class Route {
 
     public void setTourGuideList(List<TourGuideUser> tourGuideList) {
         this.tourGuideList = tourGuideList;
+    }
+
+    public void addDriver(DriverUser driver) {
+        this.driverList.add(driver);
+    }
+
+    public void addTourGuide(TourGuideUser guide) {
+        this.tourGuideList.add(guide);
     }
 
 }

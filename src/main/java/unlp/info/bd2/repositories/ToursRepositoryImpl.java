@@ -1,12 +1,13 @@
 package unlp.info.bd2.repositories;
-
 import java.util.List;
 import java.util.Optional;
-
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import unlp.info.bd2.model.Service;
+import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Route;
 import unlp.info.bd2.model.Stop;
+import unlp.info.bd2.model.TourGuideUser;
 import unlp.info.bd2.utils.ToursException;
 
 public class ToursRepositoryImpl {
@@ -22,9 +23,19 @@ public class ToursRepositoryImpl {
         sessionFactory.getCurrentSession().persist(object);
     }
 
+    public void update(Object object) {
+        sessionFactory.getCurrentSession().merge(object);
+    }
+
     public Route findRouteById(Long id) {
         return sessionFactory.getCurrentSession().createQuery
         ("FROM Route r WHERE r.id = :id", Route.class).
+        setParameter("id", id).getSingleResultOrNull();
+    }
+
+    public Service findServiceById(Long id) {
+        return sessionFactory.getCurrentSession().createQuery
+        ("FROM Service s WHERE s.id = :id", Service.class).
         setParameter("id", id).getSingleResultOrNull();
     }
 
@@ -40,15 +51,26 @@ public class ToursRepositoryImpl {
         setParameter("price", price).getResultList();
     }
 
-    public Long findDriverByUsername(String username) {
+    public DriverUser findDriverByUsername(String username) {
         return sessionFactory.getCurrentSession().createQuery
-        ("SELECT d.id FROM DriverUser d WHERE d.username = :username", Long.class).
+        ("FROM DriverUser d WHERE d.username = :username", DriverUser.class).
         setParameter("username", username).getSingleResultOrNull();
     }
 
-    public Long findTourGuideByUsername(String username) {
+    public TourGuideUser findTourGuideByUsername(String username) {
         return sessionFactory.getCurrentSession().createQuery
-        ("SELECT t.id FROM TourGuideUser t WHERE t.username = :username", Long.class).
+        ("FROM TourGuideUser t WHERE t.username = :username", TourGuideUser.class).
         setParameter("username", username).getSingleResultOrNull();
     }
+
+    public Service findServiceByNameAndSupplierId(String name, Long id) {
+        return sessionFactory.getCurrentSession().createQuery
+        ("SELECT se FROM Service se INNER JOIN se.supplier WHERE se.name = :name",Service.class).
+        setParameter("name", name).getSingleResultOrNull();
+    }
+
+/*     public Long getMaxStopOfRoutes() {
+        return sessionFactory.getCurrentSession().createQuery
+        ("")
+    } */
 }

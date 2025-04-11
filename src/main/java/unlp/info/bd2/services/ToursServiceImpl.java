@@ -9,8 +9,11 @@ import org.hibernate.boot.registry.StandardServiceRegistry;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.springframework.transaction.annotation.Transactional;
 import unlp.info.bd2.repositories.ToursRepositoryImpl;
+import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Route;
+import unlp.info.bd2.model.Service;
 import unlp.info.bd2.model.Stop;
+import unlp.info.bd2.model.TourGuideUser;
 import unlp.info.bd2.utils.ToursException;
 
 public class ToursServiceImpl implements ToursService {
@@ -53,20 +56,36 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public void assignDriverByUsername(String username, Long idRoute) throws ToursException {
-        Long driverId = repository.findDriverByUsername(username);
+        DriverUser driver = repository.findDriverByUsername(username);
+        Route route = repository.findRouteById(idRoute);
 
-        if (driverId != null) {
-            //Falta la lógica para insertar el conductor a la ruta
-        }
+        route.addDriver(driver);
+        driver.addRoute(route);
+        repository.save(route);
     }
 
     @Transactional
     public void assignTourGuideByUsername(String username, Long idRoute) throws ToursException {
-        Long guideId = repository.findTourGuideByUsername(username);
+        TourGuideUser guide = repository.findTourGuideByUsername(username);
+        Route route = repository.findRouteById(idRoute);
 
-        if (guideId != null) {
-            //Falta la lógica para insertar el guía a la ruta
-        }
+        route.addTourGuide(guide);
+        guide.addRoute(route);
+        repository.save(route);
+    }
+
+    @Transactional
+    public Service updateServicePriceById(Long id, float newPrice) throws ToursException {
+        Service service = repository.findServiceById(id);
+
+        service.setPrice(newPrice);
+        repository.update(service);
+        return service;
+    }
+
+    public Optional<Service> getServiceByNameAndSupplierId(String name, Long id) 
+        throws ToursException {
+        return Optional.ofNullable(repository.findServiceByNameAndSupplierId(name, id));
     }
 
 }
