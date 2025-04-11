@@ -1,13 +1,30 @@
 package unlp.info.bd2.model;
 
 
+import java.util.Date;
 import java.util.List;
+import jakarta.persistence.*;
 
+
+@Entity
+@Table(name = "driver_users")
+@DiscriminatorValue("guide")
 public class DriverUser extends User {
 
+    @Column(length = 200)
     private String expedient;
 
+    @ManyToMany(fetch = FetchType.EAGER,cascade = CascadeType.PERSIST) // revisar
     private List<Route> routes;
+
+
+
+    public DriverUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String expedient) {
+        super(username, password, fullName, email, birthdate, phoneNumber);
+        this.expedient = expedient;
+    }
+
+    public DriverUser(){};
 
     public String getExpedient() {
         return expedient;
@@ -23,5 +40,9 @@ public class DriverUser extends User {
 
     public void setRouts(List<Route> routs) {
         this.routes = routs;
+    }
+
+    public boolean isNotAsociated(){
+        return ( super.isNotAsociated() & this.routes.isEmpty());
     }
 }

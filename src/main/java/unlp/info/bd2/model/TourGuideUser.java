@@ -4,13 +4,25 @@ package unlp.info.bd2.model;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "tour_guide_users")
+@DiscriminatorValue("tourist")
 public class TourGuideUser extends User {
 
+    @Column
     private String education;
 
+    @ManyToMany(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER);
     private List<Route> routes;
 
+    public TourGuideUser(){};
+
+    public TourGuideUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String education){
+        super(username, password, fullName, email, birthdate, phoneNumber);
+        this.education = education;
+    }
 
     public String getEducation() {
         return education;
@@ -26,6 +38,10 @@ public class TourGuideUser extends User {
 
     public void setRoutes(List<Route> routes) {
         this.routes = routes;
+    }
+
+    public boolean isNotAsociated(){
+        return ( super.isNotAsociated() && this.routes.isEmpty());
     }
 
 }

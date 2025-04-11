@@ -179,5 +179,5 @@ public class DBInitializer {
         Review review14 = this.toursService.addReviewToPurchase(3, "Me encantó el tour, pero el guía no era ductil con el portugués.", purchase16);
         Review review15 = this.toursService.addReviewToPurchase(3, "Estuvo bien, aunque esperaba más.", purchase17);
         Review review16 = this.toursService.addReviewToPurchase(1, "Muy caro para lo que se brinda.", purchase18);
-    }
+   }
 }

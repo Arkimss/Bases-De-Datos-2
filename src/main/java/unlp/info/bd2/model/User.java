@@ -3,26 +3,54 @@ package unlp.info.bd2.model;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import jakarta.persistence.*;
 
+
+@Entity
+@Table(name = "users")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "user")
 public class User {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique=true)
     private String username;
 
+    @Column(nullable = false)
     private String password;
 
+    @Column(name = "full_name",nullable = false)
     private String name;
 
+    @Column(nullable = false)
     private String email;
 
+    @Column(nullable = false)
     private Date birthdate;
 
+    @Column(name = "phone_number",nullable = false)
     private String phoneNumber;
 
+    @Column(nullable = false)
     private boolean active;
 
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
     private List<Purchase> purchaseList;
+
+    public User(){};
+
+    public User (String username, String password, String fullName, String email, Date birthdate, String phoneNumber){
+        this.username = username;
+        this.password = password;
+        this.name = fullName;
+        this.email = email;
+        this.birthdate = birthdate;
+        this.phoneNumber = phoneNumber;
+        this.active = true;
+    }
 
 
     public Long getId() {
@@ -95,5 +123,18 @@ public class User {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    public boolean isNotAsociated(){
+        return this.purchaseList.isEmpty();
+    }
+
+    public boolean canBeDesactivated(){
+
+        if (this.isNotAsociated()){
+            return true;
+        }else{
+            return false;
+        }
     }
 }
