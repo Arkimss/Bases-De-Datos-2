@@ -65,13 +65,31 @@ public class ToursRepositoryImpl {
 
     public Service findServiceByNameAndSupplierId(String name, Long id) {
         return sessionFactory.getCurrentSession().createQuery
-        ("SELECT se FROM Service se INNER JOIN se.supplier su WHERE se.name = :name AND su.id = :id",
+        ("SELECT se FROM Service se JOIN se.supplier su WHERE se.name = :name AND su.id = :id",
         Service.class).setParameter("id", id).setParameter("name", name).
         getSingleResultOrNull();
     }
 
-/*     public Long getMaxStopOfRoutes() {
+    public Long getMaxStopOfRoutes() {
         return sessionFactory.getCurrentSession().createQuery
-        ("")
-    } */
+        ("SELECT size(r.stops) FROM Route r ORDER BY size(stops) DESC", Long.class).
+        setMaxResults(1).getSingleResult();
+    }
+
+    public List<Route> getRoutesWithStop(Stop stop) {
+        return sessionFactory.getCurrentSession().createQuery
+        ("FROM Route r WHERE size(r.stops) > 0", Route.class).getResultList();
+    }
+
+    public List<Route> getRoutesNotSell() {
+        return sessionFactory.getCurrentSession().createQuery
+        ("SELECT r FROM Route r LEFT JOIN Purchase p ON r = p.route WHERE p.id IS NULL", Route.class).
+        getResultList();
+    }
+
+    public List<Route> getTop3RoutesWithMaxRating() {
+        return sessionFactory.getCurrentSession().createQuery
+        ("SELECT p.route FROM Purchase p GROUP BY p.route ORDER BY AVG(p.Review.rating) DESC", 
+        Route.class).setMaxResults(3).getResultList();
+    }
 }
