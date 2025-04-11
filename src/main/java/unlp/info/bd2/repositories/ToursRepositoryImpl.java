@@ -7,6 +7,7 @@ import unlp.info.bd2.model.User;
 import unlp.info.bd2.model.TourGuideUser;
 
 import org.hibernate.SessionFactory;
+import org.hibernate.exception.ConstraintViolationException;
 
 import java.util.List;
 
@@ -19,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import unlp.info.bd2.model.ItemService;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.Review;
+import unlp.info.bd2.model.Route;
 import unlp.info.bd2.model.Service;
 import unlp.info.bd2.model.Supplier;
 import unlp.info.bd2.model.User;
@@ -41,13 +43,12 @@ public class ToursRepositoryImpl {
         }
     }
 
-
     public User userByUsername(String username){
         return sessionFactory.getCurrentSession().createQuery("from User u where u.username = :username", User.class).setParameter("username", username).getSingleResultOrNull();
     }
 
-    // borrado fisico en user  y purchase bajo ciertas condiciones
-    // para el find/calculos, en usuario, no importas i esta activo o  no
+    // borrado fisico en user y purchase bajo ciertas condiciones
+    // para el find/calculos, en usuario, no importas i esta activo o no
 
 
 
@@ -145,5 +146,10 @@ public class ToursRepositoryImpl {
                 .setParameter("authorizationNumber", authorizationNumber).uniqueResultOptional();
     }
 
-
+    public Long getCountOfUsersByRoutes(Route route) {
+        return sessionFactory.getCurrentSession()
+                .createQuery("SELECT COUNT(u) FROM User u JOIN u.purchaseList p JOIN p.route r WHERE r = :route",
+                        Long.class)
+                .setParameter("route", route).getSingleResult();
+    }
 }

@@ -30,12 +30,7 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public User createUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber) throws ToursException {
         User user = new User(username, password, fullName, email, birthdate, phoneNumber);
-
-        if(repository.userById(user.getId()) == null ){
-            throw new ToursException("Constraint Violation"); //Pasar a repository
-        }
-
-        repository.save(user);
+        this.repository.save(user);
         return user;
     }
 
@@ -62,10 +57,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public Optional<User> getUserById(Long id) throws ToursException {
-        User user = repository.userById(id);
-        if( user == null ){
-            throw new ToursException("No existe el usuario");
-        }
+        User user = this.repository.userById(id);
         return Optional.ofNullable(user);
     }
 
@@ -126,8 +118,9 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public Purchase createPurchase(String code, Date date, Route route, User user) throws ToursException {
 
-        this.validatePurchaseByCode(code); // Verifico si existe una compra con el mismo código
-        this.validatePurchaseByDate(date, user); // Verifico si existe una compra con la misma fecha
+        if (!isRouteAvailable(route)) {
+            throw new ToursException("No puede realizarse la compra");
+        }
         Purchase purchase = new Purchase(code, date, user, route);
         repository.update(purchase);
         return purchase;
@@ -185,14 +178,6 @@ public class ToursServiceImpl implements ToursService {
         return repository.mostDemandedService();
     }
 
-    public void validatePurchaseByCode(String code) throws ToursException {
-        // Verifico si existe una compra con el mismo código
-        Boolean existentPurchase = repository.getPurchaseByCode(code).isPresent();
-        if (existentPurchase) {
-            throw new ToursException("Constraint Violation");
-        }
-    }
-
     public void validatePurchaseByDate(Date date, User user) throws ToursException {
         // Verifico si existe una compra con la misma fecha
         Boolean existentPurchaseByDate = repository.getPurchaseByDate(date, user).isPresent();
@@ -201,6 +186,7 @@ public class ToursServiceImpl implements ToursService {
         }
     }
 
+    @Transactional
     public Supplier createSupplier(String businessName, String authorizationNumber) throws ToursException {
 
         validateSupplierByAuthorizationNumber(authorizationNumber);
@@ -209,12 +195,9 @@ public class ToursServiceImpl implements ToursService {
         return supplier;
     }
 
-    public void validateSupplierByAuthorizationNumber(String authorizationNumber) throws ToursException {
-        // Verifico si existe un proveedor con el mismo número de autorización
-        Boolean existentSupplier = repository.getSupplierByAuthorizationNumber(authorizationNumber).isPresent();
-        if (existentSupplier) {
-            throw new ToursException("Constraint Violation");
-        }
+    @Transactional(readOnly = true)
+    public boolean isRouteAvailable(Route route) {
+        return repository.getCountOfUsersByRoutes(route) < route.getMaxNumberUsers();
     }
     //Revisar si pongo el cascade.MERGE esto guarda el supplier y actualiza el service no?
     public Service addServiceToSupplier(String name, float price, String description, Supplier supplier) throws ToursException{
