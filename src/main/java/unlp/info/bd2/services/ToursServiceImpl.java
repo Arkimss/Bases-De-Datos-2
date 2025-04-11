@@ -17,8 +17,6 @@ import unlp.info.bd2.model.ItemService;
 
 import unlp.info.bd2.model.Review;
 
-
-
 public class ToursServiceImpl implements ToursService {
 
     private static ToursRepositoryImpl repository;
@@ -28,7 +26,8 @@ public class ToursServiceImpl implements ToursService {
     }
 
     @Transactional
-    public User createUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber) throws ToursException {
+    public User createUser(String username, String password, String fullName, String email, Date birthdate,
+            String phoneNumber) throws ToursException {
         User user = new User(username, password, fullName, email, birthdate, phoneNumber);
         this.repository.save(user);
         return user;
@@ -40,17 +39,19 @@ public class ToursServiceImpl implements ToursService {
         return Optional.ofNullable(user);
     }
 
-
     @Transactional
-    public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String expedient) throws ToursException {
+    public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate,
+            String phoneNumber, String expedient) throws ToursException {
         DriverUser driverUser = new DriverUser(username, password, fullName, email, birthdate, phoneNumber, expedient);
         this.repository.save(driverUser);
         return driverUser;
     }
 
     @Transactional
-    public TourGuideUser createTourGuideUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String education) throws ToursException {
-        TourGuideUser tourGuideUser = new TourGuideUser(username, password, fullName, email, birthdate, phoneNumber, education);
+    public TourGuideUser createTourGuideUser(String username, String password, String fullName, String email,
+            Date birthdate, String phoneNumber, String education) throws ToursException {
+        TourGuideUser tourGuideUser = new TourGuideUser(username, password, fullName, email, birthdate, phoneNumber,
+                education);
         this.repository.save(tourGuideUser);
         return tourGuideUser;
     }
@@ -104,7 +105,6 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public Purchase createPurchase(String code, Route route, User user) throws ToursException {
-        this.validatePurchaseByCode(code); // Verifico si existe una compra con el mismo código
         Purchase purchase = new Purchase(code, user, route);
         repository.save(purchase);
         return purchase;
@@ -113,8 +113,9 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public Purchase createPurchase(String code, Date date, Route route, User user) throws ToursException {
 
-        this.validatePurchaseByCode(code); // Verifico si existe una compra con el mismo código
-        this.validatePurchaseByDate(date, user); // Verifico si existe una compra con la misma fecha
+        if (!isRouteAvailable(route)) {
+            throw new ToursException("No puede realizarse la compra");
+        }
         Purchase purchase = new Purchase(code, date, user, route);
         repository.update(purchase);
         return purchase;
@@ -172,14 +173,6 @@ public class ToursServiceImpl implements ToursService {
         return repository.mostDemandedService();
     }
 
-    public void validatePurchaseByCode(String code) throws ToursException {
-        // Verifico si existe una compra con el mismo código
-        Boolean existentPurchase = repository.getPurchaseByCode(code).isPresent();
-        if (existentPurchase) {
-            throw new ToursException("Constraint Violation");
-        }
-    }
-
     public void validatePurchaseByDate(Date date, User user) throws ToursException {
         // Verifico si existe una compra con la misma fecha
         Boolean existentPurchaseByDate = repository.getPurchaseByDate(date, user).isPresent();
@@ -188,19 +181,16 @@ public class ToursServiceImpl implements ToursService {
         }
     }
 
+    @Transactional
     public Supplier createSupplier(String businessName, String authorizationNumber) throws ToursException {
-
-        validateSupplierByAuthorizationNumber(authorizationNumber);
         Supplier supplier = new Supplier(businessName, authorizationNumber);
         repository.save(supplier);
         return supplier;
     }
 
-    public void validateSupplierByAuthorizationNumber(String authorizationNumber) throws ToursException {
-        // Verifico si existe un proveedor con el mismo número de autorización
-        Boolean existentSupplier = repository.getSupplierByAuthorizationNumber(authorizationNumber).isPresent();
-        if (existentSupplier) {
-            throw new ToursException("Constraint Violation");
-        }
+    @Transactional(readOnly = true)
+    public boolean isRouteAvailable(Route route) {
+        return repository.getCountOfUsersByRoutes(route) < route.getMaxNumberUsers();
     }
+
 }
