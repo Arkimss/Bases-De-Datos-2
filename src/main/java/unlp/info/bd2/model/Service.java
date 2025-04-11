@@ -38,10 +38,11 @@ public class Service {
 
     public Service() {};
 
-    public Service(String name,float price,String description) {
+    public Service(String name,float price,String description, Supplier supplier) {
         this.name = name;
         this.price = price;
         this.description = description;
+        this.supplier = supplier;
         this.itemServiceList = new ArrayList<>();
     }
 

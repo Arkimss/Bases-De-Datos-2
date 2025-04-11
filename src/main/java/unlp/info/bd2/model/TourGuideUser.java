@@ -14,7 +14,7 @@ public class TourGuideUser extends User {
     @Column
     private String education;
 
-    @ManyToMany(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER);
+    @ManyToMany(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
     private List<Route> routes;
 
     public TourGuideUser(){};
@@ -42,6 +42,11 @@ public class TourGuideUser extends User {
 
     public boolean isNotAsociated(){
         return ( super.isNotAsociated() && this.routes.isEmpty());
+    }
+
+
+    public boolean isLogical(){
+        return false;
     }
 
 }

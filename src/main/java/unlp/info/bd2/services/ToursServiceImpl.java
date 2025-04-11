@@ -24,24 +24,24 @@ public class ToursServiceImpl implements ToursService {
     private static ToursRepositoryImpl repository;
 
     public ToursServiceImpl(ToursRepositoryImpl repository) {
-        this.repository = repository;
+        repository = repository;
     }
 
     @Transactional
     public User createUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber) throws ToursException {
         User user = new User(username, password, fullName, email, birthdate, phoneNumber);
 
-        if(this.repository.userById(user.getId()) == null ){
-            throw new ToursException("Constraint Violation");
+        if(repository.userById(user.getId()) == null ){
+            throw new ToursException("Constraint Violation"); //Pasar a repository
         }
 
-        this.repository.save(user);
+        repository.save(user);
         return user;
     }
 
     @Transactional(readOnly = true)
     public Optional<User> getUserByUsername(String username) throws ToursException {
-        User user = this.repository.userByUsername(username);
+        User user = repository.userByUsername(username);
         return Optional.ofNullable(user);
     }
 
@@ -49,20 +49,20 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String expedient) throws ToursException {
         DriverUser driverUser = new DriverUser(username, password, fullName, email, birthdate, phoneNumber, expedient);
-        this.repository.save(driverUser);
+        repository.save(driverUser);
         return driverUser;
     }
 
     @Transactional
     public TourGuideUser createTourGuideUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String education) throws ToursException {
         TourGuideUser tourGuideUser = new TourGuideUser(username, password, fullName, email, birthdate, phoneNumber, education);
-        this.repository.save(tourGuideUser);
+        repository.save(tourGuideUser);
         return tourGuideUser;
     }
 
     @Transactional(readOnly = true)
     public Optional<User> getUserById(Long id) throws ToursException {
-        User user = this.repository.userById(id);
+        User user = repository.userById(id);
         if( user == null ){
             throw new ToursException("No existe el usuario");
         }
@@ -71,7 +71,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public User updateUser(User user) throws ToursException {
-        this.repository.updateUser(user);
+        repository.update(user);
         return user;
     }
 
@@ -86,7 +86,12 @@ public class ToursServiceImpl implements ToursService {
             throw new ToursException("El usuario no puede ser desactivado");
         }
 
-        this.repository.deleteUser(user);
+        if (user.isLogical()){
+            user.setActive(false);
+            repository.update(user); //Delete Logico
+        }else{
+            repository.delete(user);
+        }
 
     }
 
@@ -211,15 +216,16 @@ public class ToursServiceImpl implements ToursService {
             throw new ToursException("Constraint Violation");
         }
     }
-    //Revisar
+    //Revisar si pongo el cascade.MERGE esto guarda el supplier y actualiza el service no?
     public Service addServiceToSupplier(String name, float price, String description, Supplier supplier) throws ToursException{
-        Service service = new Service(name,price,description);
+        Service service = new Service(name,price,description,supplier);
         supplier.addService(service);
-
+        repository.update(supplier);
         return service;
     }
 
+    @Transactional(readOnly = true)
     public Optional<Supplier> getSupplierById(Long id){
-        return Optional.ofNullable(this.repository.getSupplierById(id));
+        return Optional.ofNullable(repository.getSupplierById(id));
     }
 }

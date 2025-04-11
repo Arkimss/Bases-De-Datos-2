@@ -137,4 +137,8 @@ public class User {
             return false;
         }
     }
+
+    public boolean isLogical(){
+        return true;
+    }
 }

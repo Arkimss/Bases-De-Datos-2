@@ -1,5 +1,6 @@
 package unlp.info.bd2.repositories;
 
+import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.User;
@@ -32,9 +33,14 @@ public class ToursRepositoryImpl {
 
     public ToursRepositoryImpl() {};
 
-    public void save(Object o){
-        this.sessionFactory.getCurrentSession().persist(o);
+    public void save(Object o) throws ToursException{
+        try {
+            sessionFactory.getCurrentSession().persist(o);
+        } catch (ConstraintViolationException e){
+            throw new ToursException("Constraint Violation");
+        }
     }
+
 
     public User userByUsername(String username){
         return sessionFactory.getCurrentSession().createQuery("from User u where u.username = :username", User.class).setParameter("username", username).getSingleResultOrNull();
@@ -49,7 +55,7 @@ public class ToursRepositoryImpl {
         return sessionFactory.getCurrentSession().createQuery("select p.user from Purchase p group by p.user having sum(p.totalPrice) > :mount", User.class).setParameter("mount", mount).getResultList();
     };
     public List<User> top5UsersMorePurchases(){
-        return sessionFactory.getCurrentSession().createQuery("select u from User u join u.purchaseList p group by u order by count(p.id) desc", User.class).setMaxResults(5).getResultList();
+        return sessionFactory.getCurrentSession().createQuery("select u from User u order by size(u.purchaseList) desc", User.class).setMaxResults(5).getResultList();
     };
 
     public List<Purchase> allPurchasesOfUsername(String username){
@@ -65,21 +71,6 @@ public class ToursRepositoryImpl {
 
         return sessionFactory.getCurrentSession().createQuery("from User u where u.id = id", User.class).setParameter("id",id).getSingleResultOrNull();
     }
-
-
-    public User updateUser(User user){
-        sessionFactory.getCurrentSession().merge(user);
-        return user;
-    }
-
-    public void deleteUser(User user){
-        user.setActive(false);
-        sessionFactory.getCurrentSession().merge(user);
-
-    }
-
-
-
 
     public Optional<Purchase> getPurchaseByCode(String code) {
         Purchase p = sessionFactory.getCurrentSession().createQuery("FROM Purchase WHERE code = :code", Purchase.class)
@@ -153,4 +144,6 @@ public class ToursRepositoryImpl {
                 .createQuery("FROM Supplier s WHERE s.authorizationNumber = :authorizationNumber", Supplier.class)
                 .setParameter("authorizationNumber", authorizationNumber).uniqueResultOptional();
     }
+
+
 }

@@ -45,4 +45,8 @@ public class DriverUser extends User {
     public boolean isNotAsociated(){
         return ( super.isNotAsociated() & this.routes.isEmpty());
     }
+
+    public boolean isLogical(){
+        return false;
+    }
 }
