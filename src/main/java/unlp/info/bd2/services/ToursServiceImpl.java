@@ -61,7 +61,7 @@ public class ToursServiceImpl implements ToursService {
 
         route.addDriver(driver);
         driver.addRoute(route);
-        repository.save(route);
+        repository.update(route);
     }
 
     @Transactional
@@ -71,7 +71,7 @@ public class ToursServiceImpl implements ToursService {
 
         route.addTourGuide(guide);
         guide.addRoute(route);
-        repository.save(route);
+        repository.update(route);
     }
 
     @Transactional
@@ -83,6 +83,7 @@ public class ToursServiceImpl implements ToursService {
         return service;
     }
 
+    @Transactional
     public Optional<Service> getServiceByNameAndSupplierId(String name, Long id) 
         throws ToursException {
         return Optional.ofNullable(repository.findServiceByNameAndSupplierId(name, id));

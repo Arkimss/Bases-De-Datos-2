@@ -65,8 +65,9 @@ public class ToursRepositoryImpl {
 
     public Service findServiceByNameAndSupplierId(String name, Long id) {
         return sessionFactory.getCurrentSession().createQuery
-        ("SELECT se FROM Service se INNER JOIN se.supplier WHERE se.name = :name",Service.class).
-        setParameter("name", name).getSingleResultOrNull();
+        ("SELECT se FROM Service se INNER JOIN se.supplier su WHERE se.name = :name AND su.id = :id",
+        Service.class).setParameter("id", id).setParameter("name", name).
+        getSingleResultOrNull();
     }
 
 /*     public Long getMaxStopOfRoutes() {
