@@ -1,6 +1,5 @@
 package unlp.info.bd2.model;
 
-
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -47,6 +46,10 @@ public class TourGuideUser extends User {
 
     public boolean isLogical(){
         return false;
+    }
+
+    public void addRoute(Route route) {
+        this.routes.add(route);
     }
 
 }

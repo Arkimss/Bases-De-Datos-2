@@ -49,4 +49,8 @@ public class DriverUser extends User {
     public boolean isLogical(){
         return false;
     }
+    
+    public void addRoute(Route route) {
+        this.routes.add(route);
+    }
 }
