@@ -17,8 +17,6 @@ import unlp.info.bd2.model.ItemService;
 
 import unlp.info.bd2.model.Review;
 
-
-
 public class ToursServiceImpl implements ToursService {
 
     private static ToursRepositoryImpl repository;
@@ -28,7 +26,8 @@ public class ToursServiceImpl implements ToursService {
     }
 
     @Transactional
-    public User createUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber) throws ToursException {
+    public User createUser(String username, String password, String fullName, String email, Date birthdate,
+            String phoneNumber) throws ToursException {
         User user = new User(username, password, fullName, email, birthdate, phoneNumber);
         this.repository.save(user);
         return user;
@@ -40,17 +39,19 @@ public class ToursServiceImpl implements ToursService {
         return Optional.ofNullable(user);
     }
 
-
     @Transactional
-    public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String expedient) throws ToursException {
+    public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate,
+            String phoneNumber, String expedient) throws ToursException {
         DriverUser driverUser = new DriverUser(username, password, fullName, email, birthdate, phoneNumber, expedient);
         repository.save(driverUser);
         return driverUser;
     }
 
     @Transactional
-    public TourGuideUser createTourGuideUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String education) throws ToursException {
-        TourGuideUser tourGuideUser = new TourGuideUser(username, password, fullName, email, birthdate, phoneNumber, education);
+    public TourGuideUser createTourGuideUser(String username, String password, String fullName, String email,
+            Date birthdate, String phoneNumber, String education) throws ToursException {
+        TourGuideUser tourGuideUser = new TourGuideUser(username, password, fullName, email, birthdate, phoneNumber,
+                education);
         repository.save(tourGuideUser);
         return tourGuideUser;
     }
@@ -78,10 +79,10 @@ public class ToursServiceImpl implements ToursService {
             throw new ToursException("El usuario no puede ser desactivado");
         }
 
-        if (user.isLogical()){
+        if (user.isLogical()) {
             user.setActive(false);
-            repository.update(user); //Delete Logico
-        }else{
+            repository.update(user); // Delete Logico
+        } else {
             repository.delete(user);
         }
 
@@ -109,7 +110,6 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public Purchase createPurchase(String code, Route route, User user) throws ToursException {
-        this.validatePurchaseByCode(code); // Verifico si existe una compra con el mismo código
         Purchase purchase = new Purchase(code, user, route);
         repository.save(purchase);
         return purchase;
@@ -178,18 +178,9 @@ public class ToursServiceImpl implements ToursService {
         return repository.mostDemandedService();
     }
 
-    public void validatePurchaseByDate(Date date, User user) throws ToursException {
-        // Verifico si existe una compra con la misma fecha
-        Boolean existentPurchaseByDate = repository.getPurchaseByDate(date, user).isPresent();
-        if (existentPurchaseByDate) {
-            throw new ToursException("No puede realizarse la compra");
-        }
-    }
-
     @Transactional
     public Supplier createSupplier(String businessName, String authorizationNumber) throws ToursException {
 
-        validateSupplierByAuthorizationNumber(authorizationNumber);
         Supplier supplier = new Supplier(businessName, authorizationNumber);
         repository.save(supplier);
         return supplier;
@@ -199,16 +190,19 @@ public class ToursServiceImpl implements ToursService {
     public boolean isRouteAvailable(Route route) {
         return repository.getCountOfUsersByRoutes(route) < route.getMaxNumberUsers();
     }
-    //Revisar si pongo el cascade.MERGE esto guarda el supplier y actualiza el service no?
-    public Service addServiceToSupplier(String name, float price, String description, Supplier supplier) throws ToursException{
-        Service service = new Service(name,price,description,supplier);
+
+    // Revisar si pongo el cascade.MERGE esto guarda el supplier y actualiza el
+    // service no?
+    public Service addServiceToSupplier(String name, float price, String description, Supplier supplier)
+            throws ToursException {
+        Service service = new Service(name, price, description, supplier);
         supplier.addService(service);
         repository.update(supplier);
         return service;
     }
 
     @Transactional(readOnly = true)
-    public Optional<Supplier> getSupplierById(Long id){
+    public Optional<Supplier> getSupplierById(Long id) {
         return Optional.ofNullable(repository.getSupplierById(id));
     }
 }
