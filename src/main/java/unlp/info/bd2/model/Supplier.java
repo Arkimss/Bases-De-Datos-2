@@ -3,13 +3,7 @@ package unlp.info.bd2.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "suppliers")
@@ -25,8 +19,7 @@ public class Supplier {
     @Column(name = "authorization_number", nullable = false, unique = true)
     private String authorizationNumber;
 
-    @OneToMany(mappedBy = "supplier") // No se si poner cascade porque los servicios parecen independientes de los
-                                      // proveedores
+    @OneToMany(mappedBy = "supplier", cascade = CascadeType.PERSIST) // No se si poner cascade porque los servicios parecen independientes de los// proveedores
     private List<Service> services;
 
     public Supplier() {

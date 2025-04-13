@@ -9,7 +9,7 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "users")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "user")
+@DiscriminatorColumn(name = "user_dy")
 public class User {
 
     @Id

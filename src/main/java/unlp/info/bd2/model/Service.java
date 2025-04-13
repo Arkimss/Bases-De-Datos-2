@@ -2,15 +2,8 @@ package unlp.info.bd2.model;
 
 import java.util.ArrayList;
 import java.util.List;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "services")
@@ -29,7 +22,7 @@ public class Service {
     @Column(name = "description", nullable = true)
     private String description;
 
-    @OneToMany(mappedBy = "service")
+    @OneToMany(mappedBy = "service", cascade = CascadeType.PERSIST)
     private List<ItemService> itemServiceList;
 
     @ManyToOne
@@ -92,5 +85,9 @@ public class Service {
 
     public void setSupplier(Supplier supplier) {
         this.supplier = supplier;
+    }
+
+    public void addItemService(ItemService itemService){
+        this.itemServiceList.add(itemService);
     }
 }

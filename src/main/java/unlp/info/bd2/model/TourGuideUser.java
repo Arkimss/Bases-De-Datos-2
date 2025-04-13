@@ -6,8 +6,7 @@ import java.util.List;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "tour_guide_users")
-@DiscriminatorValue("tourist")
+@DiscriminatorValue("guide")
 public class TourGuideUser extends User {
 
     @Column

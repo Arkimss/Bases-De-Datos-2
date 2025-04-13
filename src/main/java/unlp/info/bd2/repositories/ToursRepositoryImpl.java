@@ -40,7 +40,7 @@ public class ToursRepositoryImpl {
 
 
     @Autowired
-    private static SessionFactory sessionFactory;
+    private SessionFactory sessionFactory;
 
 
     public ToursRepositoryImpl() {};
@@ -54,7 +54,7 @@ public class ToursRepositoryImpl {
     }
 
     public User userByUsername(String username){
-        return sessionFactory.getCurrentSession().createQuery("from User u where u.username = :username", User.class).setParameter("username", username).getSingleResultOrNull();
+        return sessionFactory.getCurrentSession().createQuery("from User u where u.username = :username", User.class).setParameter("username", username).getSingleResult();
     }
 
     // borrado fisico en user y purchase bajo ciertas condiciones
@@ -110,7 +110,7 @@ public class ToursRepositoryImpl {
 
     public long countOfPurchasesBetweenDates(Date start, Date end) {
         return sessionFactory.getCurrentSession()
-                .createQuery("SELECT COUNT(p) FROM Purchase p WHERE p.date > :start AND p.date < :end", Long.class)
+                .createQuery("SELECT COUNT(p) FROM Purchase p WHERE p.date >= :start AND p.date <= :end", Long.class)
                 .setParameter("start", start)
                 .setParameter("end", end).getSingleResult();
 
@@ -214,10 +214,10 @@ public class ToursRepositoryImpl {
 
     public List<Route> getRoutesWithStop(Stop stop) {
         return sessionFactory.getCurrentSession().createQuery
-        ("FROM Route r WHERE size(r.stops) > 0", Route.class).getResultList();
+        ("SELECT r FROM Route r JOIN r.stops s WHERE s = :stop ", Route.class).setParameter("stop",stop).getResultList();
     }
 
-    public List<Route> getRoutesNotSell() {
+    public List<Route> getRoutsNotSell() {
         return sessionFactory.getCurrentSession().createQuery
         ("SELECT r FROM Route r LEFT JOIN Purchase p ON r = p.route WHERE p.id IS NULL", Route.class).
         getResultList();
@@ -225,7 +225,7 @@ public class ToursRepositoryImpl {
 
     public List<Route> getTop3RoutesWithMaxRating() {
         return sessionFactory.getCurrentSession().createQuery
-        ("SELECT p.route FROM Purchase p GROUP BY p.route ORDER BY AVG(p.Review.rating) DESC", 
+        ("SELECT p.route FROM Purchase p GROUP BY p.route ORDER BY AVG(p.review.rating) DESC",
         Route.class).setMaxResults(3).getResultList();
     }
 }

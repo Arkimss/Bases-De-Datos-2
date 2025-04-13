@@ -63,12 +63,12 @@ public class Route {
 
     }
 
-    public Route(String name, float price, float totalKm, int maxNumberUsers) {
+    public Route(String name, float price, float totalKm, int maxNumberUsers, List<Stop> stops) {
         this.name = name;
         this.price = price;
         this.totalKm = totalKm;
         this.maxNumberUsers = maxNumberUsers;
-        this.stops = new ArrayList<Stop>();
+        this.stops = stops;
         this.driverList = new ArrayList<DriverUser>();
         this.tourGuideList = new ArrayList<TourGuideUser>();
     }

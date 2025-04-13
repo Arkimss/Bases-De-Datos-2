@@ -48,7 +48,7 @@ public class Purchase {
     @JoinColumn(name = "review_id", referencedColumnName = "id", nullable = true)
     private Review review;
 
-    @OneToMany(mappedBy = "purchase", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "purchase", cascade = CascadeType.PERSIST)
     private List<ItemService> itemServiceList;
 
     public Purchase() {
@@ -61,7 +61,7 @@ public class Purchase {
 
     public Purchase(String code, User user, Route route) {
         this.code = code;
-        this.totalPrice = 0;
+        this.totalPrice = route.getPrice();
         this.user = user;
         this.route = route;
         this.itemServiceList = new ArrayList<>();

@@ -7,11 +7,10 @@ import jakarta.persistence.*;
 
 
 @Entity
-@Table(name = "driver_users")
-@DiscriminatorValue("guide")
+@DiscriminatorValue("driver")
 public class DriverUser extends User {
 
-    @Column(length = 200)
+    @Column
     private String expedient;
 
     @ManyToMany(fetch = FetchType.EAGER,cascade = CascadeType.PERSIST) // revisar

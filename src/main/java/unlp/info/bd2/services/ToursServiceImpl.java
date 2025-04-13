@@ -23,14 +23,14 @@ public class ToursServiceImpl implements ToursService {
     private static ToursRepositoryImpl repository;
 
     public ToursServiceImpl(ToursRepositoryImpl repository) {
-        repository = repository;
+        this.repository = repository;
     }
 
     @Transactional
     public User createUser(String username, String password, String fullName, String email, Date birthdate,
             String phoneNumber) throws ToursException {
         User user = new User(username, password, fullName, email, birthdate, phoneNumber);
-        this.repository.save(user);
+        repository.save(user);
         return user;
     }
 
@@ -59,7 +59,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public Optional<User> getUserById(Long id) throws ToursException {
-        User user = this.repository.userById(id);
+        User user = repository.userById(id);
         return Optional.ofNullable(user);
     }
 
@@ -91,22 +91,22 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Purchase> getAllPurchasesOfUsername(String username) {
-        return this.repository.allPurchasesOfUsername(username);
+        return repository.allPurchasesOfUsername(username);
     }
 
     @Transactional(readOnly = true)
     public List<User> getUserSpendingMoreThan(float mount) {
-        return this.repository.userSpendingMoreThan(mount);
+        return repository.userSpendingMoreThan(mount);
     }
 
     @Transactional(readOnly = true)
     public List<User> getTop5UsersMorePurchases() {
-        return this.repository.top5UsersMorePurchases();
+        return repository.top5UsersMorePurchases();
     }
 
     @Transactional(readOnly = true)
     public List<TourGuideUser> getTourGuidesWithRating1() {
-        return this.repository.tourGuidesWithRating1();
+        return repository.tourGuidesWithRating1();
     }
 
     @Transactional
@@ -123,7 +123,7 @@ public class ToursServiceImpl implements ToursService {
             throw new ToursException("No puede realizarse la compra");
         }
         Purchase purchase = new Purchase(code, date, user, route);
-        repository.update(purchase);
+        repository.save(purchase);
         return purchase;
     }
 
@@ -141,15 +141,16 @@ public class ToursServiceImpl implements ToursService {
     public Review addReviewToPurchase(int rating, String comment, Purchase purchase) throws ToursException {
         Review review = new Review(rating, comment, purchase);
         purchase.setReview(review);
-        repository.update(purchase); // actualiza el purchase recibido asociando el review a él
+        repository.save(purchase); // actualiza el purchase recibido asociando el review a él
         return review;
     }
 
     @Transactional
     public ItemService addItemToPurchase(Service service, int quantity, Purchase purchase) throws ToursException {
         ItemService itemService = new ItemService(quantity, purchase, service);
+        service.addItemService(itemService);
         purchase.addItemService(itemService);
-        repository.update(purchase); // y actualiza el purchase recibido asociando el itemService a él
+        repository.save(service);// y actualiza el purchase recibido asociando el itemService a él
         return itemService;
 
     }
@@ -198,7 +199,7 @@ public class ToursServiceImpl implements ToursService {
             throws ToursException {
         Service service = new Service(name, price, description, supplier);
         supplier.addService(service);
-        repository.update(supplier);
+        repository.save(supplier);
         return service;
     }
 
@@ -208,7 +209,7 @@ public class ToursServiceImpl implements ToursService {
     }
 
     public ToursServiceImpl() {
-        this.repository = new ToursRepositoryImpl();
+        repository = new ToursRepositoryImpl();
     }
 
     @Transactional
@@ -221,7 +222,7 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public Route createRoute(String name, float price, float totalKm, int maxNumberUsers,
         List<Stop> stops) throws ToursException {
-        Route route = new Route(name, price, totalKm, maxNumberUsers);
+        Route route = new Route(name, price, totalKm, maxNumberUsers,stops);
         repository.save(route);
         return route;
     }
@@ -232,7 +233,7 @@ public class ToursServiceImpl implements ToursService {
     }
     
     @Transactional(readOnly = true)
-    public List<Stop> getStopsByNameStart(String name) {
+    public List<Stop> getStopByNameStart(String name) {
         return repository.findStopsByNameStart(name);
     }
 
@@ -264,7 +265,9 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public Service updateServicePriceById(Long id, float newPrice) throws ToursException {
         Service service = repository.findServiceById(id);
-
+        if (service == null) {
+            throw new ToursException("No existe el producto" );
+        }
         service.setPrice(newPrice);
         repository.update(service);
         return service;
@@ -274,6 +277,31 @@ public class ToursServiceImpl implements ToursService {
     public Optional<Service> getServiceByNameAndSupplierId(String name, Long id) 
         throws ToursException {
         return Optional.ofNullable(repository.findServiceByNameAndSupplierId(name, id));
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Supplier> getSupplierByAuthorizationNumber(String authorizationNumber) {
+        return repository.getSupplierByAuthorizationNumber(authorizationNumber);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Route> getRoutesWithStop(Stop stop) {
+        return repository.getRoutesWithStop(stop);
+    }
+
+    @Transactional(readOnly = true)
+    public Long getMaxStopOfRoutes() {
+        return repository.getMaxStopOfRoutes();
+    }
+
+    @Transactional(readOnly = true)
+    public List<Route> getRoutsNotSell() {
+        return repository.getRoutsNotSell();
+    }
+
+    @Transactional(readOnly = true)
+    public List<Route> getTop3RoutesWithMaxRating() {
+        return repository.getTop3RoutesWithMaxRating();
     }
 
 }
