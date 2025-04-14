@@ -41,12 +41,8 @@ public class DriverUser extends User {
         this.routes = routs;
     }
 
-    public boolean isNotAsociated() {
-        return (super.isNotAsociated() & this.routes.isEmpty());
-    }
-
-    public boolean isLogical() {
-        return false;
+    public boolean isNotAsociate() {
+        return (this.routes.isEmpty());
     }
 
     public void addRoute(Route route) {

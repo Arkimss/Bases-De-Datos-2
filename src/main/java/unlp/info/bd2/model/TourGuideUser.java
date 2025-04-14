@@ -41,12 +41,8 @@ public class TourGuideUser extends User {
         this.routes = routes;
     }
 
-    public boolean isNotAsociated() {
-        return (super.isNotAsociated() && this.routes.isEmpty());
-    }
-
-    public boolean isLogical() {
-        return false;
+    public boolean isNotAsociate() {
+        return (this.routes.isEmpty());
     }
 
     public void addRoute(Route route) {

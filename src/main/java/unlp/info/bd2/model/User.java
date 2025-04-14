@@ -15,7 +15,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, unique = true,updatable = false)
     private String username;
 
     @Column(nullable = false)
@@ -125,21 +125,13 @@ public class User {
         this.active = active;
     }
 
-    public boolean isNotAsociated() {
-        return this.purchaseList.isEmpty();
-    }
-
-    public boolean canBeDesactivated() {
-
-        if (this.isNotAsociated()) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    public boolean isLogical() {
+    public boolean isNotAsociate() {
         return true;
+    }
+
+    public boolean canBeDeactivate() {
+
+        return this.isNotAsociate();
     }
 
     public void addPurchase(Purchase p) {

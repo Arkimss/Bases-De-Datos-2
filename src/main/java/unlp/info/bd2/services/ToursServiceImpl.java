@@ -76,11 +76,11 @@ public class ToursServiceImpl implements ToursService {
             throw new ToursException("El usuario ya se encuentra desactivado");
         }
 
-        if (!user.canBeDesactivated()) {
+        if (!user.canBeDeactivate()) {
             throw new ToursException("El usuario no puede ser desactivado");
         }
 
-        if (user.isLogical()) {
+        if (!user.getPurchaseList().isEmpty()) {
             user.setActive(false);
             repository.update(user); // Delete Logico
         } else {

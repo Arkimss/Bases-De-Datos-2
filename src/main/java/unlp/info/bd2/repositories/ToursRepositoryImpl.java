@@ -56,7 +56,7 @@ public class ToursRepositoryImpl {
         public User userByUsername(String username) {
                 return sessionFactory.getCurrentSession()
                                 .createQuery("from User u where u.username = :username", User.class)
-                                .setParameter("username", username).getSingleResult();
+                                .setParameter("username", username).getSingleResultOrNull();
         }
 
         // borrado fisico en user y purchase bajo ciertas condiciones
