@@ -15,11 +15,14 @@ public class TourGuideUser extends User {
     @ManyToMany(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
     private List<Route> routes;
 
-    public TourGuideUser(){};
+    public TourGuideUser() {
+    };
 
-    public TourGuideUser(String username, String password, String fullName, String email, Date birthdate, String phoneNumber, String education){
+    public TourGuideUser(String username, String password, String fullName, String email, Date birthdate,
+            String phoneNumber, String education) {
         super(username, password, fullName, email, birthdate, phoneNumber);
         this.education = education;
+        this.routes = new ArrayList<Route>();
     }
 
     public String getEducation() {
@@ -38,12 +41,11 @@ public class TourGuideUser extends User {
         this.routes = routes;
     }
 
-    public boolean isNotAsociated(){
-        return ( super.isNotAsociated() && this.routes.isEmpty());
+    public boolean isNotAsociated() {
+        return (super.isNotAsociated() && this.routes.isEmpty());
     }
 
-
-    public boolean isLogical(){
+    public boolean isLogical() {
         return false;
     }
 

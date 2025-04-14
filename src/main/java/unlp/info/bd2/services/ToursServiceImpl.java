@@ -111,8 +111,9 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public Purchase createPurchase(String code, Route route, User user) throws ToursException {
-        Purchase purchase = new Purchase(code, user, route);
-        repository.save(purchase);
+        Purchase purchase = new Purchase(code, route, user);
+        user.addPurchase(purchase);
+        repository.save(user); // Nosotros pensamos que va un update, pero no anda, asique ponemos un save
         return purchase;
     }
 
@@ -122,8 +123,9 @@ public class ToursServiceImpl implements ToursService {
         if (!isRouteAvailable(route)) {
             throw new ToursException("No puede realizarse la compra");
         }
-        Purchase purchase = new Purchase(code, date, user, route);
-        repository.save(purchase);
+        Purchase purchase = new Purchase(code, date, route, user);
+        user.addPurchase(purchase);
+        repository.save(user);
         return purchase;
     }
 
@@ -221,8 +223,8 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public Route createRoute(String name, float price, float totalKm, int maxNumberUsers,
-        List<Stop> stops) throws ToursException {
-        Route route = new Route(name, price, totalKm, maxNumberUsers,stops);
+            List<Stop> stops) throws ToursException {
+        Route route = new Route(name, price, totalKm, maxNumberUsers, stops);
         repository.save(route);
         return route;
     }
@@ -231,7 +233,7 @@ public class ToursServiceImpl implements ToursService {
     public Optional<Route> getRouteById(Long id) {
         return Optional.ofNullable(repository.findRouteById(id));
     }
-    
+
     @Transactional(readOnly = true)
     public List<Stop> getStopByNameStart(String name) {
         return repository.findStopsByNameStart(name);
@@ -246,7 +248,9 @@ public class ToursServiceImpl implements ToursService {
     public void assignDriverByUsername(String username, Long idRoute) throws ToursException {
         DriverUser driver = repository.findDriverByUsername(username);
         Route route = repository.findRouteById(idRoute);
-
+        if (driver == null || route == null) {
+            throw new ToursException("No pudo realizarse la asignación");
+        }
         route.addDriver(driver);
         driver.addRoute(route);
         repository.update(route);
@@ -256,7 +260,9 @@ public class ToursServiceImpl implements ToursService {
     public void assignTourGuideByUsername(String username, Long idRoute) throws ToursException {
         TourGuideUser guide = repository.findTourGuideByUsername(username);
         Route route = repository.findRouteById(idRoute);
-
+        if (guide == null || route == null) {
+            throw new ToursException("No pudo realizarse la asignación");
+        }
         route.addTourGuide(guide);
         guide.addRoute(route);
         repository.update(route);
@@ -266,7 +272,7 @@ public class ToursServiceImpl implements ToursService {
     public Service updateServicePriceById(Long id, float newPrice) throws ToursException {
         Service service = repository.findServiceById(id);
         if (service == null) {
-            throw new ToursException("No existe el producto" );
+            throw new ToursException("No existe el producto");
         }
         service.setPrice(newPrice);
         repository.update(service);
@@ -274,8 +280,8 @@ public class ToursServiceImpl implements ToursService {
     }
 
     @Transactional
-    public Optional<Service> getServiceByNameAndSupplierId(String name, Long id) 
-        throws ToursException {
+    public Optional<Service> getServiceByNameAndSupplierId(String name, Long id)
+            throws ToursException {
         return Optional.ofNullable(repository.findServiceByNameAndSupplierId(name, id));
     }
 
@@ -291,7 +297,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public Long getMaxStopOfRoutes() {
-        return repository.getMaxStopOfRoutes();
+        return repository.getMaxStopOfRoutes().longValue();
     }
 
     @Transactional(readOnly = true)

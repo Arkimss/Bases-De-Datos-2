@@ -5,7 +5,6 @@ import java.util.Date;
 import java.util.List;
 import jakarta.persistence.*;
 
-
 @Entity
 @Table(name = "users")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
@@ -16,13 +15,13 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique=true)
+    @Column(nullable = false, unique = true)
     private String username;
 
     @Column(nullable = false)
     private String password;
 
-    @Column(name = "full_name",nullable = false)
+    @Column(name = "full_name", nullable = false)
     private String name;
 
     @Column(nullable = false)
@@ -31,18 +30,19 @@ public class User {
     @Column(nullable = false)
     private Date birthdate;
 
-    @Column(name = "phone_number",nullable = false)
+    @Column(name = "phone_number", nullable = false)
     private String phoneNumber;
 
     @Column(nullable = false)
     private boolean active;
 
-    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.PERSIST)
     private List<Purchase> purchaseList;
 
-    public User(){};
+    public User() {
+    };
 
-    public User (String username, String password, String fullName, String email, Date birthdate, String phoneNumber){
+    public User(String username, String password, String fullName, String email, Date birthdate, String phoneNumber) {
         this.username = username;
         this.password = password;
         this.name = fullName;
@@ -50,8 +50,8 @@ public class User {
         this.birthdate = birthdate;
         this.phoneNumber = phoneNumber;
         this.active = true;
+        this.purchaseList = new ArrayList<Purchase>();
     }
-
 
     public Long getId() {
         return id;
@@ -125,20 +125,24 @@ public class User {
         this.active = active;
     }
 
-    public boolean isNotAsociated(){
+    public boolean isNotAsociated() {
         return this.purchaseList.isEmpty();
     }
 
-    public boolean canBeDesactivated(){
+    public boolean canBeDesactivated() {
 
-        if (this.isNotAsociated()){
+        if (this.isNotAsociated()) {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
 
-    public boolean isLogical(){
+    public boolean isLogical() {
         return true;
+    }
+
+    public void addPurchase(Purchase p) {
+        this.purchaseList.add(p);
     }
 }

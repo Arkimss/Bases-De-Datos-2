@@ -32,7 +32,7 @@ public class Purchase {
     @Column(name = "total_price", nullable = false)
     private float totalPrice;
 
-    @Column(name = "date", nullable = false)
+    @Column(name = "date", nullable = true)
     private Date date;
 
     @ManyToOne
@@ -48,23 +48,23 @@ public class Purchase {
     @JoinColumn(name = "review_id", referencedColumnName = "id", nullable = true)
     private Review review;
 
-    @OneToMany(mappedBy = "purchase", cascade = CascadeType.PERSIST)
+    @OneToMany(mappedBy = "purchase", cascade = { CascadeType.PERSIST, CascadeType.REMOVE })
     private List<ItemService> itemServiceList;
 
     public Purchase() {
     }
 
-    public Purchase(String code, Date date, User user, Route route) {
-        this(code, user, route); // Uso el segundo constructor para los atributos comunes
+    public Purchase(String code, Date date, Route route, User user) {
+        this(code, route, user); // Uso el segundo constructor para los atributos comunes
         this.date = date;
     }
 
-    public Purchase(String code, User user, Route route) {
+    public Purchase(String code, Route route, User user) {
         this.code = code;
         this.totalPrice = route.getPrice();
         this.user = user;
         this.route = route;
-        this.itemServiceList = new ArrayList<>();
+        this.itemServiceList = new ArrayList<ItemService>();
         this.review = null;
     }
 
