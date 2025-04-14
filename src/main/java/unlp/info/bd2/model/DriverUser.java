@@ -12,7 +12,7 @@ public class DriverUser extends User {
     @Column
     private String expedient;
 
-    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST) // revisar
+    @ManyToMany( cascade = CascadeType.PERSIST)
     private List<Route> routes;
 
     public DriverUser(String username, String password, String fullName, String email, Date birthdate,

@@ -59,9 +59,6 @@ public class ToursRepositoryImpl {
                                 .setParameter("username", username).getSingleResultOrNull();
         }
 
-        // borrado fisico en user y purchase bajo ciertas condiciones
-        // para el find/calculos, en usuario, no importas i esta activo o no
-
         public List<User> userSpendingMoreThan(float mount) {
                 return sessionFactory.getCurrentSession()
                                 .createQuery("select distinct p.user from Purchase p where p.totalPrice >= :mount",
@@ -85,7 +82,7 @@ public class ToursRepositoryImpl {
         // REVISAR
         public List<TourGuideUser> tourGuidesWithRating1() {
                 return sessionFactory.getCurrentSession().createQuery(
-                                "select t from Review re join re.purchase p join p.route r join r.tourGuideList t where re.rating = 1",
+                                "select distinct t from Review re join re.purchase p join p.route r join r.tourGuideList t where re.rating = 1",
                                 TourGuideUser.class).getResultList();
         }
 
