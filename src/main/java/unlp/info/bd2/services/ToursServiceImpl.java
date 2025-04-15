@@ -27,6 +27,10 @@ public class ToursServiceImpl implements ToursService {
         this.repository = repository;
     }
 
+    public ToursServiceImpl() {
+        repository = new ToursRepositoryImpl();
+    }
+
     @Transactional
     public User createUser(String username, String password, String fullName, String email, Date birthdate,
             String phoneNumber) throws ToursException {
@@ -114,7 +118,7 @@ public class ToursServiceImpl implements ToursService {
     public Purchase createPurchase(String code, Route route, User user) throws ToursException {
         Purchase purchase = new Purchase(code, route, user);
         user.addPurchase(purchase);
-        repository.save(user); // Nosotros pensamos que va un update, pero no anda, asique ponemos un save
+        repository.save(user);
         return purchase;
     }
 
@@ -153,7 +157,7 @@ public class ToursServiceImpl implements ToursService {
         ItemService itemService = new ItemService(quantity, purchase, service);
         service.addItemService(itemService);
         purchase.addItemService(itemService);
-        repository.save(service);// y actualiza el purchase recibido asociando el itemService a él
+        repository.save(service);
         return itemService;
 
     }
@@ -196,8 +200,7 @@ public class ToursServiceImpl implements ToursService {
         return repository.getCountOfUsersByRoutes(route) < route.getMaxNumberUsers();
     }
 
-    // Revisar si pongo el cascade.MERGE esto guarda el supplier y actualiza el
-    // service no?
+    @Transactional
     public Service addServiceToSupplier(String name, float price, String description, Supplier supplier)
             throws ToursException {
         Service service = new Service(name, price, description, supplier);
@@ -209,10 +212,6 @@ public class ToursServiceImpl implements ToursService {
     @Transactional(readOnly = true)
     public Optional<Supplier> getSupplierById(Long id) {
         return Optional.ofNullable(repository.getSupplierById(id));
-    }
-
-    public ToursServiceImpl() {
-        repository = new ToursRepositoryImpl();
     }
 
     @Transactional
@@ -280,7 +279,7 @@ public class ToursServiceImpl implements ToursService {
         return service;
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public Optional<Service> getServiceByNameAndSupplierId(String name, Long id)
             throws ToursException {
         return Optional.ofNullable(repository.findServiceByNameAndSupplierId(name, id));

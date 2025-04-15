@@ -19,7 +19,7 @@ public class Supplier {
     @Column(name = "authorization_number", nullable = false, unique = true)
     private String authorizationNumber;
 
-    @OneToMany(mappedBy = "supplier", cascade = CascadeType.PERSIST) // No se si poner cascade porque los servicios parecen independientes de los// proveedores
+    @OneToMany(mappedBy = "supplier", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
     private List<Service> services;
 
     public Supplier() {
@@ -63,7 +63,7 @@ public class Supplier {
         this.services = services;
     }
 
-    public void addService(Service service){
+    public void addService(Service service) {
         this.services.add(service);
     }
 

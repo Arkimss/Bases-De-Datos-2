@@ -7,6 +7,7 @@ import java.util.List;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -15,7 +16,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import unlp.info.bd2.utils.ToursException;
 
 @Entity
 @Table(name = "purchases")
@@ -43,12 +43,12 @@ public class Purchase {
     @JoinColumn(name = "route_id")
     private Route route;
 
-    // No me deja poner nullable = true
-    @OneToOne(optional = true, cascade = { CascadeType.PERSIST, CascadeType.MERGE })
-    @JoinColumn(name = "review_id", referencedColumnName = "id", nullable = true)
+    @OneToOne(optional = true, fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST, CascadeType.MERGE })
+    @JoinColumn(name = "review_id", nullable = true)
     private Review review;
 
-    @OneToMany(mappedBy = "purchase", cascade = { CascadeType.PERSIST, CascadeType.REMOVE })
+    // En 2 de la consultas del repositorio, se necesitan valores de los its
+    @OneToMany(mappedBy = "purchase", fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST, CascadeType.REMOVE })
     private List<ItemService> itemServiceList;
 
     public Purchase() {

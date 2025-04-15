@@ -22,21 +22,22 @@ public class Service {
     @Column(name = "description", nullable = true)
     private String description;
 
-    @OneToMany(mappedBy = "service", cascade = CascadeType.PERSIST)
+    @OneToMany(mappedBy = "service", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
     private List<ItemService> itemServiceList;
 
     @ManyToOne
     @JoinColumn(name = "supplier_id")
     private Supplier supplier;
 
-    public Service() {};
+    public Service() {
+    };
 
-    public Service(String name,float price,String description, Supplier supplier) {
+    public Service(String name, float price, String description, Supplier supplier) {
         this.name = name;
         this.price = price;
         this.description = description;
         this.supplier = supplier;
-        this.itemServiceList = new ArrayList<>();
+        this.itemServiceList = new ArrayList<ItemService>();
     }
 
     public Long getId() {
@@ -87,7 +88,7 @@ public class Service {
         this.supplier = supplier;
     }
 
-    public void addItemService(ItemService itemService){
+    public void addItemService(ItemService itemService) {
         this.itemServiceList.add(itemService);
     }
 }

@@ -1,7 +1,6 @@
 package unlp.info.bd2.config;
 
 import org.apache.commons.dbcp.BasicDataSource;
-import org.hibernate.SessionFactory;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
@@ -22,7 +21,7 @@ public class HibernateConfiguration {
     public LocalSessionFactoryBean sessionFactory() {
         LocalSessionFactoryBean sessionFactory = new LocalSessionFactoryBean();
         sessionFactory.setDataSource(this.dataSource());
-        sessionFactory.setPackagesToScan(new String[]{"unlp.info.bd2.model"});
+        sessionFactory.setPackagesToScan(new String[] { "unlp.info.bd2.model" });
         sessionFactory.setHibernateProperties(this.hibernateProperties());
         return sessionFactory;
     }
@@ -31,7 +30,8 @@ public class HibernateConfiguration {
     public DataSource dataSource() {
         BasicDataSource dataSource = new BasicDataSource();
         dataSource.setDriverClassName("com.mysql.jdbc.Driver");
-        dataSource.setUrl("jdbc:mysql://localhost:3306/bd2_tours_" + this.getGroupNumber() +"?allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true&useSSL=false&useTimezone=true&serverTimezone=UTC");
+        dataSource.setUrl("jdbc:mysql://localhost:3306/bd2_tours_" + this.getGroupNumber()
+                + "?allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true&useSSL=false&useTimezone=true&serverTimezone=UTC");
         dataSource.setUsername("grupo9");
         dataSource.setPassword("password");
         return dataSource;
@@ -55,7 +55,7 @@ public class HibernateConfiguration {
         return hibernateProperties;
     }
 
-    private int getGroupNumber(){
+    private int getGroupNumber() {
         return 9;
     }
 

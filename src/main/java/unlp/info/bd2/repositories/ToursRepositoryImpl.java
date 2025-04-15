@@ -12,32 +12,11 @@ import unlp.info.bd2.model.Route;
 import unlp.info.bd2.model.Stop;
 import unlp.info.bd2.model.TourGuideUser;
 import unlp.info.bd2.utils.ToursException;
-
 import org.hibernate.exception.ConstraintViolationException;
-import org.springframework.beans.factory.annotation.Autowired;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.User;
-import unlp.info.bd2.model.TourGuideUser;
-
-import org.hibernate.SessionFactory;
-import org.hibernate.exception.ConstraintViolationException;
-
-import java.util.List;
-
 import java.util.Date;
-import java.util.List;
-import java.util.Optional;
-import org.hibernate.SessionFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-
-import unlp.info.bd2.model.ItemService;
-import unlp.info.bd2.model.Purchase;
-import unlp.info.bd2.model.Review;
-import unlp.info.bd2.model.Route;
-import unlp.info.bd2.model.Service;
 import unlp.info.bd2.model.Supplier;
-import unlp.info.bd2.model.User;
-import unlp.info.bd2.utils.ToursException;
 
 @Repository
 public class ToursRepositoryImpl {
@@ -53,8 +32,7 @@ public class ToursRepositoryImpl {
                         sessionFactory.getCurrentSession().persist(o);
                 } catch (ConstraintViolationException e) {
                         throw new ToursException("Constraint Violation");
-                }
-                catch (Exception e){
+                } catch (Exception e) {
                         throw new ToursException("Error al guardar el objeto");
                 }
         }
@@ -88,8 +66,13 @@ public class ToursRepositoryImpl {
         // REVISAR
         public List<TourGuideUser> tourGuidesWithRating1() {
                 return sessionFactory.getCurrentSession().createQuery(
-                                "select distinct t from Review re join re.purchase p join p.route r join r.tourGuideList t where re.rating = 1", //no hace falta el distinct no?
-                                TourGuideUser.class).getResultList(); //puedo retornan la lista de guias directamente?
+                                "select distinct t from Review re join re.purchase p join p.route r join r.tourGuideList t where re.rating = 1", // no
+                                                                                                                                                 // hace
+                                                                                                                                                 // falta
+                                                                                                                                                 // el
+                                                                                                                                                 // distinct
+                                                                                                                                                 // no?
+                                TourGuideUser.class).getResultList(); // puedo retornan la lista de guias directamente?
         }
 
         public User userById(long id) {
@@ -110,13 +93,12 @@ public class ToursRepositoryImpl {
                 sessionFactory.getCurrentSession().remove(object);
         }
 
-        public void update(Object object) throws ToursException{
+        public void update(Object object) throws ToursException {
                 try {
                         sessionFactory.getCurrentSession().merge(object);
                 } catch (ConstraintViolationException e) {
                         throw new ToursException("Constraint Violation");
-                }
-                catch (Exception e){
+                } catch (Exception e) {
                         throw new ToursException("Error al guardar el objeto");
                 }
         }
