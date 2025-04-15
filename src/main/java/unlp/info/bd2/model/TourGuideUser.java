@@ -12,7 +12,7 @@ public class TourGuideUser extends User {
     @Column
     private String education;
 
-    @ManyToMany(cascade = CascadeType.PERSIST)
+    @ManyToMany(mappedBy = "tourGuideList", cascade = CascadeType.PERSIST)
     private List<Route> routes;
 
     public TourGuideUser() {

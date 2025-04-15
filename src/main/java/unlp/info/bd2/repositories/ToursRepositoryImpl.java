@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Optional;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import unlp.info.bd2.model.Service;
 import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Route;
@@ -37,6 +39,7 @@ import unlp.info.bd2.model.Supplier;
 import unlp.info.bd2.model.User;
 import unlp.info.bd2.utils.ToursException;
 
+@Repository
 public class ToursRepositoryImpl {
 
         @Autowired

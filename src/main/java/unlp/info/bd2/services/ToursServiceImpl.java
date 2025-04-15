@@ -18,9 +18,10 @@ import unlp.info.bd2.model.ItemService;
 
 import unlp.info.bd2.model.Review;
 
+@org.springframework.stereotype.Service
 public class ToursServiceImpl implements ToursService {
 
-    private static ToursRepositoryImpl repository;
+    private final ToursRepositoryImpl repository;
 
     public ToursServiceImpl(ToursRepositoryImpl repository) {
         this.repository = repository;
