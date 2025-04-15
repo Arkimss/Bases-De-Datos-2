@@ -51,6 +51,9 @@ public class ToursRepositoryImpl {
                 } catch (ConstraintViolationException e) {
                         throw new ToursException("Constraint Violation");
                 }
+                catch (Exception e){
+                        throw new ToursException("Error al guardar el objeto");
+                }
         }
 
         public User userByUsername(String username) {
@@ -68,7 +71,7 @@ public class ToursRepositoryImpl {
 
         public List<User> top5UsersMorePurchases() {
                 return sessionFactory.getCurrentSession()
-                                .createQuery("select u from User u order by size(u.purchaseList) desc", User.class)
+                                .createQuery("from User u order by size(u.purchaseList) desc", User.class)
                                 .setMaxResults(5)
                                 .getResultList();
         };
@@ -82,8 +85,8 @@ public class ToursRepositoryImpl {
         // REVISAR
         public List<TourGuideUser> tourGuidesWithRating1() {
                 return sessionFactory.getCurrentSession().createQuery(
-                                "select distinct t from Review re join re.purchase p join p.route r join r.tourGuideList t where re.rating = 1",
-                                TourGuideUser.class).getResultList();
+                                "select distinct t from Review re join re.purchase p join p.route r join r.tourGuideList t where re.rating = 1", //no hace falta el distinct no?
+                                TourGuideUser.class).getResultList(); //puedo retornan la lista de guias directamente?
         }
 
         public User userById(long id) {
@@ -104,8 +107,15 @@ public class ToursRepositoryImpl {
                 sessionFactory.getCurrentSession().remove(object);
         }
 
-        public void update(Object object) {
-                sessionFactory.getCurrentSession().merge(object);
+        public void update(Object object) throws ToursException{
+                try {
+                        sessionFactory.getCurrentSession().merge(object);
+                } catch (ConstraintViolationException e) {
+                        throw new ToursException("Constraint Violation");
+                }
+                catch (Exception e){
+                        throw new ToursException("Error al guardar el objeto");
+                }
         }
 
         // PREGUNTAR
