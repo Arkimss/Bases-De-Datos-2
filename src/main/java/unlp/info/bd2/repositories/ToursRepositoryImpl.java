@@ -225,7 +225,7 @@ public class ToursRepositoryImpl {
 
         public List<Route> getRoutsNotSell() {
                 return sessionFactory.getCurrentSession()
-                                .createQuery("SELECT r FROM Route r LEFT JOIN Purchase p ON r = p.route WHERE p.id IS NULL",
+                                .createQuery("SELECT r FROM Route r WHERE r NOT IN (SELECT p.route FROM Purchase p)",
                                                 Route.class)
                                 .getResultList();
         }
