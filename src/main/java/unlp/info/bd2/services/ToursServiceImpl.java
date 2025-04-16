@@ -85,7 +85,7 @@ public class ToursServiceImpl implements ToursService {
             throw new ToursException("El usuario no puede ser desactivado");
         }
 
-        if (!user.getPurchaseList().isEmpty()) {
+        if (!user.hasPurchase()) {
             user.setActive(false);
             repository.update(user); // Delete Logico
         } else {

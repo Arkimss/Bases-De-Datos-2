@@ -41,7 +41,7 @@ public class DriverUser extends User {
         this.routes = routs;
     }
 
-    public boolean isNotAsociate() {
+    public boolean deleteCondition() {
         return (this.routes.isEmpty());
     }
 

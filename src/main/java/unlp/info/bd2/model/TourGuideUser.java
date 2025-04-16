@@ -41,7 +41,7 @@ public class TourGuideUser extends User {
         this.routes = routes;
     }
 
-    public boolean isNotAsociate() {
+    public boolean deleteCondition() {
         return (this.routes.isEmpty());
     }
 

@@ -125,13 +125,17 @@ public class User {
         this.active = active;
     }
 
-    public boolean isNotAsociate() {
+    public boolean deleteCondition() {
         return true;
     }
 
     public boolean canBeDeactivate() {
 
-        return this.isNotAsociate();
+        return this.deleteCondition();
+    }
+
+    public boolean hasPurchase() {
+        return this.purchaseList.isEmpty();
     }
 
     public void addPurchase(Purchase p) {
