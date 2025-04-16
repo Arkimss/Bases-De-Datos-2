@@ -63,16 +63,11 @@ public class ToursRepositoryImpl {
                                 .setParameter("username", username).getResultList();
         };
 
-        // REVISAR
+
         public List<TourGuideUser> tourGuidesWithRating1() {
                 return sessionFactory.getCurrentSession().createQuery(
-                                "select distinct t from Review re join re.purchase p join p.route r join r.tourGuideList t where re.rating = 1", // no
-                                                                                                                                                 // hace
-                                                                                                                                                 // falta
-                                                                                                                                                 // el
-                                                                                                                                                 // distinct
-                                                                                                                                                 // no?
-                                TourGuideUser.class).getResultList(); // puedo retornan la lista de guias directamente?
+                                "select distinct t from Review re join re.purchase p join p.route r join r.tourGuideList t where re.rating = 1",
+                                TourGuideUser.class).getResultList();
         }
 
         public User userById(long id) {
@@ -86,7 +81,7 @@ public class ToursRepositoryImpl {
                                 .createQuery("FROM Purchase p WHERE p.code = :code", Purchase.class)
                                 .setParameter("code", code)
                                 .uniqueResult();
-                return Optional.ofNullable(p); // Retorna un Optional<Purchase> para evitar NullPointerException
+                return Optional.ofNullable(p);
         }
 
         public void delete(Object object) {
