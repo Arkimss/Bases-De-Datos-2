@@ -11,14 +11,7 @@ public class AppConfig {
 
     @Bean
     @Primary
-    public ToursService createService() {
-        ToursRepositoryImpl repository = this.createRepository();
-        return new ToursServiceImpl(repository);
-    }
-
-    @Bean
-    @Primary
-    public ToursRepositoryImpl createRepository() {
-        return new ToursRepositoryImpl();
+    public ToursService toursService() {
+        return new ToursServiceImpl();
     }
 }
