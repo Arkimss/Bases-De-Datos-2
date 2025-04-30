@@ -1,10 +1,13 @@
 package unlp.info.bd2.services;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.TourGuideUser;
 import unlp.info.bd2.model.User;
+import unlp.info.bd2.repositories.RouteRepository;
+import unlp.info.bd2.repositories.StopRepository;
 import unlp.info.bd2.repositories.ToursRepositoryImpl;
 import unlp.info.bd2.utils.ToursException;
 import java.util.Date;
@@ -22,6 +25,12 @@ import unlp.info.bd2.model.Review;
 public class ToursServiceImpl implements ToursService {
 
     private final ToursRepositoryImpl repository;
+
+    @Autowired
+    private StopRepository stopRepository;
+
+    @Autowired
+    private RouteRepository routeRepository;
 
     public ToursServiceImpl(ToursRepositoryImpl repository) {
         this.repository = repository;
@@ -217,7 +226,7 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public Stop createStop(String name, String description) throws ToursException {
         Stop stop = new Stop(name, description);
-        repository.save(stop);
+        stopRepository.save(stop);
         return stop;
     }
 
@@ -225,23 +234,23 @@ public class ToursServiceImpl implements ToursService {
     public Route createRoute(String name, float price, float totalKm, int maxNumberUsers,
             List<Stop> stops) throws ToursException {
         Route route = new Route(name, price, totalKm, maxNumberUsers, stops);
-        repository.save(route);
+        routeRepository.save(route);
         return route;
     }
 
     @Transactional(readOnly = true)
     public Optional<Route> getRouteById(Long id) {
-        return Optional.ofNullable(repository.findRouteById(id));
+        return routeRepository.findById(id);
     }
 
     @Transactional(readOnly = true)
     public List<Stop> getStopByNameStart(String name) {
-        return repository.findStopsByNameStart(name);
+        return stopRepository.findByNameStartingWith(name);
     }
 
     @Transactional(readOnly = true)
     public List<Route> getRoutesBelowPrice(float price) {
-        return repository.findRoutesBelowPrice(price);
+        return routeRepository.findByPriceLessThan(price);
     }
 
     @Transactional
@@ -253,7 +262,7 @@ public class ToursServiceImpl implements ToursService {
         }
         route.addDriver(driver);
         driver.addRoute(route);
-        repository.update(route);
+        routeRepository.save(route);
     }
 
     @Transactional
@@ -265,7 +274,7 @@ public class ToursServiceImpl implements ToursService {
         }
         route.addTourGuide(guide);
         guide.addRoute(route);
-        repository.update(route);
+        routeRepository.save(route);
     }
 
     @Transactional
