@@ -1,10 +1,14 @@
 package unlp.info.bd2.services;
 
+import org.hibernate.query.Page;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.transaction.annotation.Transactional;
 import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.TourGuideUser;
 import unlp.info.bd2.model.User;
+import unlp.info.bd2.repositories.SupplierRepository;
 import unlp.info.bd2.repositories.ToursRepositoryImpl;
 import unlp.info.bd2.utils.ToursException;
 import java.util.Date;
@@ -22,6 +26,9 @@ import unlp.info.bd2.model.Review;
 public class ToursServiceImpl implements ToursService {
 
     private final ToursRepositoryImpl repository;
+
+    @Autowired
+    private SupplierRepository repositorySupplier;
 
     public ToursServiceImpl(ToursRepositoryImpl repository) {
         this.repository = repository;
@@ -174,7 +181,13 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Supplier> getTopNSuppliersInPurchases(int n) {
-        return repository.getTopNSuppliersInPurchases(n);
+
+        return repositorySupplier.getTopNSuppliersInPurchases(PageRequest.of(0, n));
+    }
+
+    @Transactional(readOnly = true)
+    public List<Supplier> getTopNSuppliersItemsSold(int n) {
+        return repositorySupplier.getTopNSuppliersItemsSold(PageRequest.of(0, n));
     }
 
     @Transactional(readOnly = true)
