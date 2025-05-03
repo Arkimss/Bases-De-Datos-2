@@ -14,4 +14,6 @@ public interface SupplierRepository extends CrudRepository<Supplier, Long> {
     @Query("SELECT s FROM Supplier s JOIN s.services se JOIN se.itemServiceList its GROUP BY s.id ORDER BY SUM(its.quantity) DESC")
     List<Supplier> getTopNSuppliersItemsSold(Pageable pageable);
 
+    @Query("SELECT MAX(SIZE(s.service)) FROM Supplier")
+    Long getMaxServicesOfSupplier();
 }

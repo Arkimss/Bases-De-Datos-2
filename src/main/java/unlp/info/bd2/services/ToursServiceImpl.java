@@ -1,6 +1,5 @@
 package unlp.info.bd2.services;
 
-import org.hibernate.query.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.transaction.annotation.Transactional;
@@ -8,6 +7,7 @@ import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.TourGuideUser;
 import unlp.info.bd2.model.User;
+import unlp.info.bd2.repositories.PurchaseRepository;
 import unlp.info.bd2.repositories.SupplierRepository;
 import unlp.info.bd2.repositories.ToursRepositoryImpl;
 import unlp.info.bd2.utils.ToursException;
@@ -29,6 +29,9 @@ public class ToursServiceImpl implements ToursService {
 
     @Autowired
     private SupplierRepository repositorySupplier;
+
+    @Autowired
+    private PurchaseRepository repositoryPurchase;
 
     public ToursServiceImpl(ToursRepositoryImpl repository) {
         this.repository = repository;
@@ -103,7 +106,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Purchase> getAllPurchasesOfUsername(String username) {
-        return repository.allPurchasesOfUsername(username);
+        return repositoryPurchase.findAllPurchaseByUsername(username);
     }
 
     @Transactional(readOnly = true)
@@ -171,12 +174,17 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Purchase> getTop10MoreExpensivePurchasesInServices() {
-        return repository.Top10MoreExpensivePurchasesInServices();
+        return repositoryPurchase.getTop10MoreExpensivePurchasesWithServices(PageRequest.of(0, 10));
     }
 
     @Transactional(readOnly = true)
     public long getCountOfPurchasesBetweenDates(Date start, Date end) {
-        return repository.countOfPurchasesBetweenDates(start, end);
+        return repositoryPurchase.countByDateBetween(start, end);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Purchase> getPurchaseWithService(Service service) {
+        return repositoryPurchase.getPurchaseWithService(service);
     }
 
     @Transactional(readOnly = true)
@@ -188,6 +196,11 @@ public class ToursServiceImpl implements ToursService {
     @Transactional(readOnly = true)
     public List<Supplier> getTopNSuppliersItemsSold(int n) {
         return repositorySupplier.getTopNSuppliersItemsSold(PageRequest.of(0, n));
+    }
+
+    @Transactional(readOnly = true)
+    public Long getMaxServicesOfSupplier() {
+        return repositorySupplier.getMaxServicesOfSupplier();
     }
 
     @Transactional(readOnly = true)
