@@ -1,0 +1,27 @@
+package unlp.info.bd2.repositories;
+
+import org.springframework.data.jpa.repository.Query;
+import unlp.info.bd2.model.*;
+import unlp.info.bd2.utils.ToursException;
+import org.hibernate.exception.ConstraintViolationException;
+
+import java.awt.print.Pageable;
+import java.util.Date;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.data.repository.CrudRepository;
+
+public interface ServiceRepository extends CrudRepository<Service, Long> {
+
+    //List<Service> getServiceNoAddedToPurchases();
+    //Service getMostDemandedService()
+
+    List<Service> findByItemServiceListEmpty(); // revisar
+
+    //No iria el optional?
+    Service findByItemServiceListOrderByQuantityDesc();
+
+
+
+}

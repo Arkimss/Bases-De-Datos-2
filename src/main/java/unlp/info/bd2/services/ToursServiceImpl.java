@@ -1,11 +1,16 @@
 package unlp.info.bd2.services;
 
+import org.hibernate.exception.ConstraintViolationException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.TourGuideUser;
 import unlp.info.bd2.model.User;
-import unlp.info.bd2.repositories.ToursRepositoryImpl;
+import unlp.info.bd2.repositories.*;
 import unlp.info.bd2.utils.ToursException;
 import java.util.Date;
 import java.util.List;
@@ -22,6 +27,15 @@ import unlp.info.bd2.model.Review;
 public class ToursServiceImpl implements ToursService {
 
     private final ToursRepositoryImpl repository;
+
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private ServiceRepository serviceRepository;
+    @Autowired
+    private TourGuideUserRepository tourGuideUserRepository;
+    @Autowired
+    private DriverUserRepository driverUserRepository;
 
     public ToursServiceImpl(ToursRepositoryImpl repository) {
         this.repository = repository;
@@ -41,8 +55,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public Optional<User> getUserByUsername(String username) throws ToursException {
-        User user = repository.userByUsername(username);
-        return Optional.ofNullable(user);
+        return userRepository.findUserByUsername(username);
     }
 
     @Transactional
@@ -64,13 +77,12 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public Optional<User> getUserById(Long id) throws ToursException {
-        User user = repository.userById(id);
-        return Optional.ofNullable(user);
+        return userRepository.findUserById(id);
     }
 
     @Transactional
     public User updateUser(User user) throws ToursException {
-        repository.update(user);
+        updateUserAux(user);
         return user;
     }
 
@@ -87,11 +99,23 @@ public class ToursServiceImpl implements ToursService {
 
         if (!user.hasPurchase()) {
             user.setActive(false);
-            repository.update(user); // Delete Logico
+            this.updateUserAux(user);
         } else {
-            repository.delete(user);
+            userRepository.delete(user);
         }
 
+    }
+
+    //Consultar esto me asegura que este solo se ejecute dentro de una transaccion?
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void updateUserAux(User user) throws ToursException{
+        try {
+            userRepository.save(user);
+        } catch (ConstraintViolationException e) {
+            throw new ToursException("Constraint Violation");
+        } catch (Exception e) {
+            throw new ToursException("Error al guardar el objeto");
+        }
     }
 
     @Transactional(readOnly = true)
@@ -101,17 +125,27 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<User> getUserSpendingMoreThan(float mount) {
-        return repository.userSpendingMoreThan(mount);
+        return userRepository.findUserByPurchaseListTotalPriceGreaterThanEqual(mount);
     }
 
     @Transactional(readOnly = true)
     public List<User> getTop5UsersMorePurchases() {
-        return repository.top5UsersMorePurchases();
+        Pageable pageable = PageRequest.of(0, 5);
+        return userRepository.findTopByPurchaseListIsNotEmpty(pageable);
     }
 
     @Transactional(readOnly = true)
     public List<TourGuideUser> getTourGuidesWithRating1() {
-        return repository.tourGuidesWithRating1();
+        return tourGuideUserRepository.findByRating1();
+    }
+
+    public List<User> getUsersWithNumberOfPurchases(int number){
+        return userRepository.findByPurchaseListGreaterThanEqual(number);
+    }
+
+    @Transactional(readOnly = true)
+    public DriverUser getDriverUserWithMoreRoutes(){
+        return driverUserRepository.findFirstByRoutesEmpty();
     }
 
     @Transactional
@@ -179,12 +213,12 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Service> getServiceNoAddedToPurchases() {
-        return repository.serviceNoAddedToPurchases();
+        return serviceRepository.findByItemServiceListEmpty();
     }
 
     @Transactional(readOnly = true)
     public Service getMostDemandedService() {
-        return repository.mostDemandedService();
+        return serviceRepository.findByItemServiceListOrderByQuantityDesc();
     }
 
     @Transactional

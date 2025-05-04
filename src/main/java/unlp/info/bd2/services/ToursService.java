@@ -94,4 +94,7 @@ public interface ToursService {
 
         List<TourGuideUser> getTourGuidesWithRating1();
 
+        List<User> getUsersWithNumberOfPurchases(int i);
+
+        DriverUser getDriverUserWithMoreRoutes();
 }
