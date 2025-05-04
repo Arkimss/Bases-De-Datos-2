@@ -9,5 +9,5 @@ import unlp.info.bd2.model.Stop;
 @Repository
 public interface StopRepository extends CrudRepository<Stop, Long> {
     
-    List<Stop> findByNameStartingWith(String name); 
+    public List<Stop> findByNameStartingWith(String name); 
 }

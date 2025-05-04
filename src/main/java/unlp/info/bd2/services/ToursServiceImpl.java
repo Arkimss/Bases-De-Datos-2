@@ -1,6 +1,8 @@
 package unlp.info.bd2.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.transaction.annotation.Transactional;
 import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Purchase;
@@ -256,10 +258,13 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public void assignDriverByUsername(String username, Long idRoute) throws ToursException {
         DriverUser driver = repository.findDriverByUsername(username);
-        Route route = repository.findRouteById(idRoute);
-        if (driver == null || route == null) {
+        Optional<Route> optionalRoute = this.getRouteById(idRoute);
+
+        if (driver == null || !optionalRoute.isPresent()) {
             throw new ToursException("No pudo realizarse la asignación");
         }
+
+        Route route = optionalRoute.get();
         route.addDriver(driver);
         driver.addRoute(route);
         routeRepository.save(route);
@@ -268,10 +273,13 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public void assignTourGuideByUsername(String username, Long idRoute) throws ToursException {
         TourGuideUser guide = repository.findTourGuideByUsername(username);
-        Route route = repository.findRouteById(idRoute);
-        if (guide == null || route == null) {
+        Optional<Route> optionalRoute = this.getRouteById(idRoute);
+
+        if (guide == null || !optionalRoute.isPresent()) {
             throw new ToursException("No pudo realizarse la asignación");
         }
+
+        Route route = optionalRoute.get();
         route.addTourGuide(guide);
         guide.addRoute(route);
         routeRepository.save(route);
@@ -301,22 +309,35 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Route> getRoutesWithStop(Stop stop) {
-        return repository.getRoutesWithStop(stop);
+        return routeRepository.findByStops(stop);
     }
 
     @Transactional(readOnly = true)
     public Long getMaxStopOfRoutes() {
-        return repository.getMaxStopOfRoutes().longValue();
+        Pageable pageable = PageRequest.of(0, 1);
+        return routeRepository.getMaxStopOfRoutes(pageable).longValue();
     }
 
     @Transactional(readOnly = true)
     public List<Route> getRoutsNotSell() {
-        return repository.getRoutsNotSell();
+        return routeRepository.getRoutsNotSell();
     }
 
     @Transactional(readOnly = true)
-    public List<Route> getTop3RoutesWithMaxRating() {
-        return repository.getTop3RoutesWithMaxRating();
+    public List<Route> getTop3RoutesWithMaxAverageRating() {
+        Pageable pageable = PageRequest.of(0, 3);
+        return routeRepository.getTop3RoutesWithMaxAverageRating(pageable);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Route> getRoutesWithMinRating() {
+        return routeRepository.getRoutesWithMinRating();
+    }
+
+    @Transactional(readOnly = true)
+    public Route getMostBestSellingRoute() {
+        Pageable pageable = PageRequest.of(0, 1);
+        return routeRepository.getMostBestSellingRoute(pageable);
     }
 
 }
