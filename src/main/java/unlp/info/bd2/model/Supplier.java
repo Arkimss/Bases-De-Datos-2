@@ -13,10 +13,10 @@ public class Supplier {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "business_name", nullable = false)
+    @Column(name = "business_name", nullable = false, length = 80)
     private String businessName;
 
-    @Column(name = "authorization_number", nullable = false, unique = true)
+    @Column(name = "authorization_number", nullable = false, unique = true, length = 255)
     private String authorizationNumber;
 
     @OneToMany(mappedBy = "supplier", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
