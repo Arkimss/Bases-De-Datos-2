@@ -1,0 +1,25 @@
+package unlp.info.bd2.repositories;
+
+import java.util.List;
+
+import org.springframework.data.domain.Pageable;
+
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.query.Param;
+
+import unlp.info.bd2.model.Purchase;
+import unlp.info.bd2.model.Service;
+
+public interface PurchaseRepository extends CrudRepository<Purchase, Long> {
+
+    List<Purchase> findAllPurchaseByUsername(String username);
+
+    @Query("FROM Purchase p WHERE size(p.itemServiceList) > 0 ORDER BY p.totalPrice DESC")
+    List<Purchase> getTop10MoreExpensivePurchasesWithServices(Pageable pageable);
+
+    @Query("FROM Purchase p JOIN p.itemServiceList its JOIN its.service s WHERE s = :service")
+    List<Purchase> getPurchaseWithService(@Param("service") Service service);
+
+    Long countByDateBetween(Date start, Date end);
+}
