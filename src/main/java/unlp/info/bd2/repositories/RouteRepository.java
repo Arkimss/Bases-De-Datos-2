@@ -1,0 +1,38 @@
+package unlp.info.bd2.repositories;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
+
+import unlp.info.bd2.model.Route;
+import unlp.info.bd2.model.Stop;
+
+@Repository
+public interface RouteRepository extends CrudRepository<Route, Long> {
+    
+    public Optional<Route> findById(Long id);
+
+    public List<Route> findByPriceLessThan(float price);
+
+    public List<Route> findByStops(Stop stop);
+
+    @Query("SELECT SIZE(r.stops) FROM Route r ORDER BY SIZE(r.stops) DESC")
+    public Integer getMaxStopOfRoutes(Pageable pageable);
+
+    @Query("SELECT r FROM Route r WHERE r NOT IN (SELECT p.route FROM Purchase p)")
+    public List<Route> getRoutsNotSell();
+
+    @Query("SELECT p.route FROM Purchase p GROUP BY p.route ORDER BY AVG(p.review.rating) DESC")
+    public List<Route> getTop3RoutesWithMaxAverageRating(Pageable pageable);
+
+    @Query("SELECT DISTINCT p.route FROM Purchase p WHERE p.review.rating = 1")
+    public List<Route> getRoutesWithMinRating();
+
+    @Query("SELECT p.route FROM Purchase p GROUP BY p.route ORDER BY COUNT(p.route) DESC")
+    public Route getMostBestSellingRoute(Pageable pageable);
+
+}

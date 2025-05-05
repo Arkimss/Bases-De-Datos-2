@@ -7,6 +7,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.transaction.annotation.Propagation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.transaction.annotation.Transactional;
 import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Purchase;
@@ -14,6 +17,8 @@ import unlp.info.bd2.model.TourGuideUser;
 import unlp.info.bd2.model.User;
 import unlp.info.bd2.repositories.PurchaseRepository;
 import unlp.info.bd2.repositories.SupplierRepository;
+import unlp.info.bd2.repositories.RouteRepository;
+import unlp.info.bd2.repositories.StopRepository;
 import unlp.info.bd2.repositories.ToursRepositoryImpl;
 import unlp.info.bd2.repositories.*;
 import unlp.info.bd2.utils.ToursException;
@@ -47,6 +52,12 @@ public class ToursServiceImpl implements ToursService {
     private TourGuideUserRepository tourGuideUserRepository;
     @Autowired
     private DriverUserRepository driverUserRepository;
+
+    @Autowired
+    private StopRepository stopRepository;
+
+    @Autowired
+    private RouteRepository routeRepository;
 
     public ToursServiceImpl(ToursRepositoryImpl repository) {
         this.repository = repository;
@@ -278,7 +289,7 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public Stop createStop(String name, String description) throws ToursException {
         Stop stop = new Stop(name, description);
-        repository.save(stop);
+        stopRepository.save(stop);
         return stop;
     }
 
@@ -286,47 +297,53 @@ public class ToursServiceImpl implements ToursService {
     public Route createRoute(String name, float price, float totalKm, int maxNumberUsers,
             List<Stop> stops) throws ToursException {
         Route route = new Route(name, price, totalKm, maxNumberUsers, stops);
-        repository.save(route);
+        routeRepository.save(route);
         return route;
     }
 
     @Transactional(readOnly = true)
     public Optional<Route> getRouteById(Long id) {
-        return Optional.ofNullable(repository.findRouteById(id));
+        return routeRepository.findById(id);
     }
 
     @Transactional(readOnly = true)
     public List<Stop> getStopByNameStart(String name) {
-        return repository.findStopsByNameStart(name);
+        return stopRepository.findByNameStartingWith(name);
     }
 
     @Transactional(readOnly = true)
     public List<Route> getRoutesBelowPrice(float price) {
-        return repository.findRoutesBelowPrice(price);
+        return routeRepository.findByPriceLessThan(price);
     }
 
     @Transactional
     public void assignDriverByUsername(String username, Long idRoute) throws ToursException {
         DriverUser driver = repository.findDriverByUsername(username);
-        Route route = repository.findRouteById(idRoute);
-        if (driver == null || route == null) {
+        Optional<Route> optionalRoute = this.getRouteById(idRoute);
+
+        if (driver == null || !optionalRoute.isPresent()) {
             throw new ToursException("No pudo realizarse la asignación");
         }
+
+        Route route = optionalRoute.get();
         route.addDriver(driver);
         driver.addRoute(route);
-        repository.update(route);
+        routeRepository.save(route);
     }
 
     @Transactional
     public void assignTourGuideByUsername(String username, Long idRoute) throws ToursException {
         TourGuideUser guide = repository.findTourGuideByUsername(username);
-        Route route = repository.findRouteById(idRoute);
-        if (guide == null || route == null) {
+        Optional<Route> optionalRoute = this.getRouteById(idRoute);
+
+        if (guide == null || !optionalRoute.isPresent()) {
             throw new ToursException("No pudo realizarse la asignación");
         }
+
+        Route route = optionalRoute.get();
         route.addTourGuide(guide);
         guide.addRoute(route);
-        repository.update(route);
+        routeRepository.save(route);
     }
 
     @Transactional
@@ -353,22 +370,35 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Route> getRoutesWithStop(Stop stop) {
-        return repository.getRoutesWithStop(stop);
+        return routeRepository.findByStops(stop);
     }
 
     @Transactional(readOnly = true)
     public Long getMaxStopOfRoutes() {
-        return repository.getMaxStopOfRoutes().longValue();
+        Pageable pageable = PageRequest.of(0, 1);
+        return routeRepository.getMaxStopOfRoutes(pageable).longValue();
     }
 
     @Transactional(readOnly = true)
     public List<Route> getRoutsNotSell() {
-        return repository.getRoutsNotSell();
+        return routeRepository.getRoutsNotSell();
     }
 
     @Transactional(readOnly = true)
-    public List<Route> getTop3RoutesWithMaxRating() {
-        return repository.getTop3RoutesWithMaxRating();
+    public List<Route> getTop3RoutesWithMaxAverageRating() {
+        Pageable pageable = PageRequest.of(0, 3);
+        return routeRepository.getTop3RoutesWithMaxAverageRating(pageable);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Route> getRoutesWithMinRating() {
+        return routeRepository.getRoutesWithMinRating();
+    }
+
+    @Transactional(readOnly = true)
+    public Route getMostBestSellingRoute() {
+        Pageable pageable = PageRequest.of(0, 1);
+        return routeRepository.getMostBestSellingRoute(pageable);
     }
 
 }
