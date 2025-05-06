@@ -1,6 +1,8 @@
 package unlp.info.bd2.repositories;
 
 import java.util.List;
+
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
@@ -29,6 +31,9 @@ public interface RouteRepository extends CrudRepository<Route, Long> {
     public List<Route> getRoutesWithMinRating();
 
     @Query("SELECT p.route FROM Purchase p GROUP BY p.route ORDER BY COUNT(p.route) DESC")
-    public Route getMostBestSellingRoute(Pageable pageable);
+    public Page<Route> getMostBestSellingRoute(Pageable pageable);
+
+    @Query("SELECT r FROM Route r ORDER BY SIZE(r.stops) DESC")
+    public List<Route> getTop3RoutesWithMoreStops(Pageable pageable);
 
 }

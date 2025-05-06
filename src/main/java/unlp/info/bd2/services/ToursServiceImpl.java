@@ -16,11 +16,6 @@ import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.TourGuideUser;
 import unlp.info.bd2.model.User;
-import unlp.info.bd2.repositories.PurchaseRepository;
-import unlp.info.bd2.repositories.SupplierRepository;
-import unlp.info.bd2.repositories.RouteRepository;
-import unlp.info.bd2.repositories.StopRepository;
-import unlp.info.bd2.repositories.ToursRepositoryImpl;
 import unlp.info.bd2.repositories.*;
 import unlp.info.bd2.utils.ToursException;
 import java.util.Date;
@@ -397,7 +392,13 @@ public class ToursServiceImpl implements ToursService {
     @Transactional(readOnly = true)
     public Route getMostBestSellingRoute() {
         Pageable pageable = PageRequest.of(0, 1);
-        return routeRepository.getMostBestSellingRoute(pageable);
+        return routeRepository.getMostBestSellingRoute(pageable).getContent().get(0);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Route> getTop3RoutesWithMoreStops() {
+        Pageable pageable = PageRequest.of(0, 3);
+        return routeRepository.getTop3RoutesWithMoreStops(pageable);
     }
 
 }
