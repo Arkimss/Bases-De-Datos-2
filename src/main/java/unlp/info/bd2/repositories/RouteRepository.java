@@ -1,8 +1,6 @@
 package unlp.info.bd2.repositories;
 
 import java.util.List;
-import java.util.Optional;
-
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
@@ -13,8 +11,6 @@ import unlp.info.bd2.model.Stop;
 
 @Repository
 public interface RouteRepository extends CrudRepository<Route, Long> {
-    
-    public Optional<Route> findById(Long id);
 
     public List<Route> findByPriceLessThan(float price);
 
