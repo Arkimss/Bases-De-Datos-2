@@ -12,7 +12,7 @@ public class DriverUser extends User {
     @Column(length = 50)
     private String expedient;
 
-    @ManyToMany(mappedBy = "driverList", cascade = CascadeType.PERSIST)
+    @ManyToMany(mappedBy = "driverList", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
     private List<Route> routes;
 
     public DriverUser(String username, String password, String fullName, String email, Date birthdate,

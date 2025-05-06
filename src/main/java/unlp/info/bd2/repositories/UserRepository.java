@@ -28,20 +28,15 @@ public interface UserRepository extends CrudRepository<User, Long> {
     //List<User> getUserSpendingMoreThan(float mount);
     //List<User> getTop5UsersMorePurchases();
 
-//    @Query("FROM User u WHERE size(u.purchaseList) >= :number")
-//    List<User> findUserWithNumberOfPurchases(@Param("number") int number);
+    @Query("FROM User u WHERE size(u.purchaseList) >= :number")
+    List<User> findUserWithNumberOfPurchases(@Param("number") int number);
 
-    List<User> findByPurchaseListGreaterThanEqual(int number);
-
-    List<User> findUserByPurchaseListTotalPriceGreaterThanEqual(float mount);
+    @Query("SELECT DISTINCT u FROM User u JOIN u.purchaseList p WHERE P.totalPrice >= :mount")
+    List<User> findUserSpendingMoreThan(@Param("mount") float mount);
 
     @Query("FROM User u ORDER BY size(u.purchaseList) DESC")
     List<User> findTop5UsersMorePurchases(Pageable pageable);
 
-    List<User> findTop5ByPurchaseListIsNotEmpty(Pageable pageable);
-
     Optional<User> findUserByUsername(String username);
 
-
-    Optional<User> findUserById(Long id);
 }

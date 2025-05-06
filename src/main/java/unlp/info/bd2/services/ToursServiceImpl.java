@@ -4,6 +4,7 @@ import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.repository.CrudRepository;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import unlp.info.bd2.model.DriverUser;
@@ -45,11 +46,21 @@ public class ToursServiceImpl implements ToursService {
         repository = new ToursRepositoryImpl();
     }
 
+    public void save(CrudRepository repository, Object o) throws ToursException {
+        try {
+            repository.save(o);
+        } catch (ConstraintViolationException e) {
+            throw new ToursException("Constraint Violation");
+        } catch (Exception e) {
+            throw new ToursException("Error al guardar el objeto");
+        }
+    }
+
     @Transactional
     public User createUser(String username, String password, String fullName, String email, Date birthdate,
             String phoneNumber) throws ToursException {
         User user = new User(username, password, fullName, email, birthdate, phoneNumber);
-        repository.save(user);
+        this.save(userRepository,user);
         return user;
     }
 
@@ -62,7 +73,7 @@ public class ToursServiceImpl implements ToursService {
     public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate,
             String phoneNumber, String expedient) throws ToursException {
         DriverUser driverUser = new DriverUser(username, password, fullName, email, birthdate, phoneNumber, expedient);
-        repository.save(driverUser);
+        this.save(driverUserRepository,driverUser);
         return driverUser;
     }
 
@@ -71,18 +82,18 @@ public class ToursServiceImpl implements ToursService {
             Date birthdate, String phoneNumber, String education) throws ToursException {
         TourGuideUser tourGuideUser = new TourGuideUser(username, password, fullName, email, birthdate, phoneNumber,
                 education);
-        repository.save(tourGuideUser);
+        this.save(tourGuideUserRepository,tourGuideUser);
         return tourGuideUser;
     }
 
     @Transactional(readOnly = true)
     public Optional<User> getUserById(Long id) throws ToursException {
-        return userRepository.findUserById(id);
+        return userRepository.findById(id);
     }
 
     @Transactional
     public User updateUser(User user) throws ToursException {
-        updateUserAux(user);
+        this.save(userRepository,user);
         return user;
     }
 
@@ -99,23 +110,11 @@ public class ToursServiceImpl implements ToursService {
 
         if (!user.hasPurchase()) {
             user.setActive(false);
-            this.updateUserAux(user);
+            this.save(userRepository,user);
         } else {
             userRepository.delete(user);
         }
 
-    }
-
-    //Consultar esto me asegura que este solo se ejecute dentro de una transaccion?
-    @Transactional(propagation = Propagation.MANDATORY)
-    public void updateUserAux(User user) throws ToursException{
-        try {
-            userRepository.save(user);
-        } catch (ConstraintViolationException e) {
-            throw new ToursException("Constraint Violation");
-        } catch (Exception e) {
-            throw new ToursException("Error al guardar el objeto");
-        }
     }
 
     @Transactional(readOnly = true)
@@ -125,13 +124,13 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<User> getUserSpendingMoreThan(float mount) {
-        return userRepository.findUserByPurchaseListTotalPriceGreaterThanEqual(mount);
+        return userRepository.findUserSpendingMoreThan(mount);
     }
 
     @Transactional(readOnly = true)
     public List<User> getTop5UsersMorePurchases() {
         Pageable pageable = PageRequest.of(0, 5);
-        return userRepository.findTop5ByPurchaseListIsNotEmpty(pageable);
+        return userRepository.findTop5UsersMorePurchases(pageable);
     }
 
     @Transactional(readOnly = true)
@@ -140,7 +139,7 @@ public class ToursServiceImpl implements ToursService {
     }
 
     public List<User> getUsersWithNumberOfPurchases(int number){
-        return userRepository.findByPurchaseListGreaterThanEqual(number);
+        return userRepository.findUserWithNumberOfPurchases(number);
     }
 
     @Transactional(readOnly = true)
@@ -152,7 +151,7 @@ public class ToursServiceImpl implements ToursService {
     public Purchase createPurchase(String code, Route route, User user) throws ToursException {
         Purchase purchase = new Purchase(code, route, user);
         user.addPurchase(purchase);
-        repository.save(user);
+        this.save(userRepository,user);
         return purchase;
     }
 
@@ -164,7 +163,7 @@ public class ToursServiceImpl implements ToursService {
         }
         Purchase purchase = new Purchase(code, date, route, user);
         user.addPurchase(purchase);
-        repository.save(user);
+        this.save(userRepository,user);
         return purchase;
     }
 

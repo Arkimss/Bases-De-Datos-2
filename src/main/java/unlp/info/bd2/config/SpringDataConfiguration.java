@@ -65,7 +65,7 @@ public class SpringDataConfiguration {
     }
 
     private String getGroupNumber() {
-        return "0";
+        return "9";
     }
 
 }
