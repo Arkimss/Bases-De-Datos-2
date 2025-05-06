@@ -136,7 +136,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Purchase> getAllPurchasesOfUsername(String username) {
-        return repositoryPurchase.findAllPurchaseByUsername(username);
+        return repositoryPurchase.findAllPurchaseByUser_Username(username);
     }
 
     @Transactional(readOnly = true)

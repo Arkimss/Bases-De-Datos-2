@@ -31,7 +31,7 @@ public interface UserRepository extends CrudRepository<User, Long> {
     @Query("FROM User u WHERE size(u.purchaseList) >= :number")
     List<User> findUserWithNumberOfPurchases(@Param("number") int number);
 
-    @Query("SELECT DISTINCT u FROM User u JOIN u.purchaseList p WHERE P.totalPrice >= :mount")
+    @Query("SELECT DISTINCT u FROM User u JOIN u.purchaseList p WHERE p.totalPrice >= :mount")
     List<User> findUserSpendingMoreThan(@Param("mount") float mount);
 
     @Query("FROM User u ORDER BY size(u.purchaseList) DESC")

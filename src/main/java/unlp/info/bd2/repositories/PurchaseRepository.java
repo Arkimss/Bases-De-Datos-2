@@ -14,7 +14,7 @@ import unlp.info.bd2.model.Service;
 
 public interface PurchaseRepository extends CrudRepository<Purchase, Long> {
 
-    List<Purchase> findAllPurchaseByUsername(String username);
+    List<Purchase> findAllPurchaseByUser_Username(String userUsername);
 
     @Query("FROM Purchase p WHERE size(p.itemServiceList) > 0 ORDER BY p.totalPrice DESC")
     List<Purchase> getTop10MoreExpensivePurchasesWithServices(Pageable pageable);
