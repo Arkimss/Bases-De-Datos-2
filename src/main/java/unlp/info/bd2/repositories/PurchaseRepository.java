@@ -8,10 +8,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.Service;
 
+@Repository
 public interface PurchaseRepository extends CrudRepository<Purchase, Long> {
 
     List<Purchase> findAllPurchaseByUser_Username(String userUsername);

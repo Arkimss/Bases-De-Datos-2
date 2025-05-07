@@ -32,7 +32,8 @@ import unlp.info.bd2.model.Review;
 @org.springframework.stereotype.Service
 public class ToursServiceImpl implements ToursService {
 
-    private final ToursRepositoryImpl repository;
+    @Autowired
+    private ToursRepositoryImpl repository;
 
     @Autowired
     private SupplierRepository repositorySupplier;
@@ -55,15 +56,17 @@ public class ToursServiceImpl implements ToursService {
     @Autowired
     private RouteRepository routeRepository;
 
-    public ToursServiceImpl(ToursRepositoryImpl repository) {
+
+    /* public ToursServiceImpl(ToursRepositoryImpl repository) {
         this.repository = repository;
-    }
+    } */
 
     public ToursServiceImpl() {
-        repository = new ToursRepositoryImpl();
+        //repository = new ToursRepositoryImpl();
     }
 
-    public void save(CrudRepository repository, Object o) throws ToursException {
+/*     @Transactional
+    private <T> void save(T o, CrudRepository<T, Long> repository) throws ToursException {
         try {
             repository.save(o);
         } catch (ConstraintViolationException e) {
@@ -71,13 +74,13 @@ public class ToursServiceImpl implements ToursService {
         } catch (Exception e) {
             throw new ToursException("Error al guardar el objeto");
         }
-    }
+    } */
 
     @Transactional
     public User createUser(String username, String password, String fullName, String email, Date birthdate,
             String phoneNumber) throws ToursException {
         User user = new User(username, password, fullName, email, birthdate, phoneNumber);
-        this.save(userRepository,user);
+        userRepository.save(user);
         return user;
     }
 
@@ -90,7 +93,7 @@ public class ToursServiceImpl implements ToursService {
     public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate,
             String phoneNumber, String expedient) throws ToursException {
         DriverUser driverUser = new DriverUser(username, password, fullName, email, birthdate, phoneNumber, expedient);
-        this.save(driverUserRepository,driverUser);
+        driverUserRepository.save(driverUser);
         return driverUser;
     }
 
@@ -99,7 +102,7 @@ public class ToursServiceImpl implements ToursService {
             Date birthdate, String phoneNumber, String education) throws ToursException {
         TourGuideUser tourGuideUser = new TourGuideUser(username, password, fullName, email, birthdate, phoneNumber,
                 education);
-        this.save(tourGuideUserRepository,tourGuideUser);
+        tourGuideUserRepository.save(tourGuideUser);
         return tourGuideUser;
     }
 
@@ -110,7 +113,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public User updateUser(User user) throws ToursException {
-        this.save(userRepository,user);
+        userRepository.save(user);
         return user;
     }
 
@@ -127,7 +130,7 @@ public class ToursServiceImpl implements ToursService {
 
         if (!user.hasPurchase()) {
             user.setActive(false);
-            this.save(userRepository,user);
+            userRepository.save(user);
         } else {
             userRepository.delete(user);
         }
@@ -168,7 +171,7 @@ public class ToursServiceImpl implements ToursService {
     public Purchase createPurchase(String code, Route route, User user) throws ToursException {
         Purchase purchase = new Purchase(code, route, user);
         user.addPurchase(purchase);
-        this.save(userRepository,user);
+        userRepository.save(user);
         return purchase;
     }
 
@@ -180,7 +183,7 @@ public class ToursServiceImpl implements ToursService {
         }
         Purchase purchase = new Purchase(code, date, route, user);
         user.addPurchase(purchase);
-        this.save(userRepository,user);
+        userRepository.save(user);
         return purchase;
     }
 
@@ -191,14 +194,14 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public void deletePurchase(Purchase purchase) throws ToursException {
-        repository.delete(purchase);
+        repositoryPurchase.delete(purchase);
     }
 
     @Transactional
     public Review addReviewToPurchase(int rating, String comment, Purchase purchase) throws ToursException {
         Review review = new Review(rating, comment, purchase);
         purchase.setReview(review);
-        repository.save(purchase); // actualiza el purchase recibido asociando el review a él
+        repositoryPurchase.save(purchase); // actualiza el purchase recibido asociando el review a él
         return review;
     }
 
@@ -257,7 +260,7 @@ public class ToursServiceImpl implements ToursService {
     public Supplier createSupplier(String businessName, String authorizationNumber) throws ToursException {
 
         Supplier supplier = new Supplier(businessName, authorizationNumber);
-        repository.save(supplier);
+        repositorySupplier.save(supplier);
         return supplier;
     }
 
@@ -271,7 +274,7 @@ public class ToursServiceImpl implements ToursService {
             throws ToursException {
         Service service = new Service(name, price, description, supplier);
         supplier.addService(service);
-        repository.save(supplier);
+        repositorySupplier.save(supplier);
         return service;
     }
 
@@ -347,7 +350,7 @@ public class ToursServiceImpl implements ToursService {
             throw new ToursException("No existe el producto");
         }
         service.setPrice(newPrice);
-        repository.update(service);
+        serviceRepository.save(service);
         return service;
     }
 
