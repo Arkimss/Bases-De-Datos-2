@@ -18,6 +18,8 @@ import unlp.info.bd2.model.TourGuideUser;
 import unlp.info.bd2.model.User;
 import unlp.info.bd2.repositories.*;
 import unlp.info.bd2.utils.ToursException;
+
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -219,6 +221,11 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public void deletePurchase(Purchase purchase) throws ToursException {
+        List<ItemService> items = new ArrayList<>(purchase.getItemServiceList());
+        for (ItemService item : items) {
+            item.setPurchase(null);
+            purchase.getItemServiceList().remove(item);
+        }
         purchaseRepository.delete(purchase);
     }
 

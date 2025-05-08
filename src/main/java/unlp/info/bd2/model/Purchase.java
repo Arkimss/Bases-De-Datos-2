@@ -48,8 +48,7 @@ public class Purchase {
     private Review review;
 
     // En 2 de la consultas del repositorio, se necesitan valores de los its
-    @OneToMany(mappedBy = "purchase", fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST,
-            CascadeType.REMOVE })
+    @OneToMany(mappedBy = "purchase", fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST, CascadeType.REMOVE }, orphanRemoval = true)
     private List<ItemService> itemServiceList;
 
     public Purchase() {
