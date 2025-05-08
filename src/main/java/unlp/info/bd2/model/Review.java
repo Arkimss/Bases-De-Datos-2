@@ -1,13 +1,6 @@
 package unlp.info.bd2.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "reviews")
@@ -23,7 +16,7 @@ public class Review {
     @Column(name = "comment", nullable = true, length = 255)
     private String comment;
 
-    @OneToOne(mappedBy = "review", fetch = FetchType.EAGER)
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
     private Purchase purchase;
 
     public Review() {
