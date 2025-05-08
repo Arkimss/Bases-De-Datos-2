@@ -6,7 +6,7 @@ import java.util.List;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "suppliers")
+@Table(name = "supplier")
 public class Supplier {
 
     @Id

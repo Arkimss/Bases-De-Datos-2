@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import unlp.info.bd2.model.Route;
@@ -18,8 +19,8 @@ public interface RouteRepository extends CrudRepository<Route, Long> {
 
     public List<Route> findByStops(Stop stop);
 
-    @Query("SELECT SIZE(r.stops) FROM Route r ORDER BY SIZE(r.stops) DESC")
-    public Integer getMaxStopOfRoutes(Pageable pageable);
+    @Query("SELECT MAX(SIZE(r.stops)) FROM Route r")
+    Long getMaxStopOfRoutes();
 
     @Query("SELECT r FROM Route r WHERE r NOT IN (SELECT p.route FROM Purchase p)")
     public List<Route> getRoutsNotSell();
@@ -35,5 +36,8 @@ public interface RouteRepository extends CrudRepository<Route, Long> {
 
     @Query("SELECT r FROM Route r ORDER BY SIZE(r.stops) DESC")
     public List<Route> getTop3RoutesWithMoreStops(Pageable pageable);
+
+    @Query("SELECT COUNT(u) FROM User u JOIN u.purchaseList p JOIN p.route r WHERE r = :route")
+    Long findCountOfUsersByRoutes(@Param("route") Route route);
 
 }

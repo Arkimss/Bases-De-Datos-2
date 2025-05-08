@@ -6,27 +6,27 @@ import java.util.List;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "services")
+@Table(name = "service")
 public class Service {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "name", nullable = false)
+    @Column(name = "name", nullable = false, length = 60)
     private String name;
 
     @Column(name = "price", nullable = false)
     private float price;
 
-    @Column(name = "description", nullable = true)
+    @Column(name = "description",nullable = false, length = 150)
     private String description;
 
-    @OneToMany(mappedBy = "service", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "service", cascade = {}, fetch = FetchType.LAZY, orphanRemoval = false)
     private List<ItemService> itemServiceList;
 
-    @ManyToOne
-    @JoinColumn(name = "supplier_id")
+    @ManyToOne(fetch = FetchType.EAGER, cascade = {})
+    @JoinColumn(name = "supplier_id", nullable = false)
     private Supplier supplier;
 
     public Service() {

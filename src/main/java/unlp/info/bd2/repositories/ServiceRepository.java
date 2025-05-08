@@ -22,7 +22,11 @@ public interface ServiceRepository extends CrudRepository<Service, Long> {
     List<Service> findByItemServiceListEmpty(); // revisar
 
     //No iria el optional?
-    Service findByItemServiceListOrderByQuantityDesc();
+    @Query("SELECT s FROM Service s JOIN s.itemServiceList i GROUP BY s ORDER BY SUM(i.quantity) DESC")
+    Service findTopByOrderByItemServiceQuantityDesc();
+
+
+    Service findServiceByNameAndSupplierId(String name, Long id);
 
 
 

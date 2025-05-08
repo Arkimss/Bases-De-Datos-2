@@ -19,4 +19,6 @@ public interface SupplierRepository extends CrudRepository<Supplier, Long> {
 
     @Query("SELECT MAX(SIZE(s.services)) FROM Supplier s")
     Long getMaxServicesOfSupplier();
+
+    Supplier findSupplierByAuthorizationNumber(String authorizationNumber);
 }

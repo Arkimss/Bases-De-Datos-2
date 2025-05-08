@@ -2,6 +2,7 @@ package unlp.info.bd2.repositories;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Pageable;
 
@@ -25,4 +26,7 @@ public interface PurchaseRepository extends CrudRepository<Purchase, Long> {
     List<Purchase> getPurchaseWithService(@Param("service") Service service);
 
     Long countByDateBetween(Date start, Date end);
+
+
+    Purchase findByCode(String code);
 }

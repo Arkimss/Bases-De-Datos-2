@@ -18,7 +18,6 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "purchases")
 
 public class Purchase {
 
@@ -26,7 +25,7 @@ public class Purchase {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
-    @Column(name = "code", nullable = false, unique = true)
+    @Column(name = "code", unique = true, length = 255)
     private String code;
 
     @Column(name = "total_price", nullable = false)
@@ -35,20 +34,20 @@ public class Purchase {
     @Column(name = "date", nullable = true)
     private Date date;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
+    @ManyToOne(fetch = FetchType.EAGER, cascade = {})
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @ManyToOne
-    @JoinColumn(name = "route_id")
+    @ManyToOne(cascade = {}, fetch = FetchType.EAGER)
+    @JoinColumn(name = "route_id", nullable = false)
     private Route route;
 
-    @OneToOne(optional = true, fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST, CascadeType.MERGE })
+    @OneToOne( mappedBy = "purchase", fetch = FetchType.LAZY, cascade = { CascadeType.PERSIST, CascadeType.MERGE , CascadeType.REMOVE }, orphanRemoval = true)
     @JoinColumn(name = "review_id", nullable = true)
     private Review review;
 
     // En 2 de la consultas del repositorio, se necesitan valores de los its
-    @OneToMany(mappedBy = "purchase", fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST, CascadeType.REMOVE })
+    @OneToMany(mappedBy = "purchase", fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST, CascadeType.REMOVE }, orphanRemoval = true)
     private List<ItemService> itemServiceList;
 
     public Purchase() {
