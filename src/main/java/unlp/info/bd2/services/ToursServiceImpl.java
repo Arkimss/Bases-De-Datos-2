@@ -156,13 +156,13 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<User> getUserSpendingMoreThan(float mount) {
-        return userRepository.findUserSpendingMoreThan(mount);
+        return userRepository.findDistinctByPurchaseList_TotalPriceGreaterThanEqual(mount);
     }
 
     @Transactional(readOnly = true)
     public List<User> getTop5UsersMorePurchases() {
         Pageable pageable = PageRequest.of(0, 5);
-        return userRepository.findTop5UsersMorePurchases(pageable);
+        return userRepository.findTop5ByOrderByPurchaseListDesc();
     }
 
     @Transactional(readOnly = true)
@@ -301,7 +301,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public Service getMostDemandedService() {
-        return serviceRepository.findTopByOrderByItemServiceQuantityDesc(PageRequest.of(0, 1)).get(0);
+        return serviceRepository.findByOrderByItemServiceListDesc(PageRequest.of(0, 1)).get(0);
     }
 
     @Transactional

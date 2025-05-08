@@ -13,6 +13,7 @@ import org.springframework.stereotype.Repository;
 
 import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.Service;
+import unlp.info.bd2.model.User;
 
 @Repository
 public interface PurchaseRepository extends CrudRepository<Purchase, Long> {
@@ -27,6 +28,6 @@ public interface PurchaseRepository extends CrudRepository<Purchase, Long> {
 
     Long countByDateBetween(Date start, Date end);
 
-
     Purchase findByCode(String code);
+
 }

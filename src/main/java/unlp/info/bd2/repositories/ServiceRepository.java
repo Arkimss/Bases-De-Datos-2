@@ -16,14 +16,9 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface ServiceRepository extends CrudRepository<Service, Long> {
 
-    // List<Service> getServiceNoAddedToPurchases();
-    // Service getMostDemandedService()
+    List<Service> findByItemServiceListEmpty();
 
-    List<Service> findByItemServiceListEmpty(); // revisar
-
-    // No iria el optional?
-    @Query("SELECT s FROM Service s JOIN s.itemServiceList i GROUP BY s ORDER BY SUM(i.quantity) DESC")
-    List<Service> findTopByOrderByItemServiceQuantityDesc(Pageable pageable);
+    List<Service> findByOrderByItemServiceListDesc(Pageable pageable);
 
     Service findServiceByNameAndSupplierId(String name, Long id);
 

@@ -1,5 +1,6 @@
 package unlp.info.bd2.repositories;
 import org.springframework.data.jpa.repository.Query;
+import unlp.info.bd2.model.Purchase;
 import unlp.info.bd2.model.TourGuideUser;
 import java.util.List;
 import org.springframework.data.repository.CrudRepository;
