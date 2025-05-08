@@ -15,28 +15,28 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, updatable = false, length = 40)
+    @Column(nullable = false, unique = true, updatable = false)
     private String username;
 
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false)
     private String password;
 
-    @Column(name = "full_name", nullable = false, length = 20)
+    @Column(name = "full_name", nullable = false)
     private String name;
 
-    @Column(nullable = false, length = 40)
+    @Column(nullable = false)
     private String email;
 
     @Column(nullable = false)
     private Date birthdate;
 
-    @Column(name = "phone_number", nullable = false, length = 15)
+    @Column(name = "phone_number", nullable = false)
     private String phoneNumber;
 
     @Column(nullable = false)
     private boolean active;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.MERGE, fetch = FetchType.LAZY)
     private List<Purchase> purchaseList;
 
     public User() {

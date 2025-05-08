@@ -66,7 +66,6 @@ public interface ToursService {
         void deletePurchase(Purchase purchase) throws ToursException;
 
         Review addReviewToPurchase(int rating, String comment, Purchase purchase) throws ToursException;
-        
 
         // CONSULTAS HQL
         List<Purchase> getAllPurchasesOfUsername(String username);
@@ -75,7 +74,9 @@ public interface ToursService {
 
         List<Supplier> getTopNSuppliersInPurchases(int n);
 
-        List<Purchase> getTop10MoreExpensivePurchasesInServices();
+        List<Purchase> getTop10MoreExpensivePurchasesWithServices();
+
+        List<Supplier> getTopNSuppliersItemsSold(int n);
 
         List<User> getTop5UsersMorePurchases();
 
@@ -100,8 +101,12 @@ public interface ToursService {
         DriverUser getDriverUserWithMoreRoutes();
 
         Route getMostBestSellingRoute();
-        
+
         List<Route> getRoutesWithMinRating();
 
         List<Route> getTop3RoutesWithMoreStops();
+
+        List<Purchase> getPurchaseWithService(Service service1);
+
+        Long getMaxServicesOfSupplier();
 }

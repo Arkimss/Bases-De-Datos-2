@@ -32,13 +32,6 @@ import unlp.info.bd2.model.Review;
 @org.springframework.stereotype.Service
 public class ToursServiceImpl implements ToursService {
 
-
-    @Autowired
-    private SupplierRepository repositorySupplier;
-
-    @Autowired
-    private PurchaseRepository repositoryPurchase;
-
     @Autowired
     private UserRepository userRepository;
     @Autowired
@@ -56,31 +49,36 @@ public class ToursServiceImpl implements ToursService {
     @Autowired
     private PurchaseRepository purchaseRepository;
     @Autowired
-    private SupplierRepository supplierRepository;
-    @Autowired
     private ItemServiceRepository itemServiceRepository;
     @Autowired
     private ReviewRepository reviewRepository;
 
+    @Autowired
+    private SupplierRepository supplierRepository;
 
-    /* public ToursServiceImpl(ToursRepositoryImpl repository) {
-        this.repository = repository;
-    } */
+    /*
+     * public ToursServiceImpl(ToursRepositoryImpl repository) {
+     * this.repository = repository;
+     * }
+     */
 
     public ToursServiceImpl() {
-        //repository = new ToursRepositoryImpl();
+        // repository = new ToursRepositoryImpl();
     }
 
-/*     @Transactional
-    private <T> void save(T o, CrudRepository<T, Long> repository) throws ToursException {
-        try {
-            repository.save(o);
-        } catch (ConstraintViolationException e) {
-            throw new ToursException("Constraint Violation");
-        } catch (Exception e) {
-            throw new ToursException("Error al guardar el objeto");
-        }
-    } */
+    /*
+     * @Transactional
+     * private <T> void save(T o, CrudRepository<T, Long> repository) throws
+     * ToursException {
+     * try {
+     * repository.save(o);
+     * } catch (ConstraintViolationException e) {
+     * throw new ToursException("Constraint Violation");
+     * } catch (Exception e) {
+     * throw new ToursException("Error al guardar el objeto");
+     * }
+     * }
+     */
 
     @Transactional
     public User createUser(String username, String password, String fullName, String email, Date birthdate,
@@ -151,7 +149,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Purchase> getAllPurchasesOfUsername(String username) {
-        return repositoryPurchase.findAllPurchaseByUser_Username(username);
+        return purchaseRepository.findAllPurchaseByUser_Username(username);
     }
 
     @Transactional(readOnly = true)
@@ -170,22 +168,27 @@ public class ToursServiceImpl implements ToursService {
         return tourGuideUserRepository.findByRating1();
     }
 
-    public List<User> getUsersWithNumberOfPurchases(int number){
+    public List<User> getUsersWithNumberOfPurchases(int number) {
         return userRepository.findUserWithNumberOfPurchases(number);
     }
 
     @Transactional(readOnly = true)
-    public DriverUser getDriverUserWithMoreRoutes(){
-        return driverUserRepository.findFirstByRoutesEmpty();
+    public DriverUser getDriverUserWithMoreRoutes() {
+        return driverUserRepository.findWithMoreRoute(PageRequest.of(0, 1)).get(0);
     }
 
     @Transactional
     public Purchase createPurchase(String code, Route route, User user) throws ToursException {
         Purchase purchase = new Purchase(code, route, user);
         user.addPurchase(purchase);
-
-        purchaseRepository.save(purchase);
-        userRepository.save(user);
+        try {
+            purchaseRepository.save(purchase);
+            // userRepository.save(user);
+        } catch (ConstraintViolationException e) {
+            throw new ToursException("Constraint Violation");
+        } catch (Exception e) {
+            throw new ToursException("Error al guardar el objeto");
+        }
         return purchase;
     }
 
@@ -198,7 +201,8 @@ public class ToursServiceImpl implements ToursService {
         Purchase purchase = new Purchase(code, date, route, user);
         user.addPurchase(purchase);
         try {
-            userRepository.save(user);
+            purchaseRepository.save(purchase);
+            // userRepository.save(user);
         } catch (ConstraintViolationException e) {
             throw new ToursException("Constraint Violation");
         } catch (Exception e) {
@@ -206,7 +210,6 @@ public class ToursServiceImpl implements ToursService {
         }
         return purchase;
     }
-
 
     @Transactional(readOnly = true)
     public Optional<Purchase> getPurchaseByCode(String code) {
@@ -216,15 +219,21 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public void deletePurchase(Purchase purchase) throws ToursException {
-        repositoryPurchase.delete(purchase);
+        purchaseRepository.delete(purchase);
     }
 
     @Transactional
     public Review addReviewToPurchase(int rating, String comment, Purchase purchase) throws ToursException {
         Review review = new Review(rating, comment, purchase);
         purchase.setReview(review);
-        reviewRepository.save(review);
-        repositoryPurchase.save(purchase); // actualiza el purchase recibido asociando el review a él
+        try {
+            reviewRepository.save(review);
+            purchaseRepository.save(purchase); // actualiza el purchase recibido asociando el review a él
+        } catch (ConstraintViolationException e) {
+            throw new ToursException("Constraint Violation");
+        } catch (Exception e) {
+            throw new ToursException("Error al guardar el objeto");
+        }
         return review;
     }
 
@@ -234,40 +243,48 @@ public class ToursServiceImpl implements ToursService {
 
         purchase.addItemService(itemService);
         service.addItemService(itemService);
-        itemServiceRepository.save(itemService);
+        try {
+
+            itemServiceRepository.save(itemService);
+            // purchaseRepository.save(purchase);
+        } catch (ConstraintViolationException e) {
+            throw new ToursException("Constraint Violation");
+        } catch (Exception e) {
+            throw new ToursException("Error al guardar el objeto");
+        }
         return itemService;
 
     }
 
     @Transactional(readOnly = true)
-    public List<Purchase> getTop10MoreExpensivePurchasesInServices() {
-        return repositoryPurchase.getTop10MoreExpensivePurchasesWithServices(PageRequest.of(0, 10));
+    public List<Purchase> getTop10MoreExpensivePurchasesWithServices() {
+        return purchaseRepository.getTop10MoreExpensivePurchasesWithServices(PageRequest.of(0, 10));
     }
 
     @Transactional(readOnly = true)
     public long getCountOfPurchasesBetweenDates(Date start, Date end) {
-        return repositoryPurchase.countByDateBetween(start, end);
+        return purchaseRepository.countByDateBetween(start, end);
     }
 
     @Transactional(readOnly = true)
     public List<Purchase> getPurchaseWithService(Service service) {
-        return repositoryPurchase.getPurchaseWithService(service);
+        return purchaseRepository.getPurchaseWithService(service);
     }
 
     @Transactional(readOnly = true)
     public List<Supplier> getTopNSuppliersInPurchases(int n) {
 
-        return repositorySupplier.getTopNSuppliersInPurchases(PageRequest.of(0, n));
+        return supplierRepository.getTopNSuppliersInPurchases(PageRequest.of(0, n));
     }
 
     @Transactional(readOnly = true)
     public List<Supplier> getTopNSuppliersItemsSold(int n) {
-        return repositorySupplier.getTopNSuppliersItemsSold(PageRequest.of(0, n));
+        return supplierRepository.getTopNSuppliersItemsSold(PageRequest.of(0, n));
     }
 
     @Transactional(readOnly = true)
     public Long getMaxServicesOfSupplier() {
-        return repositorySupplier.getMaxServicesOfSupplier();
+        return supplierRepository.getMaxServicesOfSupplier();
     }
 
     @Transactional(readOnly = true)
@@ -277,7 +294,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public Service getMostDemandedService() {
-        return serviceRepository.findTopByOrderByItemServiceQuantityDesc();
+        return serviceRepository.findTopByOrderByItemServiceQuantityDesc(PageRequest.of(0, 1)).get(0);
     }
 
     @Transactional
@@ -285,7 +302,7 @@ public class ToursServiceImpl implements ToursService {
 
         Supplier supplier = new Supplier(businessName, authorizationNumber);
         try {
-            repositorySupplier.save(supplier);
+            supplierRepository.save(supplier);
         } catch (ConstraintViolationException e) {
             throw new ToursException("Constraint Violation");
         } catch (Exception e) {
@@ -307,6 +324,7 @@ public class ToursServiceImpl implements ToursService {
         supplier.addService(service);
         try {
             serviceRepository.save(service);
+            supplierRepository.save(supplier);
         } catch (ConstraintViolationException e) {
             throw new ToursException("Constraint Violation");
         } catch (Exception e) {
@@ -339,7 +357,13 @@ public class ToursServiceImpl implements ToursService {
     public Route createRoute(String name, float price, float totalKm, int maxNumberUsers,
             List<Stop> stops) throws ToursException {
         Route route = new Route(name, price, totalKm, maxNumberUsers, stops);
-        routeRepository.save(route);
+        try {
+            routeRepository.save(route);
+        } catch (ConstraintViolationException e) {
+            throw new ToursException("Constraint Violation");
+        } catch (Exception e) {
+            throw new ToursException("Error al guardar el objeto");
+        }
         return route;
     }
 
@@ -370,7 +394,15 @@ public class ToursServiceImpl implements ToursService {
         Route route = optionalRoute.get();
         route.addDriver(driver);
         driver.addRoute(route);
-        routeRepository.save(route);
+        try {
+            routeRepository.save(route);
+            driverUserRepository.save(driver);
+        } catch (ConstraintViolationException e) {
+            throw new ToursException("Constraint Violation");
+        } catch (Exception e) {
+            throw new ToursException("Error al guardar el objeto");
+        }
+
     }
 
     @Transactional
@@ -385,7 +417,13 @@ public class ToursServiceImpl implements ToursService {
         Route route = optionalRoute.get();
         route.addTourGuide(guide);
         guide.addRoute(route);
-        routeRepository.save(route);
+        try {
+            routeRepository.save(route);
+        } catch (ConstraintViolationException e) {
+            throw new ToursException("Constraint Violation");
+        } catch (Exception e) {
+            throw new ToursException("Error al guardar el objeto");
+        }
     }
 
     @Transactional
@@ -396,7 +434,13 @@ public class ToursServiceImpl implements ToursService {
         }
         Service service = serviceOptional.get();
         service.setPrice(newPrice);
-        serviceRepository.save(service);
+        try {
+            serviceRepository.save(service);
+        } catch (ConstraintViolationException e) {
+            throw new ToursException("Constraint Violation");
+        } catch (Exception e) {
+            throw new ToursException("Error al guardar el objeto");
+        }
         return service;
     }
 

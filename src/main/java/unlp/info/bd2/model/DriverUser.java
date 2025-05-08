@@ -9,10 +9,10 @@ import jakarta.persistence.*;
 @DiscriminatorValue("driver")
 public class DriverUser extends User {
 
-    @Column(length = 50)
+    @Column
     private String expedient;
 
-    @ManyToMany(mappedBy = "driverList", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    @ManyToMany(mappedBy = "driverList", cascade = CascadeType.PERSIST)
     private List<Route> routes;
 
     public DriverUser(String username, String password, String fullName, String email, Date birthdate,

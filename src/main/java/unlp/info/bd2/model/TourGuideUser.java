@@ -9,10 +9,10 @@ import jakarta.persistence.*;
 @DiscriminatorValue("guide")
 public class TourGuideUser extends User {
 
-    @Column(length = 50)
+    @Column
     private String education;
 
-    @ManyToMany(mappedBy = "tourGuideList", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    @ManyToMany(mappedBy = "tourGuideList", cascade = CascadeType.PERSIST)
     private List<Route> routes;
 
     public TourGuideUser() {

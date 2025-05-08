@@ -16,8 +16,7 @@ public class Review {
     @Column(name = "comment", nullable = true)
     private String comment;
 
-    @OneToOne(fetch = FetchType.EAGER, cascade = {})
-    @JoinColumn(name = "purchase_id", nullable = false)
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
     private Purchase purchase;
 
     public Review() {
