@@ -13,7 +13,7 @@ public class Review {
     @Column(name = "rating", nullable = false)
     private int rating;
 
-    @Column(name = "comment", nullable = true)
+    @Column(name = "comment", nullable = true, length = 255)
     private String comment;
 
     @OneToOne(fetch = FetchType.LAZY, cascade = {CascadeType.MERGE})

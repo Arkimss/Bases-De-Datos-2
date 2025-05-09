@@ -19,13 +19,13 @@ public class Service {
     @Column(name = "price", nullable = false)
     private float price;
 
-    @Column(name = "description", nullable = true)
+    @Column(name = "description", nullable = true, length = 255)
     private String description;
 
     @OneToMany(mappedBy = "service", fetch = FetchType.LAZY)
     private List<ItemService> itemServiceList;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "supplier_id")
     private Supplier supplier;
 

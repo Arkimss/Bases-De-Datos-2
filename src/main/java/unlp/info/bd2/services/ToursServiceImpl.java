@@ -265,7 +265,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Purchase> getTop10MoreExpensivePurchasesWithServices() {
-        return purchaseRepository.getTop10MoreExpensivePurchasesWithServices(PageRequest.of(0, 10));
+        return purchaseRepository.findTop10ByItemServiceListIsNotEmptyOrderByTotalPriceDesc(PageRequest.of(0, 10));
     }
 
     @Transactional(readOnly = true)
@@ -275,7 +275,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Purchase> getPurchaseWithService(Service service) {
-        return purchaseRepository.getPurchaseWithService(service);
+        return purchaseRepository.findByItemServiceList_Service(service);
     }
 
     @Transactional(readOnly = true)
