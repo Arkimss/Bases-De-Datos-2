@@ -22,7 +22,7 @@ public class Service {
     @Column(name = "description", nullable = true, length = 255)
     private String description;
 
-    @OneToMany(mappedBy = "service", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "service", fetch = FetchType.LAZY)
     private List<ItemService> itemServiceList;
 
     @ManyToOne(fetch = FetchType.EAGER)

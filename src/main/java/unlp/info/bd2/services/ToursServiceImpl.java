@@ -221,11 +221,11 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public void deletePurchase(Purchase purchase) throws ToursException {
-        List<ItemService> items = new ArrayList<>(purchase.getItemServiceList());
-        for (ItemService item : items) {
-            item.setPurchase(null);
-            purchase.getItemServiceList().remove(item);
-        }
+        // List<ItemService> items = new ArrayList<>(purchase.getItemServiceList());
+        // for (ItemService item : items) {
+        //     item.setPurchase(null);
+        //     purchase.getItemServiceList().remove(item);
+        // }
         purchaseRepository.delete(purchase);
     }
 
@@ -235,7 +235,7 @@ public class ToursServiceImpl implements ToursService {
         purchase.setReview(review);
         try {
             reviewRepository.save(review);
-            purchaseRepository.save(purchase); // actualiza el purchase recibido asociando el review a él
+            //purchaseRepository.save(purchase); // actualiza el purchase recibido asociando el review a él
         } catch (ConstraintViolationException e) {
             throw new ToursException("Constraint Violation");
         } catch (Exception e) {
