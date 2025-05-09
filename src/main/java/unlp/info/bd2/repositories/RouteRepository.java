@@ -1,6 +1,7 @@
 package unlp.info.bd2.repositories;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,16 +21,19 @@ public interface RouteRepository extends CrudRepository<Route, Long> {
     public List<Route> findByStops(Stop stop);
 
     @Query("SELECT MAX(SIZE(r.stops)) FROM Route r")
-    Long getMaxStopOfRoutes();
+    Long getMaxStopOfRoutes(); 
+
+    //Route findFirstByOrderByStopsDesc(); //NO lo uso, probé hacer esto y luego en el service preguntar por el size de la lista
 
     @Query("SELECT r FROM Route r WHERE r NOT IN (SELECT p.route FROM Purchase p)")
     public List<Route> getRoutsNotSell();
 
     @Query("SELECT p.route FROM Purchase p GROUP BY p.route ORDER BY AVG(p.review.rating) DESC")
-    public List<Route> getTop3RoutesWithMaxAverageRating(Pageable pageable);
+    public List<Route> getTop3RoutesWithMaxAverageRating(Pageable pageable); 
+
 
     @Query("SELECT DISTINCT p.route FROM Purchase p WHERE p.review.rating = 1")
-    public List<Route> getRoutesWithMinRating();
+    public List<Route> getRoutesWithMinRating(); 
 
     @Query("SELECT p.route FROM Purchase p GROUP BY p.route ORDER BY COUNT(p.route) DESC")
     public Page<Route> getMostBestSellingRoute(Pageable pageable);

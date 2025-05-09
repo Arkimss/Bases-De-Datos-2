@@ -36,19 +36,19 @@ public class Purchase {
     private Date date;
 
     @ManyToOne
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
     @ManyToOne
     @JoinColumn(name = "route_id")
     private Route route;
 
-    @OneToOne(optional = true, fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "purchase",optional = true, fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "review_id", nullable = true)
     private Review review;
 
     // En 2 de la consultas del repositorio, se necesitan valores de los its
-    @OneToMany(mappedBy = "purchase", fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST, CascadeType.REMOVE }, orphanRemoval = true)
+    @OneToMany(mappedBy = "purchase", fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE }, orphanRemoval = true)
     private List<ItemService> itemServiceList;
 
     public Purchase() {
