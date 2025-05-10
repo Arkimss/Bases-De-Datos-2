@@ -9,7 +9,7 @@ import jakarta.persistence.*;
 @DiscriminatorValue("driver")
 public class DriverUser extends User {
 
-    @Column
+    @Column(length = 255)
     private String expedient;
 
     @ManyToMany(mappedBy = "driverList", cascade = CascadeType.PERSIST)

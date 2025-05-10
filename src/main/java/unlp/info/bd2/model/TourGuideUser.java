@@ -9,7 +9,7 @@ import jakarta.persistence.*;
 @DiscriminatorValue("guide")
 public class TourGuideUser extends User {
 
-    @Column
+    @Column(length = 255)
     private String education;
 
     @ManyToMany(mappedBy = "tourGuideList", cascade = CascadeType.PERSIST)

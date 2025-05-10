@@ -162,7 +162,7 @@ public class ToursServiceImpl implements ToursService {
     @Transactional(readOnly = true)
     public List<User> getTop5UsersMorePurchases() {
         Pageable pageable = PageRequest.of(0, 5);
-        return userRepository.findTop5ByOrderByPurchaseListDesc();
+        return userRepository.findTop5ByOrderByPurchaseList(pageable);
     }
 
     @Transactional(readOnly = true)

@@ -31,7 +31,8 @@ public interface UserRepository extends CrudRepository<User, Long> {
     @Query("FROM User u WHERE size(u.purchaseList) >= :number")
     List<User> findUserWithNumberOfPurchases(@Param("number") int number);
 
-    List<User> findTop5ByOrderByPurchaseListDesc();
+    @Query("from User u order by size(u.purchaseList) desc")
+    List<User> findTop5ByOrderByPurchaseList(Pageable pageable);
 
     Optional<User> findUserByUsername(String username);
 
