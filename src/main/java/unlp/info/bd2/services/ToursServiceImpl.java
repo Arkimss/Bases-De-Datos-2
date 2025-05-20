@@ -105,7 +105,13 @@ public class ToursServiceImpl implements ToursService {
     public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate,
             String phoneNumber, String expedient) throws ToursException {
         DriverUser driverUser = new DriverUser(username, password, fullName, email, birthdate, phoneNumber, expedient);
-        driverUserRepository.save(driverUser);
+        try {
+            driverUserRepository.save(driverUser);
+        } catch (ConstraintViolationException e) {
+            throw new ToursException("Constraint Violation");
+        } catch (Exception e) {
+            throw new ToursException("Error al guardar el objeto");
+        }
         return driverUser;
     }
 
@@ -114,7 +120,15 @@ public class ToursServiceImpl implements ToursService {
             Date birthdate, String phoneNumber, String education) throws ToursException {
         TourGuideUser tourGuideUser = new TourGuideUser(username, password, fullName, email, birthdate, phoneNumber,
                 education);
-        tourGuideUserRepository.save(tourGuideUser);
+
+        try {
+            tourGuideUserRepository.save(tourGuideUser);
+        } catch (ConstraintViolationException e) {
+            throw new ToursException("Constraint Violation");
+        } catch (Exception e) {
+            throw new ToursException("Error al guardar el objeto");
+        }
+
         return tourGuideUser;
     }
 
@@ -125,7 +139,14 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public User updateUser(User user) throws ToursException {
-        userRepository.save(user);
+        try {
+            userRepository.save(user);
+        } catch (ConstraintViolationException e) {
+            throw new ToursException("Constraint Violation");
+        } catch (Exception e) {
+            throw new ToursException("Error al guardar el objeto");
+        }
+
         return user;
     }
 
@@ -197,7 +218,7 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public Purchase createPurchase(String code, Date date, Route route, User user) throws ToursException {
 
-        if (!isRouteAvailable(route)) {
+        if (!isRouteAvailable(route, date)) {
             throw new ToursException("No puede realizarse la compra");
         }
         Purchase purchase = new Purchase(code, date, route, user);
@@ -223,8 +244,8 @@ public class ToursServiceImpl implements ToursService {
     public void deletePurchase(Purchase purchase) throws ToursException {
         // List<ItemService> items = new ArrayList<>(purchase.getItemServiceList());
         // for (ItemService item : items) {
-        //     item.setPurchase(null);
-        //     purchase.getItemServiceList().remove(item);
+        // item.setPurchase(null);
+        // purchase.getItemServiceList().remove(item);
         // }
         purchaseRepository.delete(purchase);
     }
@@ -235,7 +256,8 @@ public class ToursServiceImpl implements ToursService {
         purchase.setReview(review);
         try {
             reviewRepository.save(review);
-            //purchaseRepository.save(purchase); // actualiza el purchase recibido asociando el review a él
+            // purchaseRepository.save(purchase); // actualiza el purchase recibido
+            // asociando el review a él
         } catch (ConstraintViolationException e) {
             throw new ToursException("Constraint Violation");
         } catch (Exception e) {
@@ -320,8 +342,8 @@ public class ToursServiceImpl implements ToursService {
     }
 
     @Transactional(readOnly = true)
-    public boolean isRouteAvailable(Route route) {
-        return routeRepository.findCountOfUsersByRoutes(route) < route.getMaxNumberUsers();
+    private boolean isRouteAvailable(Route route, Date date) {
+        return routeRepository.findCountOfUsersByRoutes(route, date) < route.getMaxNumberUsers();
     }
 
     @Transactional
