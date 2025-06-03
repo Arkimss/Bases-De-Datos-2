@@ -2,15 +2,9 @@ package unlp.info.bd2.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
-import org.hibernate.exception.ConstraintViolationException;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.transaction.annotation.Propagation;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.transaction.annotation.Transactional;
 import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Purchase;
@@ -223,8 +217,8 @@ public class ToursServiceImpl implements ToursService {
     public void deletePurchase(Purchase purchase) throws ToursException {
         // List<ItemService> items = new ArrayList<>(purchase.getItemServiceList());
         // for (ItemService item : items) {
-        //     item.setPurchase(null);
-        //     purchase.getItemServiceList().remove(item);
+        // item.setPurchase(null);
+        // purchase.getItemServiceList().remove(item);
         // }
         purchaseRepository.delete(purchase);
     }
@@ -235,7 +229,8 @@ public class ToursServiceImpl implements ToursService {
         purchase.setReview(review);
         try {
             reviewRepository.save(review);
-            //purchaseRepository.save(purchase); // actualiza el purchase recibido asociando el review a él
+            // purchaseRepository.save(purchase); // actualiza el purchase recibido
+            // asociando el review a él
         } catch (ConstraintViolationException e) {
             throw new ToursException("Constraint Violation");
         } catch (Exception e) {

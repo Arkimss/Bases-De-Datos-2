@@ -3,23 +3,25 @@ package unlp.info.bd2.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.persistence.*;
+import org.bson.types.ObjectId;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
+import org.springframework.data.mongodb.core.mapping.MongoId;
 
-@Entity
-@Table(name = "suppliers")
+@Document
 public class Supplier {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @MongoId
+    private ObjectId id;
 
-    @Column(name = "business_name", nullable = false, length = 80)
+    @Field(name = "business_name")
     private String businessName;
 
-    @Column(name = "authorization_number", nullable = false, unique = true, length = 255)
+    @Field(name = "authorization_number")
     private String authorizationNumber;
 
-    @OneToMany(mappedBy = "supplier", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    @DBRef(lazy = true) // Verificar si es necesario usar @DBRef
     private List<Service> services;
 
     public Supplier() {
@@ -31,11 +33,11 @@ public class Supplier {
         this.services = new ArrayList<Service>();
     }
 
-    public Long getId() {
+    public ObjectId getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(ObjectId id) {
         this.id = id;
     }
 
