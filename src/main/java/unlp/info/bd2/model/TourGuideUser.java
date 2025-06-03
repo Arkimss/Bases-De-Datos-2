@@ -3,16 +3,19 @@ package unlp.info.bd2.model;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import jakarta.persistence.*;
 
-@Entity
-@DiscriminatorValue("guide")
+import org.springframework.data.annotation.TypeAlias;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document(collection = "users")
+@TypeAlias("tourguide")
 public class TourGuideUser extends User {
 
-    @Column(length = 255)
+
     private String education;
 
-    @ManyToMany(mappedBy = "tourGuideList", cascade = CascadeType.PERSIST)
+    @DBRef(lazy = true)
     private List<Route> routes;
 
     public TourGuideUser() {

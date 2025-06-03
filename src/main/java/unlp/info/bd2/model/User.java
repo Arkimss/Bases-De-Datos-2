@@ -3,40 +3,34 @@ package unlp.info.bd2.model;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import jakarta.persistence.*;
 
-@Entity
-@Table(name = "users")
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "user_dy")
+import org.bson.types.ObjectId;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.MongoId;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+
+
+@Document(collection = "users")
 public class User {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(nullable = false, unique = true, updatable = false, length = 30)
+    @MongoId
+    private ObjectId id;
+    
     private String username;
 
-    @Column(nullable = false, length = 30)
     private String password;
 
-    @Column(name = "full_name", nullable = false, length = 30)
     private String name;
 
-    @Column(nullable = false, length = 50)
     private String email;
 
-    @Column(nullable = false)
     private Date birthdate;
 
-    @Column(name = "phone_number", nullable = false, length = 30)
     private String phoneNumber;
 
-    @Column(nullable = false)
     private boolean active;
 
-    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
+    @DBRef()
     private List<Purchase> purchaseList;
 
     public User() {
@@ -53,11 +47,11 @@ public class User {
         this.purchaseList = new ArrayList<Purchase>();
     }
 
-    public Long getId() {
+    public ObjectId getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(ObjectId id) {
         this.id = id;
     }
 

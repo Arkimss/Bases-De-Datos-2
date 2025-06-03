@@ -3,16 +3,21 @@ package unlp.info.bd2.model;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import jakarta.persistence.*;
 
-@Entity
-@DiscriminatorValue("driver")
+import org.bson.types.ObjectId;
+import org.springframework.data.annotation.TypeAlias;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.MongoId;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+
+@Document(collection = "users")
+@TypeAlias("driver")
 public class DriverUser extends User {
 
-    @Column(length = 255)
+
     private String expedient;
 
-    @ManyToMany(mappedBy = "driverList", cascade = CascadeType.PERSIST)
+    @DBRef(lazy = true)
     private List<Route> routes;
 
     public DriverUser(String username, String password, String fullName, String email, Date birthdate,
