@@ -22,6 +22,6 @@ public interface PurchaseRepository extends MongoRepository<Purchase, ObjectId> 
     // Obtiene y retorna la cantidad de compras registradas entre dos fechas.
     Long countByDateBetween(Date start, Date end);
 
-    // Purchase findByCode(String code);
+    Purchase findByCode(String code);
 
 }
