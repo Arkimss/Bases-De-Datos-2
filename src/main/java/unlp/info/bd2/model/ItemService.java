@@ -1,24 +1,24 @@
 package unlp.info.bd2.model;
 
-import jakarta.persistence.*;
+import org.bson.types.ObjectId;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
+import org.springframework.data.mongodb.core.mapping.MongoId;
 
-@Entity
-@Table(name = "item_services")
+@Document
 public class ItemService {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    @MongoId
+    ObjectId id;
 
-    @Column(name = "quantity", nullable = false)
+    @Field(name = "quantity")
     private int quantity;
 
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
-    @JoinColumn(name = "purchase_id", nullable=false)
+    @Field(name = "purchase")
     private Purchase purchase;
 
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
-    @JoinColumn(name = "service_id", nullable=false)
+    @DBRef(lazy = true)
     private Service service;
 
     public ItemService() {
@@ -30,11 +30,11 @@ public class ItemService {
         this.service = service;
     }
 
-    public Long getId() {
+    public ObjectId getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(ObjectId id) {
         this.id = id;
     }
 

@@ -3,30 +3,30 @@ package unlp.info.bd2.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.persistence.*;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
+import org.springframework.data.mongodb.core.mapping.MongoId;
 
-@Entity
-@Table(name = "services")
+@Document
 public class Service {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @MongoId
     private Long id;
 
-    @Column(name = "name", nullable = false, length = 100)
+    @Field(name = "name")
     private String name;
 
-    @Column(name = "price", nullable = false)
+    @Field(name = "price")
     private float price;
 
-    @Column(name = "description", nullable = true, length = 255)
+    @Field(name = "description")
     private String description;
 
-    @OneToMany(mappedBy = "service", fetch = FetchType.LAZY)
+    @Field(name = "itemServiceList")
     private List<ItemService> itemServiceList;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "supplier_id")
+    @DBRef(lazy = true)
     private Supplier supplier;
 
     public Service() {

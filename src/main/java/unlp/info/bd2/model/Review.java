@@ -1,22 +1,24 @@
 package unlp.info.bd2.model;
 
-import jakarta.persistence.*;
+import org.bson.types.ObjectId;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
+import org.springframework.data.mongodb.core.mapping.MongoId;
 
-@Entity
-@Table(name = "reviews")
+@Document
 public class Review {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @MongoId
+    private ObjectId id;
 
-    @Column(name = "rating", nullable = false)
+    @Field(name = "rating")
     private int rating;
 
-    @Column(name = "comment", nullable = true, length = 255)
+    @Field(name = "comment")
     private String comment;
 
-    @OneToOne(fetch = FetchType.LAZY, cascade = {CascadeType.MERGE})
+    @DBRef(lazy = true)
     private Purchase purchase;
 
     public Review() {
@@ -28,11 +30,11 @@ public class Review {
         this.purchase = purchase;
     }
 
-    public Long getId() {
+    public ObjectId getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(ObjectId id) {
         this.id = id;
     }
 

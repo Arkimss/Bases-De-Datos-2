@@ -4,51 +4,37 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import org.bson.types.ObjectId;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
+import org.springframework.data.mongodb.core.mapping.MongoId;
 
-@Entity
-@Table(name = "purchases")
-
+@Document
 public class Purchase {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    @MongoId
+    ObjectId id;
 
-    @Column(name = "code", nullable = false, unique = true, length = 255)
+    @Field(name = "code")
     private String code;
 
-    @Column(name = "total_price", nullable = false)
+    @Field(name = "totalPrice")
     private float totalPrice;
 
-    @Column(name = "date", nullable = true)
+    @Field(name = "date")
     private Date date;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
+    @DBRef(lazy = true) 
     private User user;
 
-    @ManyToOne
-    @JoinColumn(name = "route_id")
+    @DBRef(lazy = true) 
     private Route route;
 
-    @OneToOne(mappedBy = "purchase",optional = true, fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "review_id", nullable = true)
+    @Field(name = "review")
     private Review review;
 
-    // En 2 de la consultas del repositorio, se necesitan valores de los its
-    @OneToMany(mappedBy = "purchase", fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE }, orphanRemoval = true)
+    @Field(name = "itemServiceList")
     private List<ItemService> itemServiceList;
 
     public Purchase() {
@@ -68,11 +54,11 @@ public class Purchase {
         this.review = null;
     }
 
-    public Long getId() {
+    public ObjectId getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(ObjectId id) {
         this.id = id;
     }
 
