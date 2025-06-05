@@ -285,12 +285,11 @@ public class ToursServiceImpl implements ToursService {
         return supplierRepository.getTopNSuppliersItemsSold(PageRequest.of(0, n));
     }
 
-    /*
-     * @Transactional(readOnly = true)
-     * public Long getMaxServicesOfSupplier() {
-     * return supplierRepository.getMaxServicesOfSupplier();
-     * }
-     */
+
+     @Transactional(readOnly = true)
+     public Long getMaxServicesOfSupplier() {
+     return supplierRepository.getMaxServicesOfSupplier();
+    }
 
     @Transactional(readOnly = true)
     public List<Service> getServiceNoAddedToPurchases() {

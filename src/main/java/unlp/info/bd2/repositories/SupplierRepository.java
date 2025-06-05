@@ -21,8 +21,8 @@ public interface SupplierRepository extends MongoRepository<Supplier, ObjectId> 
     // List<Supplier> findByOrderByServices_ItemServiceList_quantityDesc(Pageable
     // pageable);
 
-    // @Query("SELECT MAX(SIZE(s.services)) FROM Supplier s")
-    // Long getMaxServicesOfSupplier();
+     @Query("SELECT MAX(SIZE(s.services)) FROM Supplier s")
+     Long getMaxServicesOfSupplier();
 
     Supplier findSupplierByAuthorizationNumber(String authorizationNumber);
 }
