@@ -115,7 +115,7 @@ public class ToursServiceImpl implements ToursService {
     }
 
     @Transactional(readOnly = true)
-    public Optional<User> getUserById(Long id) throws ToursException {
+    public Optional<User> getUserById(ObjectId id) throws ToursException {
         return userRepository.findById(id);
     }
 
@@ -157,8 +157,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<User> getTop5UsersMorePurchases() {
-        Pageable pageable = PageRequest.of(0, 5);
-        return userRepository.findTop5ByOrderByPurchaseList(pageable);
+        return userRepository.findTop5ByOrderByPurchaseList();
     }
 
     @Transactional(readOnly = true)
@@ -172,7 +171,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public DriverUser getDriverUserWithMoreRoutes() {
-        return driverUserRepository.findWithMoreRoute(PageRequest.of(0, 1)).get(0);
+        return driverUserRepository.findWithMoreRoute().get(0); // esta bien?
     }
 
     @Transactional
@@ -374,7 +373,7 @@ public class ToursServiceImpl implements ToursService {
     }
 
     @Transactional(readOnly = true)
-    public Optional<Route> getRouteById(Long id) {
+    public Optional<Route> getRouteById(ObjectId id) {
         return routeRepository.findById(id);
     }
 
@@ -389,7 +388,7 @@ public class ToursServiceImpl implements ToursService {
     }
 
     @Transactional
-    public void assignDriverByUsername(String username, Long idRoute) throws ToursException {
+    public void assignDriverByUsername(String username, ObjectId idRoute) throws ToursException {
         DriverUser driver = driverUserRepository.findByUsername(username);
         Optional<Route> optionalRoute = this.getRouteById(idRoute);
 
@@ -412,7 +411,7 @@ public class ToursServiceImpl implements ToursService {
     }
 
     @Transactional
-    public void assignTourGuideByUsername(String username, Long idRoute) throws ToursException {
+    public void assignTourGuideByUsername(String username, ObjectId idRoute) throws ToursException {
         TourGuideUser guide = tourGuideUserRepository.findByUsername(username);
         Optional<Route> optionalRoute = this.getRouteById(idRoute);
 
@@ -433,7 +432,7 @@ public class ToursServiceImpl implements ToursService {
     }
 
     @Transactional
-    public Service updateServicePriceById(Long id, float newPrice) throws ToursException {
+    public Service updateServicePriceById(ObjectId id, float newPrice) throws ToursException {
         Optional<Service> serviceOptional = serviceRepository.findById(id);
         if (!serviceOptional.isPresent()) {
             throw new ToursException("No existe el producto");
@@ -451,7 +450,7 @@ public class ToursServiceImpl implements ToursService {
     }
 
     @Transactional(readOnly = true)
-    public Optional<Service> getServiceByNameAndSupplierId(String name, Long id)
+    public Optional<Service> getServiceByNameAndSupplierId(String name, ObjectId id)
             throws ToursException {
         return Optional.ofNullable(serviceRepository.findServiceByNameAndSupplierId(name, id));
     }

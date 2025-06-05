@@ -5,6 +5,7 @@ import unlp.info.bd2.utils.ToursException;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+import org.bson.types.ObjectId;
 
 public interface ToursService {
 
@@ -19,7 +20,7 @@ public interface ToursService {
                         Date birthdate,
                         String phoneNumber, String education) throws ToursException;
 
-        Optional<User> getUserById(Long id) throws ToursException;
+        Optional<User> getUserById(ObjectId id) throws ToursException;
 
         Optional<User> getUserByUsername(String username) throws ToursException;
 
@@ -34,26 +35,26 @@ public interface ToursService {
         Route createRoute(String name, float price, float totalKm, int maxNumberOfUsers, List<Stop> stops)
                         throws ToursException;
 
-        Optional<Route> getRouteById(Long id);
+        Optional<Route> getRouteById(ObjectId id);
 
         List<Route> getRoutesBelowPrice(float price);
 
-        void assignDriverByUsername(String username, Long idRoute) throws ToursException;
+        void assignDriverByUsername(String username, ObjectId idRoute) throws ToursException;
 
-        void assignTourGuideByUsername(String username, Long idRoute) throws ToursException;
+        void assignTourGuideByUsername(String username, ObjectId idRoute) throws ToursException;
 
         Supplier createSupplier(String businessName, String authorizationNumber) throws ToursException;
 
         Service addServiceToSupplier(String name, float price, String description, Supplier supplier)
                         throws ToursException;
 
-        Service updateServicePriceById(Long id, float newPrice) throws ToursException;
+        Service updateServicePriceById(ObjectId id, float newPrice) throws ToursException;
 
-        Optional<Supplier> getSupplierById(Long id);
+        Optional<Supplier> getSupplierById(ObjectId id);
 
         Optional<Supplier> getSupplierByAuthorizationNumber(String authorizationNumber);
 
-        Optional<Service> getServiceByNameAndSupplierId(String name, Long id) throws ToursException;
+        Optional<Service> getServiceByNameAndSupplierId(String name, ObjectId id) throws ToursException;
 
         Purchase createPurchase(String code, Route route, User user) throws ToursException;
 
