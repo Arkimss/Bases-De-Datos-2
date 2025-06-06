@@ -3,7 +3,6 @@ package unlp.info.bd2.model;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.mapping.Field;
 import org.springframework.data.mongodb.core.mapping.MongoId;
 
 @Document
@@ -12,10 +11,8 @@ public class Review {
     @MongoId
     private ObjectId id;
 
-    @Field(name = "rating")
     private int rating;
 
-    @Field(name = "comment")
     private String comment;
 
     @DBRef(lazy = true)

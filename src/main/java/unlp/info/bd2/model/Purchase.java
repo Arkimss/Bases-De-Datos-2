@@ -16,19 +16,16 @@ public class Purchase {
     @MongoId
     ObjectId id;
 
-    @Field(name = "code")
     private String code;
 
-    @Field(name = "totalPrice")
     private float totalPrice;
 
-    @Field(name = "date")
     private Date date;
 
-    @DBRef(lazy = true) 
+    @DBRef(lazy = true)
     private User user;
 
-    @DBRef(lazy = true) 
+    @DBRef(lazy = true)
     private Route route;
 
     @Field(name = "review")

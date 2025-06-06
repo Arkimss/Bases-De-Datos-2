@@ -14,16 +14,13 @@ public class Service {
     @MongoId
     private Long id;
 
-    @Field(name = "name")
     private String name;
 
-    @Field(name = "price")
     private float price;
 
-    @Field(name = "description")
     private String description;
 
-    @Field(name = "itemServiceList")
+    @DBRef(lazy = true)
     private List<ItemService> itemServiceList;
 
     @DBRef(lazy = true)

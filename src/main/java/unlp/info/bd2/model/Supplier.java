@@ -6,7 +6,6 @@ import java.util.List;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.mapping.Field;
 import org.springframework.data.mongodb.core.mapping.MongoId;
 
 @Document
@@ -15,13 +14,11 @@ public class Supplier {
     @MongoId
     private ObjectId id;
 
-    @Field(name = "business_name")
     private String businessName;
 
-    @Field(name = "authorization_number")
     private String authorizationNumber;
 
-    @DBRef(lazy = true) // Verificar si es necesario usar @DBRef
+    @DBRef(lazy = true)
     private List<Service> services;
 
     public Supplier() {
