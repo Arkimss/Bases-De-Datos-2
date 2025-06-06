@@ -253,26 +253,21 @@ public class ToursServiceImpl implements ToursService {
 
     }
 
-    /*
-     * @Transactional(readOnly = true)
-     * public List<Purchase> getTop10MoreExpensivePurchasesWithServices() {
-     * return
-     * purchaseRepository.findTop10ByItemServiceListIsNotEmptyOrderByTotalPriceDesc(
-     * PageRequest.of(0, 10));
-     * }
-     */
+    @Transactional(readOnly = true)
+    public List<Purchase> getTop10MoreExpensivePurchasesWithServices() {
+        return purchaseRepository.findTop10ByItemServiceListIsNotEmptyOrderByTotalPriceDesc(
+                PageRequest.of(0, 10));
+    }
 
     @Transactional(readOnly = true)
     public long getCountOfPurchasesBetweenDates(Date start, Date end) {
         return purchaseRepository.countByDateBetween(start, end);
     }
 
-    /*
-     * @Transactional(readOnly = true)
-     * public List<Purchase> getPurchaseWithService(Service service) {
-     * return purchaseRepository.findByItemServiceListService(service);
-     * }
-     */
+    @Transactional(readOnly = true)
+    public List<Purchase> getPurchaseWithService(Service service) {
+        return purchaseRepository.findByItemServiceListService(service);
+    }
 
     @Transactional(readOnly = true)
     public List<Supplier> getTopNSuppliersInPurchases(int n) {

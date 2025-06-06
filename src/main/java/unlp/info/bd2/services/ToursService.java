@@ -75,7 +75,7 @@ public interface ToursService {
 
         List<Supplier> getTopNSuppliersInPurchases(int n);
 
-        // List<Purchase> getTop10MoreExpensivePurchasesWithServices();
+        List<Purchase> getTop10MoreExpensivePurchasesWithServices();
 
         List<Supplier> getTopNSuppliersItemsSold(int n);
 
@@ -87,27 +87,27 @@ public interface ToursService {
 
         Long getMaxStopOfRoutes();
 
-        // List<Route> getRoutsNotSell();
+        List<Route> getRoutsNotSell();
 
         List<Route> getTop3RoutesWithMaxAverageRating();
 
-        // Service getMostDemandedService();
+        Service getMostDemandedService();
 
-        // List<Service> getServiceNoAddedToPurchases();
+        List<Service> getServiceNoAddedToPurchases();
 
-        // List<TourGuideUser> getTourGuidesWithRating1();
+        List<TourGuideUser> getTourGuidesWithRating1();
 
         List<User> getUsersWithNumberOfPurchases(int i);
 
-        // DriverUser getDriverUserWithMoreRoutes();
+        DriverUser getDriverUserWithMoreRoutes();
 
         Route getMostBestSellingRoute();
 
-        // List<Route> getRoutesWithMinRating();
+        List<Route> getRoutesWithMinRating();
 
         List<Route> getTop3RoutesWithMoreStops();
 
-        // List<Purchase> getPurchaseWithService(Service service1);
+        List<Purchase> getPurchaseWithService(Service service1);
 
         Long getMaxServicesOfSupplier();
 }
