@@ -13,6 +13,7 @@ public class ItemService {
 
     private int quantity;
 
+    @DBRef(lazy = true)
     private Purchase purchase;
 
     @DBRef(lazy = true)

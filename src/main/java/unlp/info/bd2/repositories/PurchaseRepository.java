@@ -24,4 +24,6 @@ public interface PurchaseRepository extends MongoRepository<Purchase, ObjectId> 
 
     Purchase findByCode(String code);
 
+    int  countByDateAndRouteId(Date date, ObjectId routeId);
+
 }

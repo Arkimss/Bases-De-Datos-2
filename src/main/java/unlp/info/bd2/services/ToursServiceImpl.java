@@ -192,7 +192,7 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public Purchase createPurchase(String code, Date date, Route route, User user) throws ToursException {
 
-        if (!isRouteAvailable(route)) {
+        if (!isRouteAvailable(date, route)) {
             throw new ToursException("No puede realizarse la compra");
         }
         Purchase purchase = new Purchase(code, date, route, user);
@@ -240,14 +240,13 @@ public class ToursServiceImpl implements ToursService {
 
         purchase.addItemService(itemService);
         service.addItemService(itemService);
-        try {
 
+        try {
             itemServiceRepository.save(itemService);
-            // purchaseRepository.save(purchase);
-        } catch (DuplicateKeyException e) {
-            throw new ToursException("Constraint Violation");
+            purchaseRepository.save(purchase);
+            serviceRepository.save(service);
         } catch (Exception e) {
-            throw new ToursException("Error al guardar el objeto");
+            throw new ToursException(e.getMessage());
         }
         return itemService;
 
@@ -311,8 +310,9 @@ public class ToursServiceImpl implements ToursService {
     }
 
     @Transactional(readOnly = true)
-    public boolean isRouteAvailable(Route route) {
-        return routeRepository.findCountOfUsersByRoutes(route) < route.getMaxNumberUsers();
+    public boolean isRouteAvailable(Date date, Route route) {
+        // return true;
+        return purchaseRepository.countByDateAndRouteId(date, route.getId()) < route.getMaxNumberUsers();
     }
 
     @Transactional
