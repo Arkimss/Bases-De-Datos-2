@@ -3,6 +3,7 @@ package unlp.info.bd2.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -12,7 +13,7 @@ import org.springframework.data.mongodb.core.mapping.MongoId;
 public class Service {
 
     @MongoId
-    private Long id;
+    private ObjectId id;
 
     private String name;
 
@@ -37,11 +38,11 @@ public class Service {
         this.itemServiceList = new ArrayList<ItemService>();
     }
 
-    public Long getId() {
+    public ObjectId getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(ObjectId id) {
         this.id = id;
     }
 
