@@ -180,7 +180,7 @@ public class ToursServiceImpl implements ToursService {
         user.addPurchase(purchase);
         try {
             purchaseRepository.save(purchase);
-            // userRepository.save(user);
+            userRepository.save(user);
         } catch (DuplicateKeyException e) {
             throw new ToursException("Constraint Violation");
         } catch (Exception e) {
@@ -199,7 +199,7 @@ public class ToursServiceImpl implements ToursService {
         user.addPurchase(purchase);
         try {
             purchaseRepository.save(purchase);
-            // userRepository.save(user);
+            userRepository.save(user);
         } catch (DuplicateKeyException e) {
             throw new ToursException("Constraint Violation");
         } catch (Exception e) {
@@ -225,7 +225,7 @@ public class ToursServiceImpl implements ToursService {
         purchase.setReview(review);
         try {
             reviewRepository.save(review);
-            // purchaseRepository.save(purchase);
+            purchaseRepository.save(purchase);
         } catch (DuplicateKeyException e) {
             throw new ToursException("Constraint Violation");
         } catch (Exception e) {
