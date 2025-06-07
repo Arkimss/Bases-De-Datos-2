@@ -204,7 +204,9 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public Purchase createPurchase(String code, Date date, Route route, User user) throws ToursException {
-
+        if (existsCode(code)) {
+            throw new ToursException("Constraint Violation");
+        }
         if (!isRouteAvailable(date, route)) {
             throw new ToursException("No puede realizarse la compra");
         }
