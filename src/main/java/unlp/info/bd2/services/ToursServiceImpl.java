@@ -81,11 +81,12 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public User createUser(String username, String password, String fullName, String email, Date birthdate,
             String phoneNumber) throws ToursException {
+        if (getUserByUsername(username).isPresent()) {
+            throw new ToursException("Constraint Violation");
+        }
         User user = new User(username, password, fullName, email, birthdate, phoneNumber);
         try {
             userRepository.save(user);
-        } catch (DuplicateKeyException e) {
-            throw new ToursException("Constraint Violation");
         } catch (Exception e) {
             throw new ToursException("Error al guardar el objeto");
         }
@@ -127,20 +128,21 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public void deleteUser(User user) throws ToursException {
-
-        if (!user.isActive()) {
+        Optional<User> optionalUser = userRepository.findById(user.getId());
+        User userBD = optionalUser.get();
+        if (!userBD.isActive()) {
             throw new ToursException("El usuario ya se encuentra desactivado");
         }
 
-        if (!user.canBeDeactivate()) {
+        if (!userBD.canBeDeactivate()) {
             throw new ToursException("El usuario no puede ser desactivado");
         }
 
-        if (!user.hasPurchase()) {
-            user.setActive(false);
-            userRepository.save(user);
+        if (!userBD.hasPurchase()) {
+            userBD.setActive(false);
+            userRepository.save(userBD);
         } else {
-            userRepository.delete(user);
+            userRepository.delete(userBD);
         }
 
     }
@@ -176,17 +178,28 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public Purchase createPurchase(String code, Route route, User user) throws ToursException {
+        if (existsCode(code)) {
+            throw new ToursException("Constraint Violation");
+        }
+        
         Purchase purchase = new Purchase(code, route, user);
         user.addPurchase(purchase);
         try {
             purchaseRepository.save(purchase);
             userRepository.save(user);
-        } catch (DuplicateKeyException e) {
-            throw new ToursException("Constraint Violation");
         } catch (Exception e) {
-            throw new ToursException("Error al guardar el objeto");
+            throw new ToursException("Error a guardar el objeto");
         }
         return purchase;
+        
+    }
+
+    @Transactional
+    public boolean existsCode(String code) {
+        if (purchaseRepository.findByCode(code) == null) {
+            return false;
+        }
+        return true;
     }
 
     @Transactional
@@ -224,7 +237,7 @@ public class ToursServiceImpl implements ToursService {
         Review review = new Review(rating, comment, purchase);
         purchase.setReview(review);
         try {
-            reviewRepository.save(review);
+            //reviewRepository.save(review);
             purchaseRepository.save(purchase);
         } catch (DuplicateKeyException e) {
             throw new ToursException("Constraint Violation");
@@ -296,18 +309,27 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional
     public Supplier createSupplier(String businessName, String authorizationNumber) throws ToursException {
+        if (existsAuthorizationNumber(authorizationNumber)) {
+            throw new ToursException("Constraint Violation");
+        }
 
         Supplier supplier = new Supplier(businessName, authorizationNumber);
         try {
             supplierRepository.save(supplier);
-        } catch (DuplicateKeyException e) {
-            throw new ToursException("Constraint Violation");
         } catch (Exception e) {
             throw new ToursException("Error al guardar el objeto");
         }
 
         return supplier;
     }
+
+    public boolean existsAuthorizationNumber(String authorizationNumber) {
+        if (supplierRepository.findSupplierByAuthorizationNumber(authorizationNumber) == null) {
+            return false;
+        }
+        return true;
+    }
+
 
     @Transactional(readOnly = true)
     public boolean isRouteAvailable(Date date, Route route) {
@@ -417,6 +439,7 @@ public class ToursServiceImpl implements ToursService {
         guide.addRoute(route);
         try {
             routeRepository.save(route);
+            tourGuideUserRepository.save(guide);
         } catch (DuplicateKeyException e) {
             throw new ToursException("Constraint Violation");
         } catch (Exception e) {
@@ -477,7 +500,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Route> getRoutesWithMinRating() {
-        return routeRepository.getRoutesWithMinRating();
+        return purchaseRepository.getRoutesWithMinRating();
     }
 
     @Transactional(readOnly = true)
