@@ -29,6 +29,10 @@ public interface PurchaseRepository extends MongoRepository<Purchase, ObjectId> 
 
     List<Purchase> findTop10ByItemServiceListIsNotEmptyOrderByTotalPriceDesc(Pageable pageable);
 
+    /* @Query("{ 'itemServiceList': { $exists: true, $not: { $size: 0 } }, $orderby: { 'totalPrice': -1 } }")
+    List<Purchase> findTop10ByItemServiceListIsNotEmptyOrderByTotalPriceDesc(); */
+
+
     List<Purchase> findByItemServiceListService(Service service);
 
     // Obtiene y retorna la cantidad de compras registradas entre dos fechas.

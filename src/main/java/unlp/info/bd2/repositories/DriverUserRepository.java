@@ -19,10 +19,16 @@ public interface DriverUserRepository extends MongoRepository<DriverUser, Object
 //    List<DriverUser> findWithMoreRoute(Pageable pageable);
 
     @Aggregation(pipeline = {
-            "{ $addFields: { routesCount: { $size: \"$routes\" } } }",
+            "{ $lookup: { " +
+                    "from: 'routes', " +
+                    "localField: '_id', " +
+                    "foreignField: 'driverList', " +
+                    "as: 'routeData' " +
+                    "} }",
+            "{ $addFields: { routesCount: { $size: $routeData } } }",
             "{ $sort: { routesCount: -1 } }",
             "{ $limit: 1 }",
-            "{ $project: { purchaseCount: 0 } }"
+            "{ $project: {"+" routesCount: 0,"+" routeData: 0 } }"
     })
     List<DriverUser> findWithMoreRoute();
 

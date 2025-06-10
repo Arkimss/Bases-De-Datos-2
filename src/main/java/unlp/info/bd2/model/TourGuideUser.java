@@ -15,7 +15,7 @@ public class TourGuideUser extends User {
 
     private String education;
 
-    @DBRef(lazy = true)
+    @DBRef
     private List<Route> routes;
 
     public TourGuideUser() {

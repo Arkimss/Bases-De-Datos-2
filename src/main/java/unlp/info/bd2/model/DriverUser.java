@@ -17,7 +17,7 @@ public class DriverUser extends User {
 
     private String expedient;
 
-    @DBRef(lazy = true)
+    @DBRef()
     private List<Route> routes;
 
     public DriverUser(String username, String password, String fullName, String email, Date birthdate,

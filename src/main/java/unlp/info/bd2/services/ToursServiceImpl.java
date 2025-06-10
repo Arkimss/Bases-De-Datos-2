@@ -101,6 +101,9 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate,
             String phoneNumber, String expedient) throws ToursException {
+                if (getUserByUsername(username).isPresent()) {
+            throw new ToursException("Constraint Violation");
+        }
         DriverUser driverUser = new DriverUser(username, password, fullName, email, birthdate, phoneNumber, expedient);
         driverUserRepository.save(driverUser);
         return driverUser;
@@ -109,6 +112,9 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public TourGuideUser createTourGuideUser(String username, String password, String fullName, String email,
             Date birthdate, String phoneNumber, String education) throws ToursException {
+                if (getUserByUsername(username).isPresent()) {
+            throw new ToursException("Constraint Violation");
+        }
         TourGuideUser tourGuideUser = new TourGuideUser(username, password, fullName, email, birthdate, phoneNumber,
                 education);
         tourGuideUserRepository.save(tourGuideUser);
@@ -154,7 +160,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<User> getUserSpendingMoreThan(float mount) {
-        return userRepository.findDistinctByPurchaseList_TotalPriceGreaterThanEqual(mount);
+        return userRepository.findDistinctUsersByTotalPriceGreaterEqual(mount);
     }
 
     @Transactional(readOnly = true)
@@ -181,11 +187,13 @@ public class ToursServiceImpl implements ToursService {
         if (existsCode(code)) {
             throw new ToursException("Constraint Violation");
         }
-        
-        Purchase purchase = new Purchase(code, route, user);
-        user.addPurchase(purchase);
+                            Purchase purchase = new Purchase(code, route, user);
+
         try {
+
             purchaseRepository.save(purchase);
+                    user.addPurchase(purchase);
+
             userRepository.save(user);
         } catch (Exception e) {
             throw new ToursException("Error a guardar el objeto");
@@ -253,13 +261,16 @@ public class ToursServiceImpl implements ToursService {
     public ItemService addItemToPurchase(Service service, int quantity, Purchase purchase) throws ToursException {
         ItemService itemService = new ItemService(quantity, purchase, service);
 
-        purchase.addItemService(itemService);
-        service.addItemService(itemService);
 
         try {
+            purchase.addItemService(itemService);
+            service.addItemService(itemService);
+
             itemServiceRepository.save(itemService);
             purchaseRepository.save(purchase);
             serviceRepository.save(service);
+
+
         } catch (Exception e) {
             throw new ToursException(e.getMessage());
         }
@@ -414,11 +425,13 @@ public class ToursServiceImpl implements ToursService {
         }
 
         Route route = optionalRoute.get();
-        route.addDriver(driver);
-        driver.addRoute(route);
+        
         try {
-            routeRepository.save(route);
+            driver.addRoute(route);
+            route.addDriver(driver);
             driverUserRepository.save(driver);
+            routeRepository.save(route);
+            
         } catch (DuplicateKeyException e) {
             throw new ToursException("Constraint Violation");
         } catch (Exception e) {
@@ -437,10 +450,12 @@ public class ToursServiceImpl implements ToursService {
         }
 
         Route route = optionalRoute.get();
-        route.addTourGuide(guide);
-        guide.addRoute(route);
         try {
+            route.addTourGuide(guide);
+
             routeRepository.save(route);
+            guide.addRoute(route);
+
             tourGuideUserRepository.save(guide);
         } catch (DuplicateKeyException e) {
             throw new ToursException("Constraint Violation");

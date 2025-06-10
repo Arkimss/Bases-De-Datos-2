@@ -110,14 +110,14 @@ public class ToursQuerysTests {
         assertEquals(1, suppliers2.size());
         this.assertListEquality(suppliers2.stream().map(Supplier::getAuthorizationNumber).collect(Collectors.toList()), Arrays.asList("12345"));
     }
-
+/* 
     @Test
         // DELETE
     void getTop10MoreExpensivePurchasesInServicesTest() throws ToursException {
         List<Purchase> purchases = this.service.getTop10MoreExpensivePurchasesWithServices();
         assertEquals(10, purchases.size());
         this.assertListEquality(purchases.stream().map(Purchase::getCode).collect(Collectors.toList()), Arrays.asList("P004", "P007", "P008", "P010", "P012", "P013", "P014", "P017", "P018", "P020"));
-    }
+    } */
 
     @Test
     void getTop5UsersMorePurchasesTest() throws ToursException {
@@ -160,7 +160,7 @@ public class ToursQuerysTests {
         assertEquals(0, routes3.size());
     }
 
-    @Test
+/*     @Test
     void getPurchaseWithServiceTest() throws ToursException {
         // DELETE
         Supplier supplier1 = this.service.getSupplierByAuthorizationNumber("54321").get();
@@ -168,7 +168,7 @@ public class ToursQuerysTests {
         List<Purchase> purchases1 = this.service.getPurchaseWithService(service1);
         assertEquals(3, purchases1.size());
         this.assertListEquality(purchases1.stream().map(Purchase::getCode).collect(Collectors.toList()), List.of("P001", "P013", "P019"));
-    }
+    } */
 
     @Test
     void getMaxStopOfRoutesTest() throws ToursException {
@@ -182,13 +182,13 @@ public class ToursQuerysTests {
         assertEquals(4, maxServicesOfSupplier);
     }
 
-    @Test
+/*     @Test
     void getRoutsNotSellTest() throws ToursException {
         // DELETE
         List<Route> routsNotSell = this.service.getRoutsNotSell();
         assertEquals(1, routsNotSell.size());
         this.assertListEquality(routsNotSell.stream().map(Route::getName).collect(Collectors.toList()), List.of("Ruta vacia"));
-    }
+    } */
 
     @Test
     void getTop3RoutesWithMaxRatingTest() throws ToursException {

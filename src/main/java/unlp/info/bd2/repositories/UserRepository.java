@@ -53,6 +53,25 @@ public interface UserRepository extends MongoRepository<User, ObjectId> {
 
     Optional<User> findUserByUsername(String username);
 
-    List<User> findDistinctByPurchaseList_TotalPriceGreaterThanEqual(float totalPrice);
-
+    @Aggregation(pipeline = {
+            "{ $lookup: { " +
+                    "from: 'purchase', " +
+                    "localField: '_id', " +
+                    "foreignField: 'user.$id', " +
+                    "as: 'userPurchases' " +
+                    "} }",
+            "{ $match: { 'userPurchases.totalPrice': { $gte: ?0 } } }",
+            "{ $project: { " +
+                    "_id: 1, " +
+                    "username: 1, " +
+                    "password: 1, " +
+                    "name: 1, " +
+                    "email: 1, " +
+                    "birthdate: 1, " +
+                    "phoneNumber: 1, " +
+                    "active: 1, " +
+                    "purchaseList: 1 " +
+                    "} }"
+    })
+    List<User> findDistinctUsersByTotalPriceGreaterEqual(float totalPrice);
 }

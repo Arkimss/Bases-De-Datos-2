@@ -23,13 +23,13 @@ public class Route {
 
     private int maxNumberUsers;
 
-    @Field
+    @Field()
     private List<Stop> stops;
 
-    @DBRef(lazy = true)
+    @DBRef()
     private List<DriverUser> driverList;
 
-    @DBRef(lazy = true)
+    @DBRef()
     private List<TourGuideUser> tourGuideList;
 
     public Route() {
