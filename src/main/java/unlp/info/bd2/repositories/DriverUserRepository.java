@@ -15,10 +15,11 @@ public interface DriverUserRepository extends MongoRepository<DriverUser, Object
 
     DriverUser findByUsername(String username);
 
-//    @Query("SELECT d FROM DriverUser d ORDER BY SIZE(d.routes) DESC")
-//    List<DriverUser> findWithMoreRoute(Pageable pageable);
+    // @Query("SELECT d FROM DriverUser d ORDER BY SIZE(d.routes) DESC")
+    // List<DriverUser> findWithMoreRoute(Pageable pageable);
 
     @Aggregation(pipeline = {
+            "{ $match: { _class: 'driver' } }",
             "{ $lookup: { " +
                     "from: 'routes', " +
                     "localField: '_id', " +
@@ -28,7 +29,7 @@ public interface DriverUserRepository extends MongoRepository<DriverUser, Object
             "{ $addFields: { routesCount: { $size: $routeData } } }",
             "{ $sort: { routesCount: -1 } }",
             "{ $limit: 1 }",
-            "{ $project: {"+" routesCount: 0,"+" routeData: 0 } }"
+
     })
     List<DriverUser> findWithMoreRoute();
 

@@ -57,10 +57,10 @@ public interface PurchaseRepository extends MongoRepository<Purchase, ObjectId> 
 
         int countByDateAndRouteId(Date date, ObjectId routeId);
 
-        @Aggregation(pipeline = {
-                        "{ $match: { 'review.rating': 1 } }",
-                        "{ $group: { _id: '$route' } }"
-        })
-        List<Route> getRoutesWithMinRating();
+        // @Aggregation(pipeline = {
+        // "{ $match: { 'review.rating': 1 } }",
+        // "{ $group: { _id: '$route' } }"
+        // })
+        // List<Route> getRoutesWithMinRating();
 
 }

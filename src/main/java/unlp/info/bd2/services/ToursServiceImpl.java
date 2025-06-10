@@ -101,7 +101,7 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public DriverUser createDriverUser(String username, String password, String fullName, String email, Date birthdate,
             String phoneNumber, String expedient) throws ToursException {
-                if (getUserByUsername(username).isPresent()) {
+        if (getUserByUsername(username).isPresent()) {
             throw new ToursException("Constraint Violation");
         }
         DriverUser driverUser = new DriverUser(username, password, fullName, email, birthdate, phoneNumber, expedient);
@@ -112,7 +112,7 @@ public class ToursServiceImpl implements ToursService {
     @Transactional
     public TourGuideUser createTourGuideUser(String username, String password, String fullName, String email,
             Date birthdate, String phoneNumber, String education) throws ToursException {
-                if (getUserByUsername(username).isPresent()) {
+        if (getUserByUsername(username).isPresent()) {
             throw new ToursException("Constraint Violation");
         }
         TourGuideUser tourGuideUser = new TourGuideUser(username, password, fullName, email, birthdate, phoneNumber,
@@ -187,19 +187,19 @@ public class ToursServiceImpl implements ToursService {
         if (existsCode(code)) {
             throw new ToursException("Constraint Violation");
         }
-                            Purchase purchase = new Purchase(code, route, user);
+        Purchase purchase = new Purchase(code, route, user);
 
         try {
 
             purchaseRepository.save(purchase);
-                    user.addPurchase(purchase);
+            user.addPurchase(purchase);
 
             userRepository.save(user);
         } catch (Exception e) {
             throw new ToursException("Error a guardar el objeto");
         }
         return purchase;
-        
+
     }
 
     @Transactional
@@ -247,7 +247,7 @@ public class ToursServiceImpl implements ToursService {
         Review review = new Review(rating, comment, purchase);
         purchase.setReview(review);
         try {
-            //reviewRepository.save(review);
+            // reviewRepository.save(review);
             purchaseRepository.save(purchase);
         } catch (DuplicateKeyException e) {
             throw new ToursException("Constraint Violation");
@@ -261,7 +261,6 @@ public class ToursServiceImpl implements ToursService {
     public ItemService addItemToPurchase(Service service, int quantity, Purchase purchase) throws ToursException {
         ItemService itemService = new ItemService(quantity, purchase, service);
 
-
         try {
             purchase.addItemService(itemService);
             service.addItemService(itemService);
@@ -269,7 +268,6 @@ public class ToursServiceImpl implements ToursService {
             itemServiceRepository.save(itemService);
             purchaseRepository.save(purchase);
             serviceRepository.save(service);
-
 
         } catch (Exception e) {
             throw new ToursException(e.getMessage());
@@ -342,7 +340,6 @@ public class ToursServiceImpl implements ToursService {
         }
         return true;
     }
-
 
     @Transactional(readOnly = true)
     public boolean isRouteAvailable(Date date, Route route) {
@@ -425,13 +422,13 @@ public class ToursServiceImpl implements ToursService {
         }
 
         Route route = optionalRoute.get();
-        
+
         try {
             driver.addRoute(route);
             route.addDriver(driver);
             driverUserRepository.save(driver);
             routeRepository.save(route);
-            
+
         } catch (DuplicateKeyException e) {
             throw new ToursException("Constraint Violation");
         } catch (Exception e) {
@@ -517,7 +514,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Route> getRoutesWithMinRating() {
-        return purchaseRepository.getRoutesWithMinRating();
+        return routeRepository.getRoutesWithMinRating();
     }
 
     @Transactional(readOnly = true)
