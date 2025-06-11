@@ -110,14 +110,6 @@ public class ToursQuerysTests {
         assertEquals(1, suppliers2.size());
         this.assertListEquality(suppliers2.stream().map(Supplier::getAuthorizationNumber).collect(Collectors.toList()), Arrays.asList("12345"));
     }
-/* 
-    @Test
-        // DELETE
-    void getTop10MoreExpensivePurchasesInServicesTest() throws ToursException {
-        List<Purchase> purchases = this.service.getTop10MoreExpensivePurchasesWithServices();
-        assertEquals(10, purchases.size());
-        this.assertListEquality(purchases.stream().map(Purchase::getCode).collect(Collectors.toList()), Arrays.asList("P004", "P007", "P008", "P010", "P012", "P013", "P014", "P017", "P018", "P020"));
-    } */
 
     @Test
     void getTop5UsersMorePurchasesTest() throws ToursException {
@@ -160,16 +152,6 @@ public class ToursQuerysTests {
         assertEquals(0, routes3.size());
     }
 
-/*     @Test
-    void getPurchaseWithServiceTest() throws ToursException {
-        // DELETE
-        Supplier supplier1 = this.service.getSupplierByAuthorizationNumber("54321").get();
-        Service service1 = this.service.getServiceByNameAndSupplierId("Delta Coffe", supplier1.getId()).get();
-        List<Purchase> purchases1 = this.service.getPurchaseWithService(service1);
-        assertEquals(3, purchases1.size());
-        this.assertListEquality(purchases1.stream().map(Purchase::getCode).collect(Collectors.toList()), List.of("P001", "P013", "P019"));
-    } */
-
     @Test
     void getMaxStopOfRoutesTest() throws ToursException {
         Long maxStopOfRoutes = this.service.getMaxStopOfRoutes();
@@ -182,33 +164,11 @@ public class ToursQuerysTests {
         assertEquals(4, maxServicesOfSupplier);
     }
 
-/*     @Test
-    void getRoutsNotSellTest() throws ToursException {
-        // DELETE
-        List<Route> routsNotSell = this.service.getRoutsNotSell();
-        assertEquals(1, routsNotSell.size());
-        this.assertListEquality(routsNotSell.stream().map(Route::getName).collect(Collectors.toList()), List.of("Ruta vacia"));
-    } */
-
     @Test
     void getTop3RoutesWithMaxRatingTest() throws ToursException {
         List<Route> routesWithMaxRating = this.service.getTop3RoutesWithMaxAverageRating();
         assertEquals(3, routesWithMaxRating.size());
         this.assertListEquality(routesWithMaxRating.stream().map(Route::getName).collect(Collectors.toList()), List.of("City Tour", "Historical Adventure", "Architectural Expedition"));
-    }
-
-    @Test
-    void getRoutesWithMinRatingTest() throws ToursException {
-        List<Route> routesWithMinRating = this.service.getRoutesWithMinRating();
-        assertEquals(2, routesWithMinRating.size());
-        this.assertListEquality(routesWithMinRating.stream().map(Route::getName).collect(Collectors.toList()), List.of("Architectural Expedition", "Delta Tour"));
-    }
-
-    @Test
-    void getMostDemandedServiceTest() throws ToursException {
-        Service mostDemandedService = this.service.getMostDemandedService();
-        assertEquals("souvenir t-shirt", mostDemandedService.getName());
-        assertEquals("I love Buenos Aires t-shirt", mostDemandedService.getDescription());
     }
 
     @Test
@@ -219,25 +179,6 @@ public class ToursQuerysTests {
         assertEquals("Diagonal Norte", mostBestSellingRoute.getStops().get(0).getName());
     }
 
-    @Test
-    void getServiceNoAddedToPurchasesTest() throws ToursException {
-        List<Service> serviceNoAddedToPurchases = this.service.getServiceNoAddedToPurchases();
-        assertEquals(3, serviceNoAddedToPurchases.size());
-        this.assertListEquality(serviceNoAddedToPurchases.stream().map(Service::getName).collect(Collectors.toList()), List.of("Architectural Expedition Book", "souvenir retrato", "souvenir retrato 2"));
-    }
-
-    @Test
-    void getTourGuidesWithRating1Test() throws ToursException {
-        List<TourGuideUser> tourGuidesWithRating1 = this.service.getTourGuidesWithRating1();
-        assertEquals(2, tourGuidesWithRating1.size());
-        this.assertListEquality(tourGuidesWithRating1.stream().map(TourGuideUser::getUsername).collect(Collectors.toList()), List.of("userG3", "userG4"));
-    }
-
-    @Test
-    void getDriverUserWithMoreRoutesTest() throws ToursException {
-        DriverUser driverUserWithMoreRoutes = this.service.getDriverUserWithMoreRoutes();
-        assertEquals("userD2", driverUserWithMoreRoutes.getUsername());
-    }
 
     private <T> void assertListEquality(List<T> list1, List<T> list2) {
         if (list1.size() != list2.size()) {

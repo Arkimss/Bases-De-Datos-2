@@ -1,4 +1,3 @@
-
 package unlp.info.bd2;
 
 import org.bson.types.ObjectId;
@@ -55,7 +54,7 @@ class ToursApplicationTests {
 		this.dyes = cal1.getTime();
 	}
 
- 
+
 	@Test
 	void createAndGetUserTest()  throws ToursException {
 		User user1 = this.toursService.createUser("user1", "1234", "Usuario Uno", "user1@gmail.com", dob1, "000111222333");
@@ -317,5 +316,5 @@ class ToursApplicationTests {
 		assertTrue(tourGuideUser.isActive());
 		assertThrows(ToursException.class, () -> this.toursService.deleteUser(tourGuideUser), "El usuario no puede ser desactivado");
 	}
- 
+
 }
