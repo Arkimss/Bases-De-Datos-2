@@ -386,7 +386,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public List<Stop> getStopByNameStart(String name) {
-        return stopRepository.findByNameStartingWith(name);
+        return stopRepository.findByNameStartingWith("^" + name); //Se pasa el ^ para que lo tome como una expresión regular
     }
 
     @Transactional(readOnly = true)
