@@ -46,29 +46,12 @@ public class ToursServiceImpl implements ToursService {
     @Autowired
     private SupplierRepository supplierRepository;
 
-    /*
-     * public ToursServiceImpl(ToursRepositoryImpl repository) {
-     * this.repository = repository;
-     * }
-     */
+
 
     public ToursServiceImpl() {
-        // repository = new ToursRepositoryImpl();
+        
     }
 
-    /*
-     * @Transactional
-     * private <T> void save(T o, CrudRepository<T, Long> repository) throws
-     * ToursException {
-     * try {
-     * repository.save(o);
-     * } catch (ConstraintViolationException e) {
-     * throw new ToursException("Constraint Violation");
-     * } catch (Exception e) {
-     * throw new ToursException("Error al guardar el objeto");
-     * }
-     * }
-     */
 
     @Transactional
     public User createUser(String username, String password, String fullName, String email, Date birthdate,
@@ -165,6 +148,7 @@ public class ToursServiceImpl implements ToursService {
         return tourGuideUserRepository.findByRating1();
     }
 
+    @Transactional(readOnly = true)
     public List<User> getUsersWithNumberOfPurchases(int number) {
         return userRepository.findUserWithNumberOfPurchases(number);
     }
@@ -236,7 +220,6 @@ public class ToursServiceImpl implements ToursService {
         Review review = new Review(rating, comment, purchase);
         purchase.setReview(review);
         try {
-            // reviewRepository.save(review);
             purchaseRepository.save(purchase);
         } catch (Exception e) {
             throw new ToursException("Error al guardar el objeto");
@@ -257,7 +240,7 @@ public class ToursServiceImpl implements ToursService {
             serviceRepository.save(service);
 
         } catch (Exception e) {
-            throw new ToursException(e.getMessage());
+            throw new ToursException("Error al guardar el objeto");
         }
         return itemService;
 
@@ -328,9 +311,8 @@ public class ToursServiceImpl implements ToursService {
         return true;
     }
 
-    @Transactional(readOnly = true)
-    public boolean isRouteAvailable(Date date, Route route) {
-        // return true;
+
+    private boolean isRouteAvailable(Date date, Route route) {
         return purchaseRepository.countByDateAndRouteId(date, route.getId()) < route.getMaxNumberUsers();
     }
 

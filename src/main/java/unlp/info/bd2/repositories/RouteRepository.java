@@ -17,23 +17,13 @@ public interface RouteRepository extends MongoRepository<Route, ObjectId> {
 
         public List<Route> findByPriceLessThan(float price);
 
-        /*
-         * @Query("SELECT r FROM Route r WHERE r NOT IN (SELECT p.route FROM Purchase p)"
-         * )
-         * public List<Route> getRoutsNotSell();
-         */
 
         @Aggregation(pipeline = {
                         "{ $lookup: { from: 'purchase', localField: '_id', foreignField: 'route.$id', as: 'purchases' } }",
-                        "{ $match: { purchases: { $size: 0 } } }",
-                        "{ $project: { purchases: 0 } }"
+                        "{ $match: { purchases: { $size: 0 } } }"
         })
         List<Route> getRoutsNotSell();
 
-        /*
-         * @Query("SELECT DISTINCT p.route FROM Purchase p WHERE p.review.rating = 1")
-         * public List<Route> getRoutesWithMinRating();
-         */
 
         @Aggregation(pipeline = {
                         "{ $lookup: { from: 'purchase', localField: '_id', foreignField: 'route.$id', as: 'purchases' } }",
@@ -52,14 +42,12 @@ public interface RouteRepository extends MongoRepository<Route, ObjectId> {
         @Query("SELECT COUNT(u) FROM User u JOIN u.purchaseList p JOIN p.route r WHERE r = :route")
         Long findCountOfUsersByRoutes(@Param("route") Route route);
 
-        // Métodos pedidos para el TP3
 
         public List<Route> findByStops(Stop stop);
 
         @Query("SELECT r FROM Route r ORDER BY SIZE(r.stops) DESC")
         public List<Route> getTop3RoutesWithMoreStops(Pageable pageable);
 
-        // @Query("SELECT MAX(SIZE(r.stops)) FROM Route r")
 
         @Aggregation(pipeline = {
                         "{ $project: { maxStops: { $size: '$stops' } } }",

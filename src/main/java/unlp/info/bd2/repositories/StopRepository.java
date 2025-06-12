@@ -10,8 +10,6 @@ import unlp.info.bd2.model.Stop;
 @Repository
 public interface StopRepository extends MongoRepository<Stop, ObjectId> {
     
-/*     public List<Stop> findByNameStartingWith(String name); 
- */
     @Aggregation(
         "{$match: { name: {$regex: ?0,  $options: 'i'} } }"
     )

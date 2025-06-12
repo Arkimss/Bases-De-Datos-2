@@ -14,7 +14,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface ServiceRepository extends MongoRepository<Service, ObjectId> {
 
-    // List<Service> findByItemServiceListEmpty();
 
     @Query("{ 'itemServiceList' : { $exists: true, $size: 0 } }")
     List<Service> findByItemServiceListEmpty();
