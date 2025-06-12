@@ -194,8 +194,7 @@ public class ToursServiceImpl implements ToursService {
 
     }
 
-    @Transactional
-    public boolean existsCode(String code) {
+    private boolean existsCode(String code) {
         if (purchaseRepository.findByCode(code) == null) {
             return false;
         }
@@ -322,7 +321,7 @@ public class ToursServiceImpl implements ToursService {
         return supplier;
     }
 
-    public boolean existsAuthorizationNumber(String authorizationNumber) {
+    private boolean existsAuthorizationNumber(String authorizationNumber) {
         if (supplierRepository.findSupplierByAuthorizationNumber(authorizationNumber) == null) {
             return false;
         }
