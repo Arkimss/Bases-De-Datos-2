@@ -4,11 +4,7 @@ import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.repository.CrudRepository;
-import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-
-import com.mongodb.DuplicateKeyException;
 
 import unlp.info.bd2.model.DriverUser;
 import unlp.info.bd2.model.Purchase;
@@ -16,7 +12,6 @@ import unlp.info.bd2.model.TourGuideUser;
 import unlp.info.bd2.model.User;
 import unlp.info.bd2.repositories.*;
 import unlp.info.bd2.utils.ToursException;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -38,10 +33,8 @@ public class ToursServiceImpl implements ToursService {
     private TourGuideUserRepository tourGuideUserRepository;
     @Autowired
     private DriverUserRepository driverUserRepository;
-
     @Autowired
     private StopRepository stopRepository;
-
     @Autowired
     private RouteRepository routeRepository;
     @Autowired
@@ -50,7 +43,6 @@ public class ToursServiceImpl implements ToursService {
     private ItemServiceRepository itemServiceRepository;
     @Autowired
     private ReviewRepository reviewRepository;
-
     @Autowired
     private SupplierRepository supplierRepository;
 
@@ -179,7 +171,7 @@ public class ToursServiceImpl implements ToursService {
 
     @Transactional(readOnly = true)
     public DriverUser getDriverUserWithMoreRoutes() {
-        return driverUserRepository.findWithMoreRoute().get(0); // esta bien?
+        return driverUserRepository.findWithMoreRoute().get(0);
     }
 
     @Transactional
@@ -223,8 +215,6 @@ public class ToursServiceImpl implements ToursService {
         try {
             purchaseRepository.save(purchase);
             userRepository.save(user);
-        } catch (DuplicateKeyException e) {
-            throw new ToursException("Constraint Violation");
         } catch (Exception e) {
             throw new ToursException("Error al guardar el objeto");
         }
@@ -249,8 +239,6 @@ public class ToursServiceImpl implements ToursService {
         try {
             // reviewRepository.save(review);
             purchaseRepository.save(purchase);
-        } catch (DuplicateKeyException e) {
-            throw new ToursException("Constraint Violation");
         } catch (Exception e) {
             throw new ToursException("Error al guardar el objeto");
         }
@@ -355,8 +343,6 @@ public class ToursServiceImpl implements ToursService {
         try {
             serviceRepository.save(service);
             supplierRepository.save(supplier);
-        } catch (DuplicateKeyException e) {
-            throw new ToursException("Constraint Violation");
         } catch (Exception e) {
             throw new ToursException("Error al guardar el objeto");
         }
@@ -374,8 +360,6 @@ public class ToursServiceImpl implements ToursService {
         Stop stop = new Stop(name, description);
         try {
             stopRepository.save(stop);
-        } catch (DuplicateKeyException e) {
-            throw new ToursException("Constraint Violation");
         } catch (Exception e) {
             throw new ToursException("Error al guardar el objeto");
         }
@@ -389,8 +373,6 @@ public class ToursServiceImpl implements ToursService {
         Route route = new Route(name, price, totalKm, maxNumberUsers, stops);
         try {
             routeRepository.save(route);
-        } catch (DuplicateKeyException e) {
-            throw new ToursException("Constraint Violation");
         } catch (Exception e) {
             throw new ToursException("Error al guardar el objeto");
         }
@@ -428,9 +410,6 @@ public class ToursServiceImpl implements ToursService {
             route.addDriver(driver);
             driverUserRepository.save(driver);
             routeRepository.save(route);
-
-        } catch (DuplicateKeyException e) {
-            throw new ToursException("Constraint Violation");
         } catch (Exception e) {
             throw new ToursException("Error al guardar el objeto");
         }
@@ -454,8 +433,6 @@ public class ToursServiceImpl implements ToursService {
             guide.addRoute(route);
 
             tourGuideUserRepository.save(guide);
-        } catch (DuplicateKeyException e) {
-            throw new ToursException("Constraint Violation");
         } catch (Exception e) {
             throw new ToursException("Error al guardar el objeto");
         }
@@ -471,8 +448,6 @@ public class ToursServiceImpl implements ToursService {
         service.setPrice(newPrice);
         try {
             serviceRepository.save(service);
-        } catch (DuplicateKeyException e) {
-            throw new ToursException("Constraint Violation");
         } catch (Exception e) {
             throw new ToursException("Error al guardar el objeto");
         }
