@@ -26,10 +26,10 @@ public class Route {
     @Field()
     private List<Stop> stops;
 
-    @DBRef()
+    @DBRef( lazy = true )
     private List<DriverUser> driverList;
 
-    @DBRef()
+    @DBRef( lazy = true )
     private List<TourGuideUser> tourGuideList;
 
     public Route() {

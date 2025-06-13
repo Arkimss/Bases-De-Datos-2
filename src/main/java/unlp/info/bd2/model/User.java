@@ -30,7 +30,7 @@ public class User {
 
     private boolean active;
 
-    @DBRef()
+    @DBRef( lazy = true )
     private List<Purchase> purchaseList;
 
     public User() {
